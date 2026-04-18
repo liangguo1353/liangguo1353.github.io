@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 加拿大11年级生物词汇 · Grade 11 Bio Glossary</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;700;900&family=Noto+Sans+SC:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sakura: #FFB7C5;
+  --sakura-deep: #FF8FAB;
+  --lavender: #C9B8E8;
+  --lavender-deep: #9B84D4;
+  --sky: #B8D4EA;
+  --mint: #B8E8D4;
+  --peach: #FFD4B8;
+  --gold: #FFE066;
+  --bg-dark: #0f0520;
+  --bg-mid: #1e0a3c;
+  --text: #f0e8ff;
+  --text-soft: #c8b8e8;
+  --text-dark: #4a3060;
+  --glass: rgba(255,255,255,0.08);
+  --glass-hover: rgba(255,255,255,0.14);
+  --glass-card: rgba(255,255,255,0.10);
+  --border: rgba(255,180,210,0.3);
+  --shadow: 0 8px 40px rgba(180,100,220,0.3);
+  --shadow-card: 0 16px 48px rgba(100,40,160,0.4);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans SC', sans-serif;
+  min-height: 100vh;
+  background: var(--bg-dark);
+  color: var(--text);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATED BACKGROUND
+═══════════════════════════════════════════ */
+.bg-layer {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(180,80,220,0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(80,40,180,0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,100,180,0.08) 0%, transparent 70%),
+    linear-gradient(135deg, #0f0520 0%, #1a083a 30%, #240d45 60%, #150630 100%);
+}
+
+/* Stars */
+.stars {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--dur, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0.6;
+}
+@keyframes twinkle {
+  0%,100% { opacity:0.2; transform:scale(1); }
+  50% { opacity:1; transform:scale(1.3); }
+}
+
+/* Sakura petals */
+.sakura-wrap {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -40px;
+  font-size: 16px;
+  animation: fall linear infinite;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 4px rgba(255,160,200,0.8));
+}
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg) translateX(0); opacity:0.8; }
+  25% { transform: translateY(25vh) rotate(90deg) translateX(30px); }
+  50% { transform: translateY(50vh) rotate(180deg) translateX(-20px); }
+  75% { transform: translateY(75vh) rotate(270deg) translateX(40px); }
+  100% { transform: translateY(110vh) rotate(360deg) translateX(-10px); opacity:0; }
+}
+
+/* ═══════════════════════════════════════════
+   LAYOUT WRAPPER
+═══════════════════════════════════════════ */
+#app {
+  position: relative; z-index: 1;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* ═══════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════ */
+header {
+  text-align: center;
+  padding: 36px 20px 28px;
+  position: relative;
+}
+.header-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(255,183,197,0.2), rgba(201,184,232,0.2));
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 20px;
+  font-size: 13px;
+  color: var(--sakura);
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(10px);
+}
+header h1 {
+  font-size: clamp(26px, 5vw, 44px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #FFB7C5 0%, #E8B4F8 40%, #B8C8FF 80%, #B8E8D4 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 20px rgba(255,150,200,0.4));
+}
+header h1 span {
+  display: block;
+  font-size: 0.55em;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  background: linear-gradient(90deg, #C9B8E8, #B8D4EA);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header-stats {
+  display: flex; justify-content: center; gap: 20px;
+  margin-top: 16px; flex-wrap: wrap;
+}
+.stat-chip {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 13px;
+  color: var(--text-soft);
+  backdrop-filter: blur(8px);
+}
+.stat-chip strong { color: var(--sakura); font-size: 16px; }
+
+/* ═══════════════════════════════════════════
+   MODE TABS
+═══════════════════════════════════════════ */
+.mode-tabs {
+  display: flex; gap: 10px; justify-content: center;
+  margin: 24px 0 20px;
+  flex-wrap: wrap;
+}
+.mode-tab {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  letter-spacing: 0.05em;
+}
+.mode-tab:hover {
+  background: rgba(255,183,197,0.15);
+  border-color: var(--sakura);
+  color: var(--sakura);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255,140,180,0.2);
+}
+.mode-tab.active {
+  background: linear-gradient(135deg, rgba(255,143,171,0.3), rgba(180,130,240,0.3));
+  border-color: var(--sakura-deep);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(255,100,160,0.3);
+}
+
+/* ═══════════════════════════════════════════
+   UNIT FILTERS
+═══════════════════════════════════════════ */
+.unit-filters {
+  display: flex; gap: 8px; justify-content: center;
+  flex-wrap: wrap; margin-bottom: 28px;
+}
+.unit-btn {
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.25s;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+.unit-btn:hover { transform: translateY(-1px); }
+.unit-btn.active {
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.unit-btn[data-unit="0"].active { background: linear-gradient(135deg,#9B84D4,#C9B8E8); border-color:#C9B8E8; }
+.unit-btn[data-unit="1"].active { background: linear-gradient(135deg,#FF8FAB,#FFB7C5); border-color:#FF8FAB; }
+.unit-btn[data-unit="2"].active { background: linear-gradient(135deg,#9B84D4,#B8A8F0); border-color:#9B84D4; }
+.unit-btn[data-unit="3"].active { background: linear-gradient(135deg,#6EB8A0,#B8E8D4); border-color:#6EB8A0; }
+.unit-btn[data-unit="4"].active { background: linear-gradient(135deg,#7098D4,#B8D4EA); border-color:#7098D4; }
+.unit-btn[data-unit="5"].active { background: linear-gradient(135deg,#D4A06A,#FFDAB9); border-color:#D4A06A; }
+.unit-btn[data-unit="6"].active { background: linear-gradient(135deg,#D4606A,#FF9AA8); border-color:#D4606A; }
+
+/* ═══════════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════════ */
+.progress-wrap {
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px 24px;
+  margin-bottom: 24px; backdrop-filter: blur(10px);
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.progress-label { font-size: 13px; color: var(--text-soft); min-width: 100px; }
+.progress-bar-bg {
+  flex: 1; height: 10px; background: rgba(255,255,255,0.1);
+  border-radius: 999px; overflow: hidden; min-width: 120px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sakura-deep), var(--lavender-deep));
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+.progress-pct { font-size: 14px; font-weight: 700; color: var(--sakura); min-width: 40px; }
+
+/* ═══════════════════════════════════════════
+   LEARNING MODE — FLASHCARDS
+═══════════════════════════════════════════ */
+#mode-learn { display: block; }
+#mode-exam { display: none; }
+#mode-review { display: none; }
+
+/* Current card nav */
+.card-nav {
+  display: flex; justify-content: center; align-items: center;
+  gap: 20px; margin-bottom: 20px;
+}
+.nav-btn {
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: 50%; width: 46px; height: 46px;
+  font-size: 20px; color: var(--text); cursor: pointer;
+  transition: all 0.2s; backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-btn:hover {
+  background: rgba(255,183,197,0.2);
+  border-color: var(--sakura);
+  transform: scale(1.1);
+}
+.card-counter {
+  font-size: 15px; color: var(--text-soft);
+  background: var(--glass); padding: 8px 20px;
+  border-radius: 20px; border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+/* Flashcard */
+.flashcard-scene {
+  perspective: 1200px;
+  max-width: 780px; margin: 0 auto 24px;
+  cursor: pointer;
+}
+.flashcard {
+  position: relative;
+  width: 100%; height: 520px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  border-radius: 28px;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255,183,197,0.25);
+}
+
+/* FRONT */
+.card-front {
+  background: linear-gradient(145deg, rgba(30,15,60,0.95), rgba(40,10,70,0.95));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 40px 36px;
+  text-align: center;
+  backdrop-filter: blur(20px);
+}
+.card-unit-badge {
+  position: absolute; top: 20px; left: 20px;
+  font-size: 11px; letter-spacing: 1.5px;
+  padding: 5px 14px; border-radius: 999px;
+  font-weight: 700;
+}
+.card-flip-hint {
+  position: absolute; bottom: 16px; right: 20px;
+  font-size: 12px; color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+}
+.card-emoji { font-size: 72px; margin-bottom: 20px; filter: drop-shadow(0 0 12px rgba(255,180,210,0.6)); }
+.card-en {
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #FFD4E8, #fff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  line-height: 1.1;
+}
+.card-zh {
+  font-size: clamp(18px, 3vw, 26px);
+  color: var(--lavender);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.card-phonetic {
+  font-size: 14px; color: rgba(255,255,255,0.35);
+  margin-top: 8px; letter-spacing: 0.05em;
+}
+
+/* BACK */
+.card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, rgba(20,8,45,0.97), rgba(35,12,60,0.97));
+  display: flex; flex-direction: column;
+  backdrop-filter: blur(20px);
+  overflow-y: auto;
+}
+.card-img-wrap {
+  width: 100%; height: 200px; flex-shrink: 0; overflow: hidden; position: relative;
+}
+.card-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.7) saturate(1.2);
+}
+.card-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(20,8,45,0.9));
+}
+.card-img-label {
+  position: absolute; bottom: 12px; left: 20px;
+  font-size: 22px; font-weight: 900;
+  color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+.card-body { padding: 20px 28px 24px; flex: 1; }
+.card-section-title {
+  font-size: 10px; letter-spacing: 2px; font-weight: 700;
+  color: var(--sakura); margin-bottom: 6px; margin-top: 14px;
+  text-transform: uppercase;
+}
+.card-def-en {
+  font-size: 14px; color: #e8daf8; line-height: 1.6;
+  font-style: italic;
+}
+.card-def-zh {
+  font-size: 14px; color: var(--text-soft); line-height: 1.6;
+  margin-top: 4px;
+}
+.card-divider {
+  height: 1px; background: rgba(255,255,255,0.1);
+  margin: 12px 0;
+}
+.card-ex-en {
+  font-size: 13px; color: #c8e8ff; line-height: 1.6;
+  padding-left: 12px; border-left: 2px solid var(--sky);
+}
+.card-ex-zh {
+  font-size: 13px; color: var(--mint); line-height: 1.6;
+  padding-left: 12px; border-left: 2px solid var(--mint);
+  margin-top: 6px;
+}
+
+/* Card action buttons */
+.card-actions {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  margin-top: 16px;
+}
+.action-btn {
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  padding: 10px 24px; border-radius: 999px; cursor: pointer;
+  border: 1px solid; transition: all 0.2s; letter-spacing: 0.05em;
+}
+.btn-known {
+  background: linear-gradient(135deg, rgba(110,184,160,0.3), rgba(110,184,160,0.1));
+  border-color: var(--mint); color: var(--mint);
+}
+.btn-known:hover { background: rgba(110,184,160,0.4); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(100,200,160,0.3); }
+.btn-unknown {
+  background: linear-gradient(135deg, rgba(255,143,171,0.3), rgba(255,143,171,0.1));
+  border-color: var(--sakura); color: var(--sakura);
+}
+.btn-unknown:hover { background: rgba(255,143,171,0.4); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(255,100,160,0.3); }
+.btn-shuffle {
+  background: var(--glass); border-color: rgba(255,255,255,0.2); color: var(--text-soft);
+}
+.btn-shuffle:hover { background: var(--glass-hover); }
+
+/* Mini glossary grid */
+.mini-grid-title {
+  font-size: 14px; font-weight: 700; color: var(--text-soft);
+  margin: 24px 0 14px; letter-spacing: 0.1em;
+}
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+.mini-card {
+  background: var(--glass-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px 14px;
+  cursor: pointer; transition: all 0.2s; backdrop-filter: blur(8px);
+  position: relative; overflow: hidden;
+}
+.mini-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,183,197,0.05), transparent);
+  opacity: 0; transition: opacity 0.2s;
+}
+.mini-card:hover { transform: translateY(-3px); border-color: var(--sakura); box-shadow: 0 8px 24px rgba(200,100,180,0.2); }
+.mini-card:hover::before { opacity: 1; }
+.mini-card.known { border-color: rgba(110,184,160,0.5); }
+.mini-card.wrong { border-color: rgba(255,100,120,0.5); }
+.mini-card .mc-en { font-size: 13px; font-weight: 700; color: var(--text); }
+.mini-card .mc-zh { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+.mini-card .mc-badge {
+  position: absolute; top: 8px; right: 8px;
+  font-size: 10px; border-radius: 999px; padding: 2px 8px;
+}
+.mini-card.known .mc-badge { background: rgba(110,184,160,0.2); color: var(--mint); }
+.mini-card.wrong .mc-badge { background: rgba(255,100,120,0.2); color: #FF8FA8; }
+
+/* ═══════════════════════════════════════════
+   EXAM MODE
+═══════════════════════════════════════════ */
+.exam-header {
+  text-align: center; margin-bottom: 28px;
+}
+.exam-header h2 {
+  font-size: 26px; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--peach));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.exam-progress-info {
+  font-size: 14px; color: var(--text-soft); margin-top: 8px;
+}
+.exam-score-bar {
+  display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap;
+}
+.score-chip {
+  padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
+  border: 1px solid;
+}
+.score-chip.correct { background: rgba(100,200,150,0.15); border-color: rgba(100,200,150,0.4); color: #80e0a0; }
+.score-chip.wrong-c { background: rgba(255,100,120,0.15); border-color: rgba(255,100,120,0.4); color: #FF8FA8; }
+
+.exam-question-card {
+  background: linear-gradient(145deg, rgba(25,10,50,0.95), rgba(38,12,65,0.95));
+  border: 1px solid var(--border);
+  border-radius: 24px; padding: 36px;
+  max-width: 700px; margin: 0 auto 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card);
+  position: relative; overflow: hidden;
+}
+.exam-question-card::before {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,183,197,0.06), transparent 70%);
+  pointer-events: none;
+}
+.exam-q-type {
+  font-size: 11px; letter-spacing: 2px; color: var(--sakura);
+  font-weight: 700; margin-bottom: 12px;
+}
+.exam-q-img {
+  width: 100%; height: 160px; object-fit: cover;
+  border-radius: 14px; margin-bottom: 20px;
+  filter: brightness(0.65) saturate(1.2);
+}
+.exam-question {
+  font-size: 20px; font-weight: 700; line-height: 1.4;
+  color: #fff; margin-bottom: 8px;
+}
+.exam-question-zh {
+  font-size: 14px; color: var(--text-soft); margin-bottom: 24px;
+}
+.exam-options {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media(max-width:560px) { .exam-options { grid-template-columns: 1fr; } }
+.exam-option {
+  background: var(--glass); border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: 14px; padding: 14px 18px;
+  cursor: pointer; transition: all 0.25s;
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  color: var(--text); text-align: left;
+  line-height: 1.3;
+}
+.exam-option:hover:not(:disabled) {
+  background: rgba(255,183,197,0.15);
+  border-color: var(--sakura);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(255,120,180,0.15);
+}
+.exam-option.correct-ans {
+  background: rgba(100,200,150,0.2) !important;
+  border-color: #80e0a0 !important;
+  color: #80e0a0;
+}
+.exam-option.wrong-ans {
+  background: rgba(255,100,120,0.2) !important;
+  border-color: #FF8FA8 !important;
+  color: #FF8FA8;
+}
+.exam-option:disabled { cursor: not-allowed; opacity: 0.7; }
+.option-label {
+  display: inline-block; width: 24px; height: 24px;
+  border-radius: 50%; background: rgba(255,255,255,0.08);
+  text-align: center; line-height: 24px; font-size: 12px;
+  font-weight: 900; margin-right: 10px; vertical-align: middle;
+  flex-shrink: 0;
+}
+.exam-feedback {
+  text-align: center; margin-top: 16px; min-height: 28px;
+  font-size: 15px; font-weight: 700;
+}
+.fb-correct { color: #80e0a0; }
+.fb-wrong { color: #FF8FA8; }
+.exam-next-btn {
+  display: block; margin: 16px auto 0;
+  background: linear-gradient(135deg, var(--sakura-deep), var(--lavender-deep));
+  border: none; border-radius: 999px;
+  padding: 12px 36px; font-family: inherit; font-size: 15px;
+  font-weight: 700; color: #fff; cursor: pointer;
+  transition: all 0.2s; letter-spacing: 0.05em;
+  box-shadow: 0 6px 20px rgba(180,80,220,0.3);
+}
+.exam-next-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(180,80,220,0.4); }
+
+/* Exam result */
+.exam-result {
+  text-align: center; padding: 40px 20px; display: none;
+}
+.result-ring {
+  width: 140px; height: 140px; border-radius: 50%;
+  background: conic-gradient(var(--sakura-deep) 0%, var(--lavender-deep) var(--pct,0%), rgba(255,255,255,0.1) var(--pct,0%) 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 0 40px rgba(255,100,180,0.3);
+}
+.result-ring-inner {
+  width: 110px; height: 110px; border-radius: 50%;
+  background: var(--bg-mid);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.result-pct { font-size: 30px; font-weight: 900; color: var(--sakura); }
+.result-pct-label { font-size: 12px; color: var(--text-soft); }
+.result-title { font-size: 24px; font-weight: 900; margin-bottom: 8px; }
+.result-subtitle { font-size: 15px; color: var(--text-soft); margin-bottom: 28px; }
+.result-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.result-btn {
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  padding: 12px 28px; border-radius: 999px; cursor: pointer;
+  border: 1px solid; transition: all 0.2s;
+}
+.result-btn-primary {
+  background: linear-gradient(135deg, var(--sakura-deep), var(--lavender-deep));
+  border: none; color: #fff;
+  box-shadow: 0 6px 20px rgba(200,80,200,0.3);
+}
+.result-btn-secondary {
+  background: var(--glass); border-color: var(--border); color: var(--text-soft);
+}
+.result-btn:hover { transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════
+   REVIEW MODE
+═══════════════════════════════════════════ */
+.review-header {
+  text-align: center; margin-bottom: 28px;
+}
+.review-header h2 {
+  font-size: 26px; font-weight: 900;
+  background: linear-gradient(135deg, #FF8FA8, #FFB7C5);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.review-empty {
+  text-align: center; padding: 60px 20px;
+  color: var(--text-soft);
+}
+.review-empty .re-icon { font-size: 60px; margin-bottom: 16px; }
+.review-empty p { font-size: 16px; }
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.review-card {
+  background: linear-gradient(145deg, rgba(255,80,100,0.08), rgba(30,10,50,0.9));
+  border: 1px solid rgba(255,100,130,0.3);
+  border-radius: 20px; padding: 24px;
+  backdrop-filter: blur(12px);
+  transition: all 0.2s;
+}
+.review-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,80,120,0.2); }
+.rc-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.rc-emoji { font-size: 32px; }
+.rc-title .rc-en { font-size: 18px; font-weight: 700; }
+.rc-title .rc-zh { font-size: 14px; color: var(--lavender); }
+.rc-def { font-size: 13px; color: rgba(220,200,255,0.8); line-height: 1.6; margin-bottom: 10px; }
+.rc-def-zh { font-size: 12px; color: var(--text-soft); line-height: 1.6; margin-bottom: 14px; }
+.rc-mark-btn {
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  padding: 6px 18px; border-radius: 999px; cursor: pointer;
+  background: rgba(110,184,160,0.15); border: 1px solid rgba(110,184,160,0.4);
+  color: var(--mint); transition: all 0.2s;
+}
+.rc-mark-btn:hover { background: rgba(110,184,160,0.3); }
+
+/* ═══════════════════════════════════════════
+   TOAST NOTIFICATION
+═══════════════════════════════════════════ */
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: rgba(20,8,45,0.95); border: 1px solid var(--border);
+  border-radius: 999px; padding: 12px 28px;
+  font-size: 14px; font-weight: 700; color: var(--text);
+  backdrop-filter: blur(20px); z-index: 9999;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 8px 32px rgba(180,80,220,0.3);
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); }
+::-webkit-scrollbar-thumb { background: rgba(255,183,197,0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,183,197,0.5); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width: 600px) {
+  .flashcard { height: 480px; }
+  .card-body { padding: 16px 20px 20px; }
+  .exam-question-card { padding: 24px 20px; }
+}
+
+/* Unit color badges */
+.unit-1 { background: rgba(255,143,171,0.2); color: #FF8FAB; border: 1px solid rgba(255,143,171,0.4); }
+.unit-2 { background: rgba(155,132,212,0.2); color: #B4A0F0; border: 1px solid rgba(155,132,212,0.4); }
+.unit-3 { background: rgba(110,184,160,0.2); color: #80DDB8; border: 1px solid rgba(110,184,160,0.4); }
+.unit-4 { background: rgba(112,152,212,0.2); color: #90B8F0; border: 1px solid rgba(112,152,212,0.4); }
+.unit-5 { background: rgba(212,160,106,0.2); color: #F0C880; border: 1px solid rgba(212,160,106,0.4); }
+.unit-6 { background: rgba(212,96,106,0.2); color: #F09098; border: 1px solid rgba(212,96,106,0.4); }
+
+/* Animated decorative orbs */
+.orb {
+  position: fixed; border-radius: 50%;
+  pointer-events: none; z-index: 0;
+  animation: orbFloat ease-in-out infinite;
+  filter: blur(60px);
+}
+.orb-1 { width:300px; height:300px; top:-100px; right:-80px; background:rgba(255,100,200,0.08); animation-duration:12s; }
+.orb-2 { width:400px; height:400px; bottom:-150px; left:-100px; background:rgba(100,60,220,0.1); animation-duration:16s; animation-delay:-6s; }
+.orb-3 { width:200px; height:200px; top:40%; right:5%; background:rgba(80,200,220,0.06); animation-duration:10s; animation-delay:-3s; }
+@keyframes orbFloat {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.1); }
+}
+</style>
+</head>
+<body>
+
+<!-- Background layers -->
+<div class="bg-layer"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="stars" id="stars"></div>
+<div class="sakura-wrap" id="sakura"></div>
+
+<div id="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-badge">✦ CANADA GRADE 11 BIOLOGY ✦</div>
+    <h1>
+      🌸 生物词汇学习系统
+      <span>Biology Glossary · 125 Terms</span>
+    </h1>
+    <div class="header-stats">
+      <div class="stat-chip">总词汇 <strong id="stat-total">125</strong></div>
+      <div class="stat-chip">已掌握 <strong id="stat-known">0</strong></div>
+      <div class="stat-chip">待复习 <strong id="stat-wrong">0</strong></div>
+      <div class="stat-chip">今日目标 <strong>🎯 20</strong></div>
+    </div>
+  </header>
+
+  <!-- MODE TABS -->
+  <div class="mode-tabs">
+    <button class="mode-tab active" onclick="setMode('learn')">📚 学习模式 Learn</button>
+    <button class="mode-tab" onclick="setMode('exam')">📝 考试模式 Exam</button>
+    <button class="mode-tab" onclick="setMode('review')">❌ 错题复习 Review</button>
+  </div>
+
+  <!-- ═══ LEARNING MODE ═══ -->
+  <div id="mode-learn">
+
+    <!-- Unit filters -->
+    <div class="unit-filters">
+      <button class="unit-btn active" data-unit="0" onclick="setUnit(0)">🌟 全部 All</button>
+      <button class="unit-btn" data-unit="1" onclick="setUnit(1)">🔬 单元1 细胞多样性</button>
+      <button class="unit-btn" data-unit="2" onclick="setUnit(2)">🧬 单元2 遗传过程</button>
+      <button class="unit-btn" data-unit="3" onclick="setUnit(3)">🦕 单元3 进化论</button>
+      <button class="unit-btn" data-unit="4" onclick="setUnit(4)">🫀 单元4 动物结构</button>
+      <button class="unit-btn" data-unit="5" onclick="setUnit(5)">🌿 单元5 植物学</button>
+      <button class="unit-btn" data-unit="6" onclick="setUnit(6)">🌍 单元6 生态系统</button>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-label">学习进度</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="learn-progress-bar" style="width:0%"></div>
+      </div>
+      <div class="progress-pct" id="learn-progress-pct">0%</div>
+    </div>
+
+    <!-- Card navigation -->
+    <div class="card-nav">
+      <button class="nav-btn" onclick="prevCard()">◀</button>
+      <div class="card-counter" id="card-counter">1 / 125</div>
+      <button class="nav-btn" onclick="nextCard()">▶</button>
+    </div>
+
+    <!-- Flashcard -->
+    <div class="flashcard-scene" onclick="flipCard()">
+      <div class="flashcard" id="flashcard">
+        <!-- FRONT -->
+        <div class="card-face card-front" id="card-front">
+          <div class="card-unit-badge unit-1" id="card-unit-badge">Unit 1</div>
+          <div class="card-emoji" id="card-emoji">🔬</div>
+          <div class="card-en" id="card-en">Cell</div>
+          <div class="card-zh" id="card-zh">细胞</div>
+          <div class="card-phonetic" id="card-phonetic">/sɛl/</div>
+          <div class="card-flip-hint">点击翻转 · Click to flip ↻</div>
+        </div>
+        <!-- BACK -->
+        <div class="card-face card-back" id="card-back">
+          <div class="card-img-wrap">
+            <img id="card-img" src="" alt="biology image" onerror="this.style.display='none'">
+            <div class="card-img-overlay"></div>
+            <div class="card-img-label" id="card-img-label">Cell</div>
+          </div>
+          <div class="card-body">
+            <div class="card-section-title">📖 Definition · 定义</div>
+            <div class="card-def-en" id="card-def-en"></div>
+            <div class="card-def-zh" id="card-def-zh"></div>
+            <div class="card-divider"></div>
+            <div class="card-section-title">💡 Example · 例子</div>
+            <div class="card-ex-en" id="card-ex-en"></div>
+            <div class="card-ex-zh" id="card-ex-zh"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="card-actions">
+      <button class="action-btn btn-unknown" onclick="markWrong()">🔁 还不会 · Review Later</button>
+      <button class="action-btn btn-shuffle" onclick="shuffleCards()">🔀 随机 · Shuffle</button>
+      <button class="action-btn btn-known" onclick="markKnown()">✓ 已掌握 · Got It</button>
+    </div>
+
+    <!-- Mini glossary grid -->
+    <div class="mini-grid-title">📋 本单元词汇列表 · Term List</div>
+    <div class="mini-grid" id="mini-grid"></div>
+  </div>
+
+  <!-- ═══ EXAM MODE ═══ -->
+  <div id="mode-exam" style="display:none">
+    <div class="exam-header">
+      <h2>📝 词汇考试 · Vocabulary Exam</h2>
+      <div class="exam-progress-info" id="exam-progress-info">题目 1 / 20 · Question 1 of 20</div>
+      <div class="exam-score-bar">
+        <div class="score-chip correct">✓ 正确 <span id="exam-correct-count">0</span></div>
+        <div class="score-chip wrong-c">✗ 错误 <span id="exam-wrong-count">0</span></div>
+      </div>
+    </div>
+
+    <div id="exam-main">
+      <div class="exam-question-card">
+        <div class="exam-q-type">MULTIPLE CHOICE · 单项选择</div>
+        <img class="exam-q-img" id="exam-img" src="" alt="">
+        <div class="exam-question" id="exam-question">What is the basic structural unit of all living organisms?</div>
+        <div class="exam-question-zh" id="exam-question-zh">所有生物体的基本结构单位是什么？</div>
+        <div class="exam-options" id="exam-options"></div>
+        <div class="exam-feedback" id="exam-feedback"></div>
+        <button class="exam-next-btn" id="exam-next-btn" onclick="nextQuestion()" style="display:none">下一题 Next →</button>
+      </div>
+    </div>
+
+    <!-- Result screen -->
+    <div class="exam-result" id="exam-result">
+      <div class="result-ring" id="result-ring">
+        <div class="result-ring-inner">
+          <div class="result-pct" id="result-pct">0%</div>
+          <div class="result-pct-label">得分率</div>
+        </div>
+      </div>
+      <div class="result-title" id="result-title">🎉 测试完成!</div>
+      <div class="result-subtitle" id="result-subtitle"></div>
+      <div class="result-btns">
+        <button class="result-btn result-btn-primary" onclick="startExam()">🔄 再测一次 Retry</button>
+        <button class="result-btn result-btn-secondary" onclick="setMode('review')">❌ 查看错题 Review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ REVIEW MODE ═══ -->
+  <div id="mode-review" style="display:none">
+    <div class="review-header">
+      <h2>❌ 错题复习 · Error Review</h2>
+    </div>
+    <div id="review-content"></div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// GLOSSARY DATA — 125 Terms
+// ═══════════════════════════════════════════
+const GLOSSARY = [
+// ── UNIT 1: Diversity of Living Things ──────────────────
+{id:1,unit:1,en:"Cell",zh:"细胞",emoji:"🔬",
+ def_en:"The basic structural and functional unit of all living organisms.",
+ def_zh:"所有生物体的基本结构和功能单位。",
+ ex_en:"A human red blood cell is approximately 8 micrometres in diameter and carries oxygen through blood.",
+ ex_zh:"人体红细胞直径约8微米，负责通过血液运输氧气。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:2,unit:1,en:"Prokaryote",zh:"原核生物",emoji:"🦠",
+ def_en:"A single-celled organism that lacks a membrane-bound nucleus and other membrane-bound organelles.",
+ def_zh:"没有膜包裹细胞核和细胞器的单细胞生物。",
+ ex_en:"Bacteria such as E. coli are prokaryotes; their DNA floats freely in the cytoplasm.",
+ ex_zh:"大肠杆菌等细菌是原核生物，其DNA自由漂浮于细胞质中。",
+ img:"https://images.unsplash.com/photo-1628077862617-83e45c5c1a9e?auto=format&w=700&q=80"},
+
+{id:3,unit:1,en:"Eukaryote",zh:"真核生物",emoji:"🧫",
+ def_en:"An organism whose cells contain a membrane-bound nucleus and other membrane-bound organelles.",
+ def_zh:"细胞具有膜包裹细胞核和膜包裹细胞器的生物体。",
+ ex_en:"Animals, plants, fungi, and protists are all eukaryotes.",
+ ex_zh:"动物、植物、真菌和原生生物都是真核生物。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:4,unit:1,en:"Cell Membrane",zh:"细胞膜",emoji:"🫧",
+ def_en:"A flexible phospholipid bilayer that surrounds the cell, regulating what enters and exits.",
+ def_zh:"由磷脂双分子层构成的柔性膜，调控物质进出细胞。",
+ ex_en:"The cell membrane uses transport proteins to allow glucose to pass into the cell.",
+ ex_zh:"细胞膜利用转运蛋白允许葡萄糖进入细胞。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:5,unit:1,en:"Cell Wall",zh:"细胞壁",emoji:"🧱",
+ def_en:"A rigid layer found outside the cell membrane in plants, fungi, and bacteria, providing structural support.",
+ def_zh:"植物、真菌和细菌细胞膜外的坚硬层，提供结构支撑。",
+ ex_en:"Plant cell walls are made of cellulose, giving them rigidity and a fixed shape.",
+ ex_zh:"植物细胞壁由纤维素构成，赋予细胞硬度和固定形状。",
+ img:"https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?auto=format&w=700&q=80"},
+
+{id:6,unit:1,en:"Nucleus",zh:"细胞核",emoji:"⚫",
+ def_en:"The membrane-bound organelle that contains the cell's DNA and controls cell activities.",
+ def_zh:"含有细胞DNA、控制细胞活动的膜包裹细胞器。",
+ ex_en:"The nucleus sends mRNA out to ribosomes to direct protein synthesis.",
+ ex_zh:"细胞核向核糖体发出mRNA，指导蛋白质合成。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:7,unit:1,en:"Mitochondria",zh:"线粒体",emoji:"⚡",
+ def_en:"Organelles that generate most of the cell's ATP through cellular respiration; the 'powerhouse of the cell'.",
+ def_zh:"通过细胞呼吸产生大部分ATP的细胞器，被称为'细胞的动力工厂'。",
+ ex_en:"Muscle cells have many mitochondria because they require large amounts of energy.",
+ ex_zh:"肌肉细胞含有大量线粒体，因为肌肉活动需要大量能量。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:8,unit:1,en:"Chloroplast",zh:"叶绿体",emoji:"🍃",
+ def_en:"Organelle found in plant cells that conducts photosynthesis, converting light energy into glucose.",
+ def_zh:"植物细胞中进行光合作用的细胞器，将光能转化为葡萄糖。",
+ ex_en:"Chloroplasts contain chlorophyll pigments that absorb red and blue light for photosynthesis.",
+ ex_zh:"叶绿体含有叶绿素色素，吸收红光和蓝光进行光合作用。",
+ img:"https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?auto=format&w=700&q=80"},
+
+{id:9,unit:1,en:"Ribosome",zh:"核糖体",emoji:"🔩",
+ def_en:"Tiny organelles (in cytoplasm or on ER) that assemble proteins using mRNA instructions.",
+ def_zh:"位于细胞质或内质网上的微小细胞器，按mRNA指令合成蛋白质。",
+ ex_en:"Ribosomes translate the mRNA codon sequence into a chain of amino acids.",
+ ex_zh:"核糖体将mRNA密码子序列翻译为氨基酸链。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:10,unit:1,en:"Endoplasmic Reticulum",zh:"内质网",emoji:"🌀",
+ def_en:"A network of membranes involved in protein and lipid synthesis and transport within the cell.",
+ def_zh:"参与细胞内蛋白质和脂质合成与运输的膜网络系统。",
+ ex_en:"Rough ER has ribosomes and makes proteins; smooth ER synthesizes lipids.",
+ ex_zh:"粗面内质网附有核糖体负责蛋白质合成；光面内质网负责脂质合成。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:11,unit:1,en:"Golgi Apparatus",zh:"高尔基体",emoji:"📦",
+ def_en:"An organelle that packages, modifies, and ships proteins and lipids to their destinations.",
+ def_zh:"对蛋白质和脂质进行包装、修饰和分发的细胞器。",
+ ex_en:"The Golgi apparatus tags proteins with molecular 'addresses' directing them to the correct location.",
+ ex_zh:"高尔基体为蛋白质贴上分子'地址标签'，将其导向正确位置。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:12,unit:1,en:"Vacuole",zh:"液泡",emoji:"💧",
+ def_en:"A membrane-bound sac used for storage; large central vacuoles in plant cells maintain turgor pressure.",
+ def_zh:"用于储存物质的膜包裹囊泡；植物细胞中的大型中央液泡维持膨压。",
+ ex_en:"A plant's central vacuole fills with water and pushes outward, keeping the plant stem upright.",
+ ex_zh:"植物中央液泡充水向外推，使茎保持直立。",
+ img:"https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?auto=format&w=700&q=80"},
+
+{id:13,unit:1,en:"Cytoplasm",zh:"细胞质",emoji:"🫙",
+ def_en:"The jelly-like fluid inside the cell membrane that surrounds all organelles and supports chemical reactions.",
+ def_zh:"细胞膜内包裹所有细胞器的胶状液体，支持化学反应。",
+ ex_en:"Glycolysis occurs in the cytoplasm, breaking glucose into pyruvate for energy.",
+ ex_zh:"糖酵解在细胞质中进行，将葡萄糖分解为丙酮酸以释放能量。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:14,unit:1,en:"Taxonomy",zh:"分类学",emoji:"🗂️",
+ def_en:"The science of identifying, naming, and classifying organisms into hierarchical groups.",
+ def_zh:"识别、命名和将生物体分类到层次群体中的科学。",
+ ex_en:"Carl Linnaeus developed the modern taxonomy system used worldwide today.",
+ ex_zh:"林奈建立了现今全球使用的现代分类学系统。",
+ img:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&w=700&q=80"},
+
+{id:15,unit:1,en:"Binomial Nomenclature",zh:"双名法",emoji:"📛",
+ def_en:"The system of giving each species a unique two-part Latin name (genus + species).",
+ def_zh:"给每个物种赋予独特的两部分拉丁文名称（属名+种名）的系统。",
+ ex_en:"Homo sapiens is the binomial name for modern humans; Homo = genus, sapiens = species.",
+ ex_zh:"智人（Homo sapiens）是现代人的双名法名称；Homo为属名，sapiens为种名。",
+ img:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&w=700&q=80"},
+
+{id:16,unit:1,en:"Virus",zh:"病毒",emoji:"🦠",
+ def_en:"A non-living infectious particle consisting of genetic material (DNA or RNA) surrounded by a protein coat.",
+ def_zh:"由蛋白质外壳包裹遗传物质（DNA或RNA）构成的非生命感染性颗粒。",
+ ex_en:"The influenza virus infects respiratory cells by injecting its RNA to hijack protein synthesis.",
+ ex_zh:"流感病毒通过注入RNA感染呼吸道细胞，劫持蛋白质合成机制。",
+ img:"https://images.unsplash.com/photo-1584118624012-df056829fbd0?auto=format&w=700&q=80"},
+
+{id:17,unit:1,en:"Biodiversity",zh:"生物多样性",emoji:"🌿",
+ def_en:"The variety of life on Earth, including genetic diversity, species diversity, and ecosystem diversity.",
+ def_zh:"地球上生命的多样性，包括基因多样性、物种多样性和生态系统多样性。",
+ ex_en:"The Amazon rainforest has extraordinary biodiversity, hosting millions of plant and animal species.",
+ ex_zh:"亚马逊雨林具有极高的生物多样性，拥有数百万种动植物物种。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:18,unit:1,en:"Organelle",zh:"细胞器",emoji:"🔧",
+ def_en:"A specialized structure within a cell that carries out specific functions, analogous to organs in a body.",
+ def_zh:"细胞内执行特定功能的专门结构，类似于机体中的器官。",
+ ex_en:"The mitochondrion, chloroplast, and nucleus are all examples of organelles.",
+ ex_zh:"线粒体、叶绿体和细胞核都是细胞器的例子。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:19,unit:1,en:"Diffusion",zh:"扩散",emoji:"💨",
+ def_en:"The passive movement of molecules from a region of high concentration to low concentration.",
+ def_zh:"分子从高浓度区域自发移动到低浓度区域的被动过程。",
+ ex_en:"Oxygen diffuses from the alveoli (high O₂) into blood capillaries (low O₂) during breathing.",
+ ex_zh:"呼吸时氧气从氧浓度高的肺泡扩散到氧浓度低的毛细血管中。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:20,unit:1,en:"Osmosis",zh:"渗透作用",emoji:"🌊",
+ def_en:"The diffusion of water across a semipermeable membrane from a region of lower solute concentration to higher.",
+ def_zh:"水分子通过半透膜从低溶质浓度区域向高溶质浓度区域扩散的过程。",
+ ex_en:"When plant roots absorb water from moist soil, osmosis is at work.",
+ ex_zh:"植物根部从湿润土壤吸收水分时，渗透作用在发挥作用。",
+ img:"https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?auto=format&w=700&q=80"},
+
+// ── UNIT 2: Genetic Processes ────────────────────────────
+{id:21,unit:2,en:"DNA",zh:"脱氧核糖核酸",emoji:"🧬",
+ def_en:"Deoxyribonucleic acid; the double-helical molecule that carries hereditary information in living organisms.",
+ def_zh:"脱氧核糖核酸；携带生物体遗传信息的双螺旋分子。",
+ ex_en:"DNA is made of four nucleotide bases: adenine, thymine, guanine, and cytosine (A, T, G, C).",
+ ex_zh:"DNA由四种核苷酸碱基组成：腺嘌呤、胸腺嘧啶、鸟嘌呤和胞嘧啶（A、T、G、C）。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:22,unit:2,en:"Gene",zh:"基因",emoji:"🔑",
+ def_en:"A segment of DNA that codes for a specific protein or functional RNA molecule.",
+ def_zh:"编码特定蛋白质或功能性RNA分子的DNA片段。",
+ ex_en:"The gene for eye colour determines whether a person has blue, green, or brown eyes.",
+ ex_zh:"控制眼睛颜色的基因决定一个人是蓝眼、绿眼还是棕眼。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:23,unit:2,en:"Chromosome",zh:"染色体",emoji:"🎗️",
+ def_en:"A tightly coiled structure of DNA and proteins (histones) that carries genes; humans have 46 chromosomes.",
+ def_zh:"由DNA和蛋白质（组蛋白）紧密卷绕成的携带基因的结构；人类有46条染色体。",
+ ex_en:"During cell division, chromosomes condense and become visible under a light microscope.",
+ ex_zh:"细胞分裂时，染色体压缩，可在光学显微镜下观察到。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:24,unit:2,en:"Allele",zh:"等位基因",emoji:"🔀",
+ def_en:"An alternative form of a gene that can exist at the same locus on homologous chromosomes.",
+ def_zh:"同源染色体相同位点上存在的基因的不同形式。",
+ ex_en:"The alleles for flower color in peas can be either purple (B) or white (b).",
+ ex_zh:"豌豆花色的等位基因可以是紫色（B）或白色（b）。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:25,unit:2,en:"Dominant",zh:"显性",emoji:"👑",
+ def_en:"An allele that is expressed in the phenotype even when only one copy is present.",
+ def_zh:"即使只有一个拷贝也能在表现型中表达出来的等位基因。",
+ ex_en:"Brown eye colour is dominant; one copy of the brown allele masks the blue allele.",
+ ex_zh:"棕色眼睛是显性的；一个棕色等位基因就能遮盖蓝色等位基因。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:26,unit:2,en:"Recessive",zh:"隐性",emoji:"🫥",
+ def_en:"An allele that is only expressed in the phenotype when two copies are present (homozygous).",
+ def_zh:"只有存在两个拷贝（纯合）时才能在表现型中表达的等位基因。",
+ ex_en:"Cystic fibrosis is caused by a recessive allele; individuals must inherit two copies to show symptoms.",
+ ex_zh:"囊性纤维化由隐性等位基因引起；个体必须遗传两个拷贝才会出现症状。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:27,unit:2,en:"Genotype",zh:"基因型",emoji:"🔡",
+ def_en:"The genetic makeup of an organism; the specific alleles an individual carries.",
+ def_zh:"生物体的遗传组成；个体携带的特定等位基因。",
+ ex_en:"An organism with genotype Bb is heterozygous for that trait.",
+ ex_zh:"基因型为Bb的生物体对该性状呈杂合状态。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:28,unit:2,en:"Phenotype",zh:"表现型",emoji:"👁️",
+ def_en:"The observable physical traits of an organism resulting from its genotype and environment.",
+ def_zh:"由基因型与环境共同决定的生物体可观察的物理性状。",
+ ex_en:"Height and eye colour are phenotypes influenced by both genes and environment.",
+ ex_zh:"身高和眼睛颜色是受基因和环境共同影响的表现型。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:29,unit:2,en:"Homozygous",zh:"纯合子",emoji:"♾️",
+ def_en:"Having two identical alleles for a particular gene (e.g., BB or bb).",
+ def_zh:"对特定基因携带两个相同等位基因（如BB或bb）。",
+ ex_en:"A homozygous dominant plant (BB) will always produce purple flowers.",
+ ex_zh:"纯合显性植物（BB）将始终产生紫色花朵。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:30,unit:2,en:"Heterozygous",zh:"杂合子",emoji:"🔄",
+ def_en:"Having two different alleles for a particular gene (e.g., Bb); also called a carrier.",
+ def_zh:"对特定基因携带两个不同等位基因（如Bb）；也称为携带者。",
+ ex_en:"A heterozygous individual (Bb) carries both a dominant and a recessive allele.",
+ ex_zh:"杂合子个体（Bb）同时携带显性和隐性等位基因。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:31,unit:2,en:"Punnett Square",zh:"庞纳特方格",emoji:"⬜",
+ def_en:"A grid diagram used to predict the probability of offspring genotypes and phenotypes from a cross.",
+ def_zh:"用于预测杂交后代基因型和表现型概率的方格图。",
+ ex_en:"A Punnett square of Bb × Bb shows a 3:1 phenotype ratio of dominant to recessive.",
+ ex_zh:"Bb × Bb的庞纳特方格显示显性与隐性表现型比例为3:1。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:32,unit:2,en:"Meiosis",zh:"减数分裂",emoji:"➗",
+ def_en:"Cell division that produces four haploid gametes from one diploid cell; creates genetic diversity.",
+ def_zh:"从一个二倍体细胞产生四个单倍体配子的细胞分裂；产生遗传多样性。",
+ ex_en:"Meiosis includes two rounds of division (meiosis I and II), generating sperm or egg cells.",
+ ex_zh:"减数分裂包括两轮分裂（减数第一次和第二次分裂），产生精子或卵细胞。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:33,unit:2,en:"Mitosis",zh:"有丝分裂",emoji:"✂️",
+ def_en:"Cell division producing two genetically identical daughter cells with the same chromosome number as the parent.",
+ def_zh:"产生两个与亲代细胞染色体数目相同的遗传上完全相同的子细胞的细胞分裂。",
+ ex_en:"Skin cells divide by mitosis to replace damaged or lost cells.",
+ ex_zh:"皮肤细胞通过有丝分裂更换受损或丢失的细胞。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:34,unit:2,en:"Mutation",zh:"突变",emoji:"⚠️",
+ def_en:"A permanent change in the DNA sequence that may alter the function of a gene.",
+ def_zh:"DNA序列的永久性变化，可能改变基因功能。",
+ ex_en:"A point mutation in the HBB gene causes sickle cell disease by changing one amino acid in haemoglobin.",
+ ex_zh:"HBB基因的点突变导致镰刀型细胞贫血症，使血红蛋白中的一个氨基酸发生改变。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:35,unit:2,en:"Transcription",zh:"转录",emoji:"📝",
+ def_en:"The synthesis of mRNA from a DNA template by RNA polymerase, occurring in the nucleus.",
+ def_zh:"在细胞核中，RNA聚合酶以DNA为模板合成mRNA的过程。",
+ ex_en:"During transcription, RNA polymerase reads the DNA template and builds a complementary mRNA strand.",
+ ex_zh:"转录过程中，RNA聚合酶读取DNA模板，构建互补的mRNA链。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:36,unit:2,en:"Translation",zh:"翻译",emoji:"🔤",
+ def_en:"The process of building a protein from mRNA instructions at the ribosome.",
+ def_zh:"核糖体依据mRNA指令构建蛋白质的过程。",
+ ex_en:"Ribosomes read mRNA codons three bases at a time, adding one amino acid per codon.",
+ ex_zh:"核糖体每次读取mRNA三个碱基的密码子，每个密码子添加一个氨基酸。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:37,unit:2,en:"RNA",zh:"核糖核酸",emoji:"🧵",
+ def_en:"Ribonucleic acid; a single-stranded nucleic acid that carries genetic information from DNA to ribosomes.",
+ def_zh:"核糖核酸；携带DNA遗传信息到核糖体的单链核酸。",
+ ex_en:"mRNA carries the genetic code; tRNA brings amino acids; rRNA forms part of the ribosome.",
+ ex_zh:"mRNA携带遗传密码；tRNA携带氨基酸；rRNA构成核糖体的一部分。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:38,unit:2,en:"Codon",zh:"密码子",emoji:"🔣",
+ def_en:"A three-nucleotide sequence on mRNA that codes for a specific amino acid or stop/start signal.",
+ def_zh:"mRNA上编码特定氨基酸或起始/终止信号的三核苷酸序列。",
+ ex_en:"The codon AUG is the start codon and codes for the amino acid methionine.",
+ ex_zh:"密码子AUG是起始密码子，编码氨基酸甲硫氨酸。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:39,unit:2,en:"Amino Acid",zh:"氨基酸",emoji:"🔗",
+ def_en:"The building block of proteins; 20 types exist, and their sequence determines protein shape and function.",
+ def_zh:"蛋白质的基本构成单位；共有20种，其序列决定蛋白质的形状和功能。",
+ ex_en:"Glycine, alanine, and leucine are common amino acids found in many proteins.",
+ ex_zh:"甘氨酸、丙氨酸和亮氨酸是许多蛋白质中常见的氨基酸。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:40,unit:2,en:"Sex-linked Trait",zh:"伴性遗传",emoji:"⚧️",
+ def_en:"A trait encoded by a gene located on a sex chromosome (usually X), showing different patterns in males vs. females.",
+ def_zh:"由性染色体（通常是X染色体）上的基因编码的性状，在男女中表现不同。",
+ ex_en:"Colour blindness is X-linked; males only need one recessive allele to be colour blind.",
+ ex_zh:"色盲是X连锁遗传的；男性只需一个隐性等位基因就会出现色盲。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:41,unit:2,en:"Gamete",zh:"配子",emoji:"🥚",
+ def_en:"A reproductive cell (sperm or egg) that is haploid (n) and fuses during fertilization.",
+ def_zh:"生殖细胞（精子或卵子），为单倍体（n），在受精时融合。",
+ ex_en:"Human sperm and eggs are gametes; each carries 23 chromosomes.",
+ ex_zh:"人类精子和卵子是配子，各携带23条染色体。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+// ── UNIT 3: Evolution ─────────────────────────────────────
+{id:42,unit:3,en:"Natural Selection",zh:"自然选择",emoji:"🎯",
+ def_en:"The process by which organisms with favourable heritable traits survive and reproduce more successfully.",
+ def_zh:"具有有利遗传性状的生物体能够更成功地生存和繁殖的过程。",
+ ex_en:"Peppered moths with dark coloration survived better in industrial England due to camouflage.",
+ ex_zh:"工业革命时期英国，深色的椒花蛾由于伪装效果更好而存活率更高。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:43,unit:3,en:"Adaptation",zh:"适应",emoji:"🦎",
+ def_en:"A heritable trait that increases an organism's fitness in its environment over time.",
+ def_zh:"随时间推移增加生物体在其环境中适应度的可遗传性状。",
+ ex_en:"The thick fur of arctic foxes is an adaptation to extreme cold temperatures.",
+ ex_zh:"北极狐的浓密皮毛是对极端寒冷温度的适应。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:44,unit:3,en:"Evolution",zh:"进化",emoji:"🦴",
+ def_en:"The change in heritable characteristics of biological populations over successive generations.",
+ def_zh:"生物种群世代间可遗传性状的改变。",
+ ex_en:"Modern horses evolved from small, multi-toed ancestors over millions of years.",
+ ex_zh:"现代马是经过数百万年从小型多趾祖先进化而来的。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:45,unit:3,en:"Fossil",zh:"化石",emoji:"🦕",
+ def_en:"The preserved remains or traces of ancient organisms found in sedimentary rock, providing evolutionary evidence.",
+ def_zh:"保存在沉积岩中的古代生物遗骸或痕迹，为进化提供证据。",
+ ex_en:"The fossil of Archaeopteryx shows features of both dinosaurs and modern birds.",
+ ex_zh:"始祖鸟化石同时具有恐龙和现代鸟类的特征。",
+ img:"https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?auto=format&w=700&q=80"},
+
+{id:46,unit:3,en:"Variation",zh:"变异",emoji:"🌈",
+ def_en:"Differences in traits among individuals of the same species, arising from mutation, recombination, or environment.",
+ def_zh:"同一物种个体间性状的差异，由突变、重组或环境引起。",
+ ex_en:"Variation in beak sizes among Darwin's finches allowed different species to exploit different food sources.",
+ ex_zh:"达尔文雀喙部大小的变异使不同物种能够利用不同的食物来源。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:47,unit:3,en:"Speciation",zh:"物种形成",emoji:"🌱",
+ def_en:"The evolutionary process by which populations diverge into separate species due to reproductive isolation.",
+ def_zh:"由于生殖隔离，种群分化形成独立物种的进化过程。",
+ ex_en:"Allopatric speciation occurs when a population is split geographically and evolves independently.",
+ ex_zh:"地理隔离导致异域性物种形成，种群分开后独立进化。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:48,unit:3,en:"Homologous Structures",zh:"同源结构",emoji:"🦴",
+ def_en:"Body parts that share a common evolutionary origin, even if they now serve different functions.",
+ def_zh:"具有共同进化起源的身体结构，即使现在功能不同。",
+ ex_en:"The human arm, whale flipper, and bat wing are homologous structures—all derived from the same ancestor.",
+ ex_zh:"人臂、鲸鳍和蝙蝠翅膀是同源结构，都源自同一祖先。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:49,unit:3,en:"Vestigial Structures",zh:"退化结构",emoji:"🦶",
+ def_en:"Remnants of structures that were functional in ancestral organisms but have lost their original function.",
+ def_zh:"在祖先生物中有功能但在后代中已失去原有功能的残余结构。",
+ ex_en:"The human appendix and whale's pelvic bones are vestigial structures.",
+ ex_zh:"人类阑尾和鲸鱼骨盆骨是退化结构。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:50,unit:3,en:"Genetic Drift",zh:"遗传漂变",emoji:"🎲",
+ def_en:"Random changes in allele frequencies in a population, most significant in small populations.",
+ def_zh:"种群中等位基因频率的随机变化，在小种群中影响最为显著。",
+ ex_en:"The founder effect is a type of genetic drift where a small group colonizes a new area.",
+ ex_zh:"奠基者效应是遗传漂变的一种类型，发生在小群体迁入新地区时。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:51,unit:3,en:"Gene Pool",zh:"基因库",emoji:"🏊",
+ def_en:"The total collection of alleles in a population at any given time.",
+ def_zh:"特定时间点一个种群中所有等位基因的总集合。",
+ ex_en:"A larger, more diverse gene pool makes a species more resilient to environmental changes.",
+ ex_zh:"更大、更多样化的基因库使物种对环境变化更具适应能力。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:52,unit:3,en:"Extinction",zh:"灭绝",emoji:"💀",
+ def_en:"The permanent disappearance of a species when all its members have died.",
+ def_zh:"物种所有成员死亡后的永久性消失。",
+ ex_en:"The dodo became extinct in the 17th century due to hunting and invasive species introduction.",
+ ex_zh:"渡渡鸟因遭到猎杀和引入入侵物种，于17世纪灭绝。",
+ img:"https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?auto=format&w=700&q=80"},
+
+{id:53,unit:3,en:"Common Ancestor",zh:"共同祖先",emoji:"🌳",
+ def_en:"An ancestral organism from which two or more species have evolved through divergent evolution.",
+ def_zh:"两个或多个物种通过分歧进化而来的祖先生物。",
+ ex_en:"Humans and chimpanzees share a common ancestor that lived approximately 6–7 million years ago.",
+ ex_zh:"人类和黑猩猩共享一个约600-700万年前生活的共同祖先。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:54,unit:3,en:"Fitness",zh:"适应度",emoji:"💪",
+ def_en:"An organism's ability to survive and reproduce in its environment relative to others of its species.",
+ def_zh:"生物体相对于同种其他个体在其环境中生存和繁殖的能力。",
+ ex_en:"A well-camouflaged deer has higher fitness in a forest environment than a brightly coloured one.",
+ ex_zh:"在森林环境中，伪装良好的鹿比颜色鲜艳的鹿具有更高的适应度。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:55,unit:3,en:"Phylogeny",zh:"系统发育",emoji:"🌿",
+ def_en:"The evolutionary history and relationships among organisms or groups of organisms.",
+ def_zh:"生物体或生物群体之间的进化历史和亲缘关系。",
+ ex_en:"Phylogenetic trees (cladograms) show how different species branched from common ancestors.",
+ ex_zh:"系统发育树（支序图）显示不同物种如何从共同祖先分支而来。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+// ── UNIT 4: Animals: Structure and Function ──────────────
+{id:56,unit:4,en:"Tissue",zh:"组织",emoji:"🧻",
+ def_en:"A group of cells with similar structure and function working together to perform a specific task.",
+ def_zh:"结构和功能相似的细胞组成的，共同执行特定任务的集合。",
+ ex_en:"Muscle tissue is composed of cells that can contract to produce movement.",
+ ex_zh:"肌肉组织由能够收缩产生运动的细胞组成。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:57,unit:4,en:"Organ",zh:"器官",emoji:"🫀",
+ def_en:"A structure made of two or more tissues that work together to perform specific body functions.",
+ def_zh:"由两种或两种以上组织组成，共同执行特定身体功能的结构。",
+ ex_en:"The heart is an organ made of cardiac muscle, connective tissue, and nerve tissue.",
+ ex_zh:"心脏是由心肌、结缔组织和神经组织构成的器官。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:58,unit:4,en:"Organ System",zh:"器官系统",emoji:"🫁",
+ def_en:"A group of organs that work together to perform major bodily functions.",
+ def_zh:"共同执行主要身体功能的器官群体。",
+ ex_en:"The digestive system includes the mouth, esophagus, stomach, and intestines working as one system.",
+ ex_zh:"消化系统包括口腔、食道、胃和肠道，共同作为一个系统运作。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:59,unit:4,en:"Homeostasis",zh:"稳态",emoji:"⚖️",
+ def_en:"The maintenance of a stable internal environment despite changes in the external environment.",
+ def_zh:"尽管外部环境变化，仍维持稳定内部环境的过程。",
+ ex_en:"Sweating is a homeostatic mechanism that cools the body when core temperature rises.",
+ ex_zh:"出汗是体温升高时冷却身体的稳态机制。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:60,unit:4,en:"Neuron",zh:"神经元",emoji:"⚡",
+ def_en:"A specialized cell of the nervous system that transmits electrical and chemical signals.",
+ def_zh:"神经系统中传输电信号和化学信号的专门细胞。",
+ ex_en:"A motor neuron carries signals from the spinal cord to muscles, causing contraction.",
+ ex_zh:"运动神经元将信号从脊髓传到肌肉，引起收缩。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:61,unit:4,en:"Synapse",zh:"突触",emoji:"🔌",
+ def_en:"The small gap between two neurons where neurotransmitters pass signals from one neuron to the next.",
+ def_zh:"两个神经元之间的小间隙，神经递质在此从一个神经元将信号传递到下一个神经元。",
+ ex_en:"At a synapse, serotonin or dopamine are released into the gap to stimulate the next neuron.",
+ ex_zh:"在突触处，血清素或多巴胺被释放到间隙中，刺激下一个神经元。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:62,unit:4,en:"Hormone",zh:"激素",emoji:"💉",
+ def_en:"A chemical messenger produced by endocrine glands that travels through the blood to target organs.",
+ def_zh:"内分泌腺产生的，通过血液传输到靶器官的化学信使。",
+ ex_en:"Insulin is a hormone released by the pancreas to lower blood glucose after a meal.",
+ ex_zh:"胰岛素是胰腺在进餐后分泌的降低血糖的激素。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:63,unit:4,en:"Enzyme",zh:"酶",emoji:"🧪",
+ def_en:"A biological catalyst, usually a protein, that speeds up chemical reactions without being consumed.",
+ def_zh:"通常为蛋白质的生物催化剂，能加速化学反应而不被消耗。",
+ ex_en:"Amylase is an enzyme in saliva that breaks down starch into simpler sugars.",
+ ex_zh:"唾液淀粉酶是唾液中将淀粉分解为简单糖类的酶。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:64,unit:4,en:"Antibody",zh:"抗体",emoji:"🛡️",
+ def_en:"A protein produced by B-lymphocytes that binds to specific antigens to neutralize pathogens.",
+ def_zh:"由B淋巴细胞产生的蛋白质，与特定抗原结合以中和病原体。",
+ ex_en:"After a vaccine, the immune system produces antibodies so it can quickly fight future infections.",
+ ex_zh:"接种疫苗后，免疫系统产生抗体，以便快速对抗未来感染。",
+ img:"https://images.unsplash.com/photo-1584118624012-df056829fbd0?auto=format&w=700&q=80"},
+
+{id:65,unit:4,en:"Pathogen",zh:"病原体",emoji:"🦠",
+ def_en:"A microorganism or virus that can cause disease in a host.",
+ def_zh:"能在宿主中引发疾病的微生物或病毒。",
+ ex_en:"Salmonella bacteria and the malaria parasite Plasmodium are both pathogens.",
+ ex_zh:"沙门氏菌和疟疾寄生虫疟原虫都是病原体。",
+ img:"https://images.unsplash.com/photo-1584118624012-df056829fbd0?auto=format&w=700&q=80"},
+
+{id:66,unit:4,en:"Alveolus",zh:"肺泡",emoji:"🫧",
+ def_en:"Tiny air sacs in the lungs where gas exchange occurs between air and blood.",
+ def_zh:"肺中发生气体交换的微小气囊，空气和血液在此进行气体交换。",
+ ex_en:"Alveoli have thin walls and rich blood supply for efficient O₂ and CO₂ exchange.",
+ ex_zh:"肺泡壁薄且血供丰富，有利于O₂和CO₂的高效交换。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:67,unit:4,en:"Circulation",zh:"循环",emoji:"🔄",
+ def_en:"The movement of blood through the body via the heart, arteries, capillaries, and veins.",
+ def_zh:"血液通过心脏、动脉、毛细血管和静脉在全身流动的过程。",
+ ex_en:"The pulmonary circulation carries deoxygenated blood to the lungs; systemic circulation serves the body.",
+ ex_zh:"肺循环将去氧血液输送到肺部；体循环负责全身血液循环。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:68,unit:4,en:"Nervous System",zh:"神经系统",emoji:"🧠",
+ def_en:"The organ system consisting of the brain, spinal cord, and nerves that coordinates body responses.",
+ def_zh:"由大脑、脊髓和神经组成的协调机体反应的器官系统。",
+ ex_en:"The central nervous system (brain + spinal cord) processes information; the peripheral NS relays signals.",
+ ex_zh:"中枢神经系统（大脑+脊髓）处理信息；外周神经系统传递信号。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:69,unit:4,en:"Endocrine System",zh:"内分泌系统",emoji:"🏺",
+ def_en:"A system of glands that secrete hormones into the bloodstream to regulate body functions.",
+ def_zh:"向血液中分泌激素以调节身体功能的腺体系统。",
+ ex_en:"The thyroid gland is part of the endocrine system and regulates metabolic rate.",
+ ex_zh:"甲状腺是内分泌系统的一部分，调节代谢速率。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:70,unit:4,en:"Immune System",zh:"免疫系统",emoji:"🛡️",
+ def_en:"The body's defence network that protects against pathogens using white blood cells, antibodies, and barriers.",
+ def_zh:"利用白细胞、抗体和屏障保护机体免受病原体侵害的防御网络。",
+ ex_en:"T-cells and B-cells are key immune cells; T-cells destroy infected cells, B-cells produce antibodies.",
+ ex_zh:"T细胞和B细胞是关键免疫细胞；T细胞摧毁受感染细胞，B细胞产生抗体。",
+ img:"https://images.unsplash.com/photo-1584118624012-df056829fbd0?auto=format&w=700&q=80"},
+
+// ── UNIT 5: Plants ────────────────────────────────────────
+{id:71,unit:5,en:"Photosynthesis",zh:"光合作用",emoji:"☀️",
+ def_en:"The process by which plants use sunlight, water, and CO₂ to produce glucose and oxygen.",
+ def_zh:"植物利用阳光、水和CO₂合成葡萄糖和氧气的过程。",
+ ex_en:"6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂ is the overall equation for photosynthesis.",
+ ex_zh:"6CO₂ + 6H₂O + 光能 → C₆H₁₂O₆ + 6O₂ 是光合作用的总方程式。",
+ img:"https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?auto=format&w=700&q=80"},
+
+{id:72,unit:5,en:"Chlorophyll",zh:"叶绿素",emoji:"🟢",
+ def_en:"The green pigment in chloroplasts that absorbs light energy for photosynthesis.",
+ def_zh:"叶绿体中吸收光能用于光合作用的绿色色素。",
+ ex_en:"Chlorophyll a absorbs mainly red light; chlorophyll b absorbs mainly blue light.",
+ ex_zh:"叶绿素a主要吸收红光；叶绿素b主要吸收蓝光。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:73,unit:5,en:"Stomata",zh:"气孔",emoji:"🕳️",
+ def_en:"Tiny pores on leaf surfaces through which CO₂ enters and water vapour/O₂ exit; regulated by guard cells.",
+ def_zh:"叶片表面允许CO₂进入、水蒸气/O₂出去的微小孔隙；由保卫细胞调控。",
+ ex_en:"During the day, guard cells swell and open stomata; at night, they shrink and close them.",
+ ex_zh:"白天保卫细胞膨胀开放气孔；夜晚收缩关闭气孔。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:74,unit:5,en:"Transpiration",zh:"蒸腾作用",emoji:"💧",
+ def_en:"The loss of water vapour from plant leaves through stomata, driving water uptake from roots.",
+ def_zh:"植物叶片通过气孔向大气散失水蒸气的过程，驱动根部吸水。",
+ ex_en:"A large oak tree can transpire hundreds of litres of water per day on a hot sunny day.",
+ ex_zh:"在炎热晴天，一棵大橡树每天可蒸腾数百升水。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:75,unit:5,en:"Xylem",zh:"木质部",emoji:"⬆️",
+ def_en:"Vascular tissue in plants that transports water and minerals from roots to leaves.",
+ def_zh:"植物中将水分和矿物质从根部运输到叶片的维管组织。",
+ ex_en:"Xylem cells are dead, hollow tubes that form a continuous pipeline for water transport.",
+ ex_zh:"木质部细胞是死的空心管道，形成运输水分的连续管道系统。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:76,unit:5,en:"Phloem",zh:"韧皮部",emoji:"⬇️",
+ def_en:"Vascular tissue in plants that transports sugars (phloem sap) from leaves to all plant parts.",
+ def_zh:"植物中将糖类（韧皮部汁液）从叶片运输到各部位的维管组织。",
+ ex_en:"Sucrose produced in leaves during photosynthesis is loaded into phloem and transported downward.",
+ ex_zh:"光合作用在叶片中产生的蔗糖被装载到韧皮部，向下运输。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:77,unit:5,en:"Germination",zh:"萌发",emoji:"🌱",
+ def_en:"The process by which a seed sprouts and begins to grow under favourable conditions.",
+ def_zh:"在适宜条件下种子萌芽开始生长的过程。",
+ ex_en:"Seeds need adequate water, oxygen, and temperature to trigger germination.",
+ ex_zh:"种子需要足够的水分、氧气和温度来触发萌发。",
+ img:"https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?auto=format&w=700&q=80"},
+
+{id:78,unit:5,en:"Pollination",zh:"传粉",emoji:"🐝",
+ def_en:"The transfer of pollen from the anther to the stigma of a flower, enabling fertilization.",
+ def_zh:"花粉从花药转移到柱头，实现受精的过程。",
+ ex_en:"Bees are key pollinators; they transfer pollen while collecting nectar from flowers.",
+ ex_zh:"蜜蜂是重要的传粉者；它们在采集花蜜时传递花粉。",
+ img:"https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?auto=format&w=700&q=80"},
+
+{id:79,unit:5,en:"Meristem",zh:"分生组织",emoji:"🔰",
+ def_en:"Plant tissue containing undifferentiated cells that divide to allow plant growth.",
+ def_zh:"含有未分化细胞的植物组织，通过分裂实现植物生长。",
+ ex_en:"Apical meristems at root and shoot tips allow plants to grow longer.",
+ ex_zh:"根尖和茎尖的顶端分生组织使植物能够伸长生长。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:80,unit:5,en:"Auxin",zh:"生长素",emoji:"📐",
+ def_en:"A plant hormone that promotes cell elongation; responsible for phototropism and gravitropism.",
+ def_zh:"促进细胞伸长的植物激素；负责向光性和向重力性。",
+ ex_en:"Auxin accumulates on the shaded side of a stem, causing cells to elongate and the plant to bend toward light.",
+ ex_zh:"生长素在茎的背光侧积累，使细胞伸长，植物向光弯曲。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:81,unit:5,en:"Tropism",zh:"向性运动",emoji:"↩️",
+ def_en:"A plant's directional growth response to an external stimulus such as light, gravity, or water.",
+ def_zh:"植物对光、重力或水等外部刺激的定向生长反应。",
+ ex_en:"Phototropism causes plant shoots to grow toward light; gravitropism causes roots to grow downward.",
+ ex_zh:"向光性使植物茎向光生长；向重力性使根向下生长。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:82,unit:5,en:"Cellular Respiration",zh:"细胞呼吸",emoji:"🔥",
+ def_en:"The process that breaks down glucose to release energy (ATP) in cells; can be aerobic or anaerobic.",
+ def_zh:"细胞中分解葡萄糖释放能量（ATP）的过程；可以是需氧或厌氧的。",
+ ex_en:"Aerobic respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 36–38 ATP",
+ ex_zh:"有氧呼吸：C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 36–38 ATP",
+ img:"https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?auto=format&w=700&q=80"},
+
+{id:83,unit:5,en:"Root Hair",zh:"根毛",emoji:"🌾",
+ def_en:"Tiny extensions of root epidermal cells that greatly increase surface area for water and mineral absorption.",
+ def_zh:"根表皮细胞的微小延伸，大大增加了吸收水分和矿物质的表面积。",
+ ex_en:"Root hairs can be up to 1 mm long and dramatically increase the root's absorptive area.",
+ ex_zh:"根毛长度可达1毫米，显著增加根的吸收面积。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:84,unit:5,en:"Seed Dispersal",zh:"种子散播",emoji:"🌬️",
+ def_en:"The movement of seeds away from the parent plant by wind, water, animals, or mechanical means.",
+ def_zh:"种子通过风、水、动物或机械方式从母株移出的过程。",
+ ex_en:"Dandelion seeds are dispersed by wind; coconuts by ocean currents; berries by animals eating them.",
+ ex_zh:"蒲公英种子靠风传播；椰子靠洋流传播；浆果靠动物食用传播。",
+ img:"https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?auto=format&w=700&q=80"},
+
+{id:85,unit:5,en:"Guard Cell",zh:"保卫细胞",emoji:"🔒",
+ def_en:"Paired cells surrounding each stoma that control its opening and closing by changing shape.",
+ def_zh:"气孔两侧成对的细胞，通过改变形状控制气孔的开合。",
+ ex_en:"When guard cells absorb water, they swell and open the stoma; when they lose water, the stoma closes.",
+ ex_zh:"保卫细胞吸水膨胀时气孔打开；失水收缩时气孔关闭。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+// ── UNIT 6: Ecosystems ────────────────────────────────────
+{id:86,unit:6,en:"Ecosystem",zh:"生态系统",emoji:"🌍",
+ def_en:"A community of living organisms interacting with each other and their non-living environment.",
+ def_zh:"生物群落与其非生物环境相互作用的系统。",
+ ex_en:"A coral reef ecosystem includes fish, coral, plankton, sunlight, water temperature, and salinity.",
+ ex_zh:"珊瑚礁生态系统包括鱼类、珊瑚、浮游生物、阳光、水温和盐度。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:87,unit:6,en:"Food Chain",zh:"食物链",emoji:"🔗",
+ def_en:"A linear sequence showing the transfer of energy from producers through successive consumers.",
+ def_zh:"显示能量从生产者通过各级消费者传递的线性序列。",
+ ex_en:"Grass → Rabbit → Fox → Wolf is a simple food chain.",
+ ex_zh:"草 → 兔 → 狐狸 → 狼 是一条简单的食物链。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:88,unit:6,en:"Food Web",zh:"食物网",emoji:"🕸️",
+ def_en:"An interconnected network of food chains in an ecosystem showing all feeding relationships.",
+ def_zh:"生态系统中显示所有取食关系的相互连接的食物链网络。",
+ ex_en:"In a meadow, a food web shows mice, rabbits, and insects all eaten by foxes and owls.",
+ ex_zh:"在草地食物网中，老鼠、兔子和昆虫都被狐狸和猫头鹰捕食。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:89,unit:6,en:"Producer",zh:"生产者",emoji:"🌾",
+ def_en:"An organism that makes its own food through photosynthesis or chemosynthesis; the base of food chains.",
+ def_zh:"通过光合作用或化学合成自制食物的生物体；是食物链的基础。",
+ ex_en:"Grasses, trees, and algae are producers that convert sunlight into chemical energy.",
+ ex_zh:"草、树木和藻类是将阳光转化为化学能的生产者。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:90,unit:6,en:"Consumer",zh:"消费者",emoji:"🦊",
+ def_en:"An organism that obtains energy by eating other organisms; classified as primary, secondary, or tertiary.",
+ def_zh:"通过捕食其他生物获得能量的生物体；分为初级、二级或三级消费者。",
+ ex_en:"A grasshopper is a primary consumer; a frog eating it is a secondary consumer.",
+ ex_zh:"蚱蜢是初级消费者；吃蚱蜢的青蛙是二级消费者。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:91,unit:6,en:"Decomposer",zh:"分解者",emoji:"🍄",
+ def_en:"An organism (fungi, bacteria) that breaks down dead matter and recycles nutrients into the ecosystem.",
+ def_zh:"分解死亡物质并将营养素循环回生态系统的生物体（真菌、细菌）。",
+ ex_en:"Earthworms and fungi decompose leaf litter, returning minerals to the soil for plants.",
+ ex_zh:"蚯蚓和真菌分解落叶，将矿物质归还土壤供植物利用。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:92,unit:6,en:"Biome",zh:"生物群落带",emoji:"🗺️",
+ def_en:"A large geographic region characterized by specific climate, vegetation, and animal communities.",
+ def_zh:"以特定气候、植被和动物群落为特征的大型地理区域。",
+ ex_en:"The Canadian boreal forest (taiga) biome is characterized by coniferous trees and cold winters.",
+ ex_zh:"加拿大北方森林（泰加林）生物群落带以针叶树和寒冷冬季为特征。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:93,unit:6,en:"Population",zh:"种群",emoji:"👥",
+ def_en:"All individuals of the same species living in a defined area at the same time.",
+ def_zh:"同一时间生活在特定区域的同一物种所有个体。",
+ ex_en:"All grey wolves in Yellowstone National Park form one wolf population.",
+ ex_zh:"黄石国家公园内所有灰狼构成一个狼群种群。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:94,unit:6,en:"Community",zh:"群落",emoji:"🌳",
+ def_en:"All the populations of different species living and interacting in the same area.",
+ def_zh:"生活在同一区域并相互作用的不同物种的所有种群。",
+ ex_en:"A pond community includes fish, frogs, insects, algae, bacteria, and aquatic plants.",
+ ex_zh:"池塘群落包括鱼类、青蛙、昆虫、藻类、细菌和水生植物。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:95,unit:6,en:"Carrying Capacity",zh:"承载量",emoji:"📊",
+ def_en:"The maximum population size an environment can sustainably support given available resources.",
+ def_zh:"考虑可用资源后，环境能够可持续支撑的最大种群规模。",
+ ex_en:"When a deer population exceeds carrying capacity, food becomes scarce and the population declines.",
+ ex_zh:"当鹿群数量超过承载量时，食物变得稀缺，种群数量下降。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:96,unit:6,en:"Symbiosis",zh:"共生",emoji:"🤝",
+ def_en:"A long-term close interaction between two different species, which may be mutualistic, commensalistic, or parasitic.",
+ def_zh:"两种不同物种之间长期密切的相互作用，可能是互利、偏利或寄生关系。",
+ ex_en:"Clownfish and sea anemones have a mutualistic symbiosis — both benefit from the relationship.",
+ ex_zh:"小丑鱼和海葵具有互利共生关系——双方都从这种关系中受益。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:97,unit:6,en:"Predator",zh:"捕食者",emoji:"🦁",
+ def_en:"An animal that hunts, kills, and eats other animals (prey) for food.",
+ def_zh:"捕猎、杀死并食用其他动物（猎物）的动物。",
+ ex_en:"Wolves are predators that hunt moose; their predation helps regulate moose populations.",
+ ex_zh:"狼是捕食驼鹿的捕食者；它们的捕食有助于调节驼鹿种群数量。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:98,unit:6,en:"Abiotic Factor",zh:"非生物因素",emoji:"🌡️",
+ def_en:"Non-living physical and chemical components of an ecosystem, such as temperature, light, and water.",
+ def_zh:"生态系统中的非生命物理和化学成分，如温度、光照和水分。",
+ ex_en:"Abiotic factors like soil pH, rainfall, and temperature determine which plants can grow in a region.",
+ ex_zh:"土壤pH值、降雨量和温度等非生物因素决定了哪些植物能在一个地区生长。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:99,unit:6,en:"Biotic Factor",zh:"生物因素",emoji:"🐛",
+ def_en:"Living components of an ecosystem, including all organisms and their interactions.",
+ def_zh:"生态系统中的生命成分，包括所有生物体及其相互作用。",
+ ex_en:"Competition, predation, and symbiosis are all biotic interactions affecting populations.",
+ ex_zh:"竞争、捕食和共生都是影响种群的生物因素互动。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:100,unit:6,en:"Nitrogen Cycle",zh:"氮循环",emoji:"🔄",
+ def_en:"The biogeochemical cycle by which nitrogen is converted between its various forms in the environment.",
+ def_zh:"氮在环境中各种形式间转化的生物地球化学循环。",
+ ex_en:"Nitrogen-fixing bacteria in legume roots convert N₂ gas into ammonia usable by plants.",
+ ex_zh:"豆科植物根部的固氮细菌将N₂气体转化为植物可利用的氨。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:101,unit:6,en:"Carbon Cycle",zh:"碳循环",emoji:"♻️",
+ def_en:"The biogeochemical cycle through which carbon atoms continually travel between organisms and the environment.",
+ def_zh:"碳原子在生物体和环境之间不断循环的生物地球化学循环。",
+ ex_en:"Plants absorb CO₂ in photosynthesis; organisms release CO₂ through respiration and decomposition.",
+ ex_zh:"植物在光合作用中吸收CO₂；生物体通过呼吸和分解释放CO₂。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:102,unit:6,en:"Succession",zh:"演替",emoji:"🌿",
+ def_en:"The gradual, predictable process by which ecosystems change and develop over time.",
+ def_zh:"生态系统随时间逐渐、有规律地变化和发展的过程。",
+ ex_en:"After a forest fire, primary succession begins with mosses and lichens before trees return.",
+ ex_zh:"森林火灾后，初级演替从苔藓和地衣开始，最终树木重新生长。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:103,unit:6,en:"Invasive Species",zh:"入侵物种",emoji:"🚨",
+ def_en:"A non-native species introduced to an ecosystem that outcompetes native species and disrupts the balance.",
+ def_zh:"引入生态系统并击败本地物种、破坏生态平衡的外来物种。",
+ ex_en:"The zebra mussel is an invasive species in the Great Lakes that outcompetes native mussels.",
+ ex_zh:"斑马贻贝是五大湖中的入侵物种，能击败本地贻贝。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:104,unit:6,en:"Biomass",zh:"生物量",emoji:"⚖️",
+ def_en:"The total mass of living organisms in a given area or ecosystem; decreases at higher trophic levels.",
+ def_zh:"给定区域或生态系统中所有生物体的总质量；在更高营养级递减。",
+ ex_en:"The biomass pyramid shows that producers have the most biomass and top predators the least.",
+ ex_zh:"生物量金字塔显示生产者的生物量最多，顶级捕食者最少。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+// Additional terms to reach 125
+{id:105,unit:1,en:"Active Transport",zh:"主动运输",emoji:"⬆️",
+ def_en:"The movement of molecules across a membrane against the concentration gradient, requiring ATP energy.",
+ def_zh:"分子逆浓度梯度穿越细胞膜的运动，需要消耗ATP能量。",
+ ex_en:"Root cells use active transport to absorb mineral ions from soil even at low concentrations.",
+ ex_zh:"根细胞利用主动运输从土壤中吸收矿物质离子，即使在低浓度下也能吸收。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:106,unit:2,en:"Crossing Over",zh:"交叉互换",emoji:"✖️",
+ def_en:"The exchange of genetic material between homologous chromosomes during meiosis I, creating new allele combinations.",
+ def_zh:"减数第一次分裂时同源染色体之间交换遗传物质，产生新的等位基因组合。",
+ ex_en:"Crossing over during meiosis is a major source of genetic variation in offspring.",
+ ex_zh:"减数分裂中的交叉互换是后代遗传多样性的主要来源。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:107,unit:2,en:"Karyotype",zh:"核型",emoji:"🗂️",
+ def_en:"A visual display of an organism's chromosomes arranged in homologous pairs and ordered by size.",
+ def_zh:"按同源对排列并按大小排序的生物体染色体的可视化展示。",
+ ex_en:"A human karyotype shows 22 pairs of autosomes plus one pair of sex chromosomes (XX or XY).",
+ ex_zh:"人类核型显示22对常染色体加一对性染色体（XX或XY）。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:108,unit:3,en:"Analogous Structures",zh:"同功结构",emoji:"🦋",
+ def_en:"Body parts that perform similar functions in different species but evolved independently and have different origins.",
+ def_zh:"不同物种中执行相似功能但独立进化、起源不同的身体结构。",
+ ex_en:"Bird wings and insect wings are analogous — both used for flight but evolved separately.",
+ ex_zh:"鸟翅和昆虫翅膀是同功结构——都用于飞行，但独立进化而来。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:109,unit:4,en:"Reflex Arc",zh:"反射弧",emoji:"⚡",
+ def_en:"A neural pathway that controls a reflex action; involves a receptor, sensory neuron, interneuron, motor neuron, and effector.",
+ def_zh:"控制反射动作的神经通路；包括感受器、感觉神经元、中间神经元、运动神经元和效应器。",
+ ex_en:"Touching a hot stove triggers a reflex arc that makes you pull your hand away before pain is felt.",
+ ex_zh:"触碰热炉触发反射弧，使你在感觉到疼痛之前就将手缩回。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:110,unit:4,en:"Digestion",zh:"消化",emoji:"🍽️",
+ def_en:"The mechanical and chemical breakdown of food into smaller molecules that can be absorbed by the body.",
+ def_zh:"将食物机械和化学分解为身体可吸收的小分子的过程。",
+ ex_en:"Lipase breaks down fats in the small intestine; protease breaks down proteins in the stomach.",
+ ex_zh:"脂肪酶在小肠中分解脂肪；蛋白酶在胃中分解蛋白质。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:111,unit:5,en:"Angiosperm",zh:"被子植物",emoji:"🌸",
+ def_en:"A flowering plant that produces seeds enclosed within a fruit; the most diverse plant group.",
+ def_zh:"种子被果实包裹的开花植物；是植物界中最多样化的类群。",
+ ex_en:"Roses, oaks, grasses, and wheat are all angiosperms with enclosed seeds.",
+ ex_zh:"玫瑰、橡树、草类和小麦都是种子被包裹的被子植物。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:112,unit:5,en:"Gymnosperm",zh:"裸子植物",emoji:"🌲",
+ def_en:"A vascular plant that produces naked (unenclosed) seeds, typically in cones.",
+ def_zh:"产生裸露（无包裹）种子的维管植物，通常产生球果。",
+ ex_en:"Pine, spruce, and fir trees are gymnosperms; their seeds are found in cones.",
+ ex_zh:"松树、云杉和冷杉是裸子植物；它们的种子存在于球果中。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:113,unit:6,en:"Trophic Level",zh:"营养级",emoji:"🏔️",
+ def_en:"A position in the food chain determined by the number of energy-transfer steps to that level.",
+ def_zh:"食物链中由能量传递步骤数决定的位置。",
+ ex_en:"Producers are trophic level 1; herbivores are level 2; carnivores are level 3 or above.",
+ ex_zh:"生产者是第一营养级；草食动物是第二营养级；肉食动物是第三或更高营养级。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:114,unit:6,en:"Niche",zh:"生态位",emoji:"🏡",
+ def_en:"The role and position a species occupies in its ecosystem, including all its interactions with biotic and abiotic factors.",
+ def_zh:"物种在生态系统中占据的角色和位置，包括其与生物和非生物因素的所有相互作用。",
+ ex_en:"The niche of a honeybee includes pollinating flowers, collecting nectar, and being prey for birds.",
+ ex_zh:"蜜蜂的生态位包括给花传粉、采集花蜜，以及作为鸟类的猎物。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:115,unit:6,en:"Habitat",zh:"栖息地",emoji:"🏕️",
+ def_en:"The physical environment where a species lives and finds the resources it needs to survive.",
+ def_zh:"物种生存并获取所需资源的物理环境。",
+ ex_en:"The habitat of a polar bear is the Arctic sea ice, where it hunts seals.",
+ ex_zh:"北极熊的栖息地是北极海冰，它在那里捕猎海豹。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:116,unit:1,en:"Haploid",zh:"单倍体",emoji:"1️⃣",
+ def_en:"A cell containing only one set of chromosomes (n), as in gametes after meiosis.",
+ def_zh:"只含一组染色体（n）的细胞，如减数分裂后的配子。",
+ ex_en:"Human sperm and egg cells are haploid with 23 chromosomes each.",
+ ex_zh:"人类精子和卵子是单倍体，各含23条染色体。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:117,unit:1,en:"Diploid",zh:"二倍体",emoji:"2️⃣",
+ def_en:"A cell containing two sets of chromosomes (2n), one from each parent; typical of body cells.",
+ def_zh:"含两组染色体（2n）的细胞，分别来自父母双方；是体细胞的典型状态。",
+ ex_en:"Human somatic cells are diploid with 46 chromosomes (23 pairs).",
+ ex_zh:"人类体细胞是二倍体，含46条染色体（23对）。",
+ img:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&w=700&q=80"},
+
+{id:118,unit:3,en:"Selective Breeding",zh:"选择育种",emoji:"🐕",
+ def_en:"The intentional breeding of organisms with desired traits to produce offspring with those characteristics.",
+ def_zh:"有意将具有所需性状的生物体进行交配，以产生具有这些特征的后代。",
+ ex_en:"Humans selectively bred wolves for thousands of years to create modern domestic dog breeds.",
+ ex_zh:"人类数千年来对狼进行选择性繁殖，从而创造出现代家犬品种。",
+ img:"https://images.unsplash.com/photo-1454789415558-bdda08f4eabb?auto=format&w=700&q=80"},
+
+{id:119,unit:2,en:"Incomplete Dominance",zh:"不完全显性",emoji:"🌸",
+ def_en:"When neither allele is fully dominant, resulting in a blended phenotype in heterozygotes.",
+ def_zh:"当两个等位基因都不完全显性时，杂合子出现介于两者之间的混合表现型。",
+ ex_en:"Red (RR) × white (WW) snapdragons produce pink (RW) offspring via incomplete dominance.",
+ ex_zh:"红色（RR）× 白色（WW）金鱼草通过不完全显性产生粉色（RW）后代。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:120,unit:2,en:"Codominance",zh:"共显性",emoji:"🎨",
+ def_en:"When both alleles are fully expressed in the phenotype of a heterozygote simultaneously.",
+ def_zh:"杂合子的两个等位基因在表现型中同时完全表达的情况。",
+ ex_en:"AB blood type shows codominance: both A and B antigens are expressed on red blood cells.",
+ ex_zh:"AB血型表现出共显性：红细胞上同时表达A和B抗原。",
+ img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&w=700&q=80"},
+
+{id:121,unit:4,en:"Feedback Loop",zh:"反馈回路",emoji:"🔁",
+ def_en:"A regulatory mechanism where the output of a system influences its own input, maintaining homeostasis.",
+ def_zh:"系统输出影响其自身输入的调节机制，维持稳态。",
+ ex_en:"Blood glucose regulation is a negative feedback loop: high glucose triggers insulin release to lower it.",
+ ex_zh:"血糖调节是负反馈回路：血糖升高触发胰岛素分泌使其降低。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:122,unit:4,en:"Thermoregulation",zh:"体温调节",emoji:"🌡️",
+ def_en:"The process by which an organism maintains its internal body temperature within a narrow optimal range.",
+ def_zh:"生物体将内部体温维持在较窄最适范围内的过程。",
+ ex_en:"Humans sweat to cool down (vasodilation) and shiver to generate heat (vasoconstriction).",
+ ex_zh:"人类通过出汗降温（血管扩张），通过颤抖产热（血管收缩）。",
+ img:"https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&w=700&q=80"},
+
+{id:123,unit:5,en:"Phototropism",zh:"向光性",emoji:"🌻",
+ def_en:"The directional growth of a plant toward (positive) or away from (negative) a light source.",
+ def_zh:"植物朝向（正向）或背离（负向）光源的定向生长。",
+ ex_en:"Sunflowers exhibit positive phototropism, always facing the sun throughout the day.",
+ ex_zh:"向日葵表现出正向光性，全天始终朝向太阳。",
+ img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=700&q=80"},
+
+{id:124,unit:6,en:"Competition",zh:"竞争",emoji:"⚔️",
+ def_en:"The interaction between organisms vying for the same limited resource in the same ecosystem.",
+ def_zh:"生态系统中生物体争夺相同有限资源的相互作用。",
+ ex_en:"Lions and hyenas compete for the same prey on the African savanna.",
+ ex_zh:"非洲热带草原上，狮子和鬣狗争夺相同的猎物。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"},
+
+{id:125,unit:6,en:"Energy Pyramid",zh:"能量金字塔",emoji:"🔺",
+ def_en:"A diagram showing the decrease in energy available at each successive trophic level (only ~10% is transferred).",
+ def_zh:"显示每个营养级可用能量递减的图表（仅约10%被传递）。",
+ ex_en:"If producers have 10,000 kJ, primary consumers receive ~1,000 kJ and secondary consumers ~100 kJ.",
+ ex_zh:"若生产者有10,000千焦，初级消费者获得约1,000千焦，二级消费者约100千焦。",
+ img:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&w=700&q=80"}
+];
+
+// ═══════════════════════════════════════════
+// APP STATE
+// ═══════════════════════════════════════════
+const state = {
+  mode: 'learn',
+  currentUnit: 0,
+  currentIndex: 0,
+  filtered: [...GLOSSARY],
+  isFlipped: false,
+  known: new Set(),
+  wrong: new Set(),
+  // Exam
+  examQuestions: [],
+  examCurrent: 0,
+  examCorrect: 0,
+  examWrong: 0,
+  examDone: false,
+};
+
+const UNIT_NAMES = {
+  0: '全部 All',
+  1: '细胞多样性 Diversity',
+  2: '遗传过程 Genetics',
+  3: '进化论 Evolution',
+  4: '动物结构 Animals',
+  5: '植物学 Plants',
+  6: '生态系统 Ecosystems'
+};
+
+// ═══════════════════════════════════════════
+// BACKGROUND FX
+// ═══════════════════════════════════════════
+function initBg() {
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${size}px; height:${size}px;
+      --dur:${Math.random()*4+2}s;
+      --delay:${-Math.random()*6}s;
+    `;
+    starsEl.appendChild(s);
+  }
+  // Sakura petals
+  const wrap = document.getElementById('sakura');
+  const petals = ['🌸','🌺','✿','❀','🌷','⭐'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petals[Math.floor(Math.random()*petals.length)];
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      font-size:${Math.random()*12+10}px;
+      animation-duration:${Math.random()*10+12}s;
+      animation-delay:${-Math.random()*20}s;
+      opacity:${Math.random()*0.4+0.3};
+    `;
+    wrap.appendChild(p);
+  }
+}
+
+// ═══════════════════════════════════════════
+// MODE SWITCHING
+// ═══════════════════════════════════════════
+function setMode(m) {
+  state.mode = m;
+  document.getElementById('mode-learn').style.display = m === 'learn' ? 'block' : 'none';
+  document.getElementById('mode-exam').style.display = m === 'exam' ? 'block' : 'none';
+  document.getElementById('mode-review').style.display = m === 'review' ? 'block' : 'none';
+  document.querySelectorAll('.mode-tab').forEach((t,i) => {
+    t.classList.toggle('active', ['learn','exam','review'][i] === m);
+  });
+  if (m === 'exam') startExam();
+  if (m === 'review') renderReview();
+}
+
+// ═══════════════════════════════════════════
+// UNIT FILTER
+// ═══════════════════════════════════════════
+function setUnit(u) {
+  state.currentUnit = u;
+  state.currentIndex = 0;
+  state.isFlipped = false;
+  state.filtered = u === 0 ? [...GLOSSARY] : GLOSSARY.filter(g => g.unit === u);
+  document.querySelectorAll('.unit-btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.unit) === u);
+  });
+  renderCard();
+  renderMiniGrid();
+  updateStats();
+}
+
+// ═══════════════════════════════════════════
+// FLASHCARD RENDER
+// ═══════════════════════════════════════════
+function renderCard() {
+  const card = state.filtered[state.currentIndex];
+  if (!card) return;
+  // Reset flip
+  state.isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  // Front
+  document.getElementById('card-emoji').textContent = card.emoji;
+  document.getElementById('card-en').textContent = card.en;
+  document.getElementById('card-zh').textContent = card.zh;
+  document.getElementById('card-phonetic').textContent = `Unit ${card.unit} · ${UNIT_NAMES[card.unit]}`;
+  const badge = document.getElementById('card-unit-badge');
+  badge.textContent = `Unit ${card.unit}`;
+  badge.className = `card-unit-badge unit-${card.unit}`;
+  // Back
+  const img = document.getElementById('card-img');
+  img.src = card.img;
+  img.style.display = 'block';
+  document.getElementById('card-img-label').textContent = card.en;
+  document.getElementById('card-def-en').textContent = card.def_en;
+  document.getElementById('card-def-zh').textContent = card.def_zh;
+  document.getElementById('card-ex-en').textContent = '📌 ' + card.ex_en;
+  document.getElementById('card-ex-zh').textContent = '📌 ' + card.ex_zh;
+  // Counter
+  document.getElementById('card-counter').textContent = `${state.currentIndex + 1} / ${state.filtered.length}`;
+  // Progress
+  const pct = Math.round((state.known.size / GLOSSARY.length) * 100);
+  document.getElementById('learn-progress-bar').style.width = pct + '%';
+  document.getElementById('learn-progress-pct').textContent = pct + '%';
+}
+
+function flipCard() {
+  state.isFlipped = !state.isFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', state.isFlipped);
+}
+
+function nextCard() {
+  if (state.currentIndex < state.filtered.length - 1) state.currentIndex++;
+  else state.currentIndex = 0;
+  renderCard();
+}
+
+function prevCard() {
+  if (state.currentIndex > 0) state.currentIndex--;
+  else state.currentIndex = state.filtered.length - 1;
+  renderCard();
+}
+
+function shuffleCards() {
+  for (let i = state.filtered.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.filtered[i], state.filtered[j]] = [state.filtered[j], state.filtered[i]];
+  }
+  state.currentIndex = 0;
+  renderCard();
+  showToast('🔀 已随机排序 · Shuffled!');
+}
+
+function markKnown() {
+  const card = state.filtered[state.currentIndex];
+  state.known.add(card.id);
+  state.wrong.delete(card.id);
+  updateStats();
+  renderMiniGrid();
+  showToast('✅ 已掌握！' + card.en);
+  nextCard();
+}
+
+function markWrong() {
+  const card = state.filtered[state.currentIndex];
+  state.wrong.add(card.id);
+  state.known.delete(card.id);
+  updateStats();
+  renderMiniGrid();
+  showToast('🔖 加入复习列表 Added to review');
+  nextCard();
+}
+
+// ═══════════════════════════════════════════
+// MINI GRID
+// ═══════════════════════════════════════════
+function renderMiniGrid() {
+  const grid = document.getElementById('mini-grid');
+  grid.innerHTML = '';
+  state.filtered.forEach((card, idx) => {
+    const div = document.createElement('div');
+    div.className = 'mini-card' + (state.known.has(card.id) ? ' known' : '') + (state.wrong.has(card.id) ? ' wrong' : '');
+    let badge = '';
+    if (state.known.has(card.id)) badge = '<span class="mc-badge">✓ 已掌握</span>';
+    if (state.wrong.has(card.id)) badge = '<span class="mc-badge">⚠ 复习</span>';
+    div.innerHTML = `${badge}<div class="mc-en">${card.emoji} ${card.en}</div><div class="mc-zh">${card.zh}</div>`;
+    div.onclick = () => { state.currentIndex = idx; renderCard(); window.scrollTo({top:0,behavior:'smooth'}); };
+    grid.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════
+// STATS
+// ═══════════════════════════════════════════
+function updateStats() {
+  document.getElementById('stat-known').textContent = state.known.size;
+  document.getElementById('stat-wrong').textContent = state.wrong.size;
+  document.getElementById('stat-total').textContent = GLOSSARY.length;
+}
+
+// ═══════════════════════════════════════════
+// EXAM MODE
+// ═══════════════════════════════════════════
+function startExam() {
+  state.examCurrent = 0;
+  state.examCorrect = 0;
+  state.examWrong = 0;
+  state.examDone = false;
+  // Generate 20 questions
+  const shuffled = [...GLOSSARY].sort(() => Math.random() - 0.5).slice(0, 20);
+  state.examQuestions = shuffled.map(q => {
+    // Get 3 wrong options
+    const others = GLOSSARY.filter(g => g.id !== q.id).sort(() => Math.random() - 0.5).slice(0, 3);
+    const allOpts = [q, ...others].sort(() => Math.random() - 0.5);
+    return { q, options: allOpts, answered: false };
+  });
+  document.getElementById('exam-main').style.display = 'block';
+  document.getElementById('exam-result').style.display = 'none';
+  document.getElementById('exam-correct-count').textContent = 0;
+  document.getElementById('exam-wrong-count').textContent = 0;
+  renderExamQuestion();
+}
+
+function renderExamQuestion() {
+  const qData = state.examQuestions[state.examCurrent];
+  const { q, options } = qData;
+  document.getElementById('exam-progress-info').textContent = `题目 ${state.examCurrent+1} / 20 · Question ${state.examCurrent+1} of 20`;
+  const img = document.getElementById('exam-img');
+  img.src = q.img;
+  // Randomly ask either "What is [EN term]?" or "Which term means [ZH]?"
+  const askByZh = Math.random() > 0.5;
+  if (askByZh) {
+    document.getElementById('exam-question').textContent = `"${q.zh}" — Which English term is this?`;
+    document.getElementById('exam-question-zh').textContent = `"${q.zh}" — 对应的英文术语是哪个？`;
+  } else {
+    document.getElementById('exam-question').textContent = `What does "${q.en}" mean?`;
+    document.getElementById('exam-question-zh').textContent = `"${q.en}" 的含义是什么？`;
+  }
+  const optContainer = document.getElementById('exam-options');
+  optContainer.innerHTML = '';
+  const labels = ['A','B','C','D'];
+  options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'exam-option';
+    const display = askByZh ? `<span class="option-label">${labels[i]}</span>${opt.en}` :
+      `<span class="option-label">${labels[i]}</span>${opt.zh} — ${opt.def_zh.slice(0,40)}...`;
+    btn.innerHTML = display;
+    btn.onclick = () => selectAnswer(opt.id === q.id, btn, q);
+    optContainer.appendChild(btn);
+  });
+  document.getElementById('exam-feedback').textContent = '';
+  document.getElementById('exam-next-btn').style.display = 'none';
+}
+
+function selectAnswer(isCorrect, clickedBtn, q) {
+  const qData = state.examQuestions[state.examCurrent];
+  if (qData.answered) return;
+  qData.answered = true;
+  const allBtns = document.querySelectorAll('.exam-option');
+  allBtns.forEach(b => { b.disabled = true; });
+  if (isCorrect) {
+    clickedBtn.classList.add('correct-ans');
+    state.examCorrect++;
+    state.known.add(q.id);
+    document.getElementById('exam-feedback').innerHTML = '<span class="fb-correct">✨ 正确！Correct!</span>';
+    document.getElementById('exam-correct-count').textContent = state.examCorrect;
+  } else {
+    clickedBtn.classList.add('wrong-ans');
+    state.examWrong++;
+    state.wrong.add(q.id);
+    document.getElementById('exam-feedback').innerHTML = `<span class="fb-wrong">✗ 错误 · Correct: ${q.en} (${q.zh})</span>`;
+    document.getElementById('exam-wrong-count').textContent = state.examWrong;
+    // Highlight correct
+    allBtns.forEach(b => {
+      if (b.textContent.includes(q.en) || b.innerHTML.includes(q.zh)) {
+        if (!b.classList.contains('wrong-ans')) b.classList.add('correct-ans');
+      }
+    });
+  }
+  updateStats();
+  document.getElementById('exam-next-btn').style.display = 'block';
+}
+
+function nextQuestion() {
+  state.examCurrent++;
+  if (state.examCurrent >= 20) {
+    showExamResult();
+  } else {
+    renderExamQuestion();
+  }
+}
+
+function showExamResult() {
+  document.getElementById('exam-main').style.display = 'none';
+  const result = document.getElementById('exam-result');
+  result.style.display = 'block';
+  const pct = Math.round((state.examCorrect / 20) * 100);
+  document.getElementById('result-pct').textContent = pct + '%';
+  document.getElementById('result-ring').style.setProperty('--pct', pct + '%');
+  let title, subtitle;
+  if (pct >= 90) { title = '🏆 优秀！Excellent!'; subtitle = '你已掌握大部分词汇，继续保持！You\'ve mastered most terms!'; }
+  else if (pct >= 70) { title = '🌟 良好！Great Job!'; subtitle = `答对 ${state.examCorrect}/20，继续复习错题！Keep reviewing the wrong ones!`; }
+  else if (pct >= 50) { title = '📚 继续加油！Keep Going!'; subtitle = '建议复习错题，再次尝试。Review your mistakes and try again!'; }
+  else { title = '💪 需要努力！More Practice!'; subtitle = '别灰心，多练习一定能进步！Don\'t give up, practice makes perfect!'; }
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-subtitle').textContent = subtitle;
+}
+
+// ═══════════════════════════════════════════
+// REVIEW MODE
+// ═══════════════════════════════════════════
+function renderReview() {
+  const content = document.getElementById('review-content');
+  const wrongCards = GLOSSARY.filter(g => state.wrong.has(g.id));
+  if (wrongCards.length === 0) {
+    content.innerHTML = `
+      <div class="review-empty">
+        <div class="re-icon">🎉</div>
+        <p>暂无错题！完成考试后错误的词汇会出现在这里。</p>
+        <p style="margin-top:8px;font-size:14px;color:rgba(200,180,240,0.5)">No mistakes yet! Wrong answers from exams will appear here.</p>
+      </div>`;
+    return;
+  }
+  content.innerHTML = `<div class="review-grid">${wrongCards.map(card => `
+    <div class="review-card">
+      <div class="rc-header">
+        <div class="rc-emoji">${card.emoji}</div>
+        <div class="rc-title">
+          <div class="rc-en">${card.en}</div>
+          <div class="rc-zh">${card.zh}</div>
+        </div>
+      </div>
+      <div class="rc-def">${card.def_en}</div>
+      <div class="rc-def-zh">${card.def_zh}</div>
+      <div style="font-size:12px;color:var(--sky);border-left:2px solid var(--sky);padding-left:10px;margin-bottom:12px">${card.ex_zh}</div>
+      <button class="rc-mark-btn" onclick="markMastered(${card.id})">✓ 已掌握 Mastered</button>
+    </div>`).join('')}</div>`;
+}
+
+function markMastered(id) {
+  state.wrong.delete(id);
+  state.known.add(id);
+  updateStats();
+  renderReview();
+  renderMiniGrid();
+  const card = GLOSSARY.find(g => g.id === id);
+  showToast('✅ 已掌握！' + card.en);
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════
+// KEYBOARD SHORTCUTS
+// ═══════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (state.mode !== 'learn') return;
+  if (e.key === 'ArrowRight' || e.key === 'd') nextCard();
+  if (e.key === 'ArrowLeft' || e.key === 'a') prevCard();
+  if (e.key === ' ') { e.preventDefault(); flipCard(); }
+  if (e.key === 'k') markKnown();
+  if (e.key === 'r') markWrong();
+});
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+initBg();
+renderCard();
+renderMiniGrid();
+updateStats();
+</script>
+</body>
+</html>
