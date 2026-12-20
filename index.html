@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览学习资料、互动游戏和网站信息。">
+  <title>网页导航</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f4f7fb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: 3.5rem 1.25rem 2.5rem; text-align: center; color: white; background: linear-gradient(135deg, #3147a3, #6977e8); }
+    header h1 { margin: 0 0 .6rem; font-size: clamp(2rem, 5vw, 3rem); }
+    header p { margin: 0; color: #e5e9ff; }
+    main { width: min(100% - 2rem, 960px); margin: 2rem auto 3rem; }
+    section { margin: 2rem 0; }
+    h2 { margin: 0 0 1rem; font-size: 1.3rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    a.card { display: block; padding: 1.1rem 1.2rem; border: 1px solid #e1e6f0; border-radius: 14px; background: white; color: inherit; text-decoration: none; box-shadow: 0 4px 14px #25365a0a; transition: transform .15s, box-shadow .15s; }
+    a.card:hover, a.card:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px #25365a18; outline: 2px solid #6977e8; outline-offset: 2px; }
+    .card strong { display: block; margin-bottom: .35rem; color: #273b9b; }
+    .card span { color: #687287; font-size: .92rem; }
+    footer { padding: 1.5rem; text-align: center; color: #687287; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>网页导航</h1>
+    <p>学习资源、互动游戏与网站信息</p>
+  </header>
+  <main>
+    <section aria-labelledby="games">
+      <h2 id="games">互动游戏</h2>
+      <div class="grid">
+        <a class="card" href="hogwarts_math_game.html"><strong>霍格沃茨数学游戏</strong><span>Hogwarts Math Game</span></a>
+        <a class="card" href="wizard-academy.html"><strong>Wizard Academy</strong><span>魔法学院互动体验</span></a>
+        <a class="card" href="俄罗斯方块2.html"><strong>俄罗斯方块 2</strong><span>经典方块消除游戏</span></a>
+        <a class="card" href="切水果.html"><strong>切水果</strong><span>水果切切乐</span></a>
+        <a class="card" href="地铁跑酷.html"><strong>地铁跑酷</strong><span>跑酷游戏</span></a>
+        <a class="card" href="贪食蛇.html"><strong>贪食蛇</strong><span>经典贪食蛇游戏</span></a>
+      </div>
+    </section>
+    <section aria-labelledby="learning">
+      <h2 id="learning">学习与工具</h2>
+      <div class="grid">
+        <a class="card" href="BiologyGlossary.html"><strong>Biology Glossary</strong><span>生物学词汇表</span></a>
+        <a class="card" href="bio_glossary.html"><strong>Bio Glossary</strong><span>生物学词汇与学习页面</span></a>
+        <a class="card" href="MDM4U.html"><strong>MDM4U</strong><span>数学课程学习资源</span></a>
+        <a class="card" href="哈利波特学院教学.html"><strong>哈利波特学院教学</strong><span>学院主题教学页面</span></a>
+        <a class="card" href="sentinel-intent-verification.html"><strong>Sentinel Intent Verification</strong><span>意图验证页面</span></a>
+      </div>
+    </section>
+    <section aria-labelledby="information">
+      <h2 id="information">网站信息</h2>
+      <div class="grid">
+        <a class="card" href="PrivacyPolicy.html"><strong>隐私政策</strong><span>Privacy Policy</span></a>
+        <a class="card" href="UserAgreement.html"><strong>用户协议</strong><span>User Agreement</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>选择上方卡片打开网页</footer>
+</body>
+</html>
