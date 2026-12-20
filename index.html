@@ -1,57 +1,217 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="浏览学习资料与网站信息。">
-  <title>网页导航</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #172033;
-      background: #f4f7fb;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    header { padding: 3.5rem 1.25rem 2.5rem; text-align: center; color: white; background: linear-gradient(135deg, #3147a3, #6977e8); }
-    header h1 { margin: 0 0 .6rem; font-size: clamp(2rem, 5vw, 3rem); }
-    header p { margin: 0; color: #e5e9ff; }
-    main { width: min(100% - 2rem, 960px); margin: 2rem auto 3rem; }
-    section { margin: 2rem 0; }
-    h2 { margin: 0 0 1rem; font-size: 1.3rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-    a.card { display: block; padding: 1.1rem 1.2rem; border: 1px solid #e1e6f0; border-radius: 14px; background: white; color: inherit; text-decoration: none; box-shadow: 0 4px 14px #25365a0a; transition: transform .15s, box-shadow .15s; }
-    a.card:hover, a.card:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px #25365a18; outline: 2px solid #6977e8; outline-offset: 2px; }
-    .card strong { display: block; margin-bottom: .35rem; color: #273b9b; }
-    .card span { color: #687287; font-size: .92rem; }
-    footer { padding: 1.5rem; text-align: center; color: #687287; font-size: .9rem; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>LearnPlanet 小探星 - iPad 可点击原型 V4</title>
+<style>
+  :root{
+    --midnight:#0b1026;
+    --deep:#151338;
+    --violet:#4b2b82;
+    --violet2:#6d47b8;
+    --gold:#f3c76a;
+    --gold2:#ffd98a;
+    --parchment:#fff1d5;
+    --paper:#fff8ea;
+    --ink:#241a39;
+    --muted:#7b6b8d;
+    --green:#3bbf7a;
+    --blue:#61b7ff;
+    --rose:#ff7a9a;
+    --danger:#ff6b6b;
+    --shadow: 0 18px 50px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08);
+    --cardShadow: 0 12px 32px rgba(19, 10, 54, .22);
+    --radius:24px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0; overflow:hidden; font-family:"Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif; color:var(--paper); background: radial-gradient(1200px 900px at 20% 10%, #42317f 0%, transparent 45%), radial-gradient(900px 700px at 85% 15%, #273b78 0%, transparent 42%), linear-gradient(180deg, #080b1b 0%, #111026 55%, #070817 100%);}
+  body:before{content:""; position:fixed; inset:0; pointer-events:none; background-image: radial-gradient(circle at 10% 20%, rgba(255,214,122,.7) 0 1px, transparent 1.5px), radial-gradient(circle at 82% 16%, rgba(255,255,255,.8) 0 1px, transparent 1.5px), radial-gradient(circle at 55% 72%, rgba(255,214,122,.55) 0 1px, transparent 1.5px), radial-gradient(circle at 23% 84%, rgba(255,255,255,.55) 0 1px, transparent 1.5px); background-size: 240px 220px, 320px 250px, 280px 260px, 220px 200px; opacity:.75;}
+  .app{width:1366px; height:1024px; max-width:100vw; max-height:100vh; margin:auto; position:relative; overflow:hidden; transform-origin: top left;}
+  @media (max-aspect-ratio: 1366/1024){.app{width:100vw; height:calc(100vw * 1024 / 1366)}}
+  @media (min-aspect-ratio: 1366/1024){.app{height:100vh; width:calc(100vh * 1366 / 1024)}}
+  .stage{position:absolute; inset:20px; display:grid; grid-template-rows: 78px 1fr; gap:18px;}
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border:1px solid rgba(255,216,138,.25); border-radius:28px; background:linear-gradient(135deg, rgba(17,14,46,.82), rgba(39,25,82,.72)); box-shadow:var(--shadow); backdrop-filter: blur(12px)}
+  .brand{display:flex; gap:16px; align-items:center}
+  .crest{width:54px; height:54px; border-radius:16px; display:grid; place-items:center; background:linear-gradient(135deg,#4f3292,#1c1b4b); border:1px solid rgba(255,216,138,.5); box-shadow: inset 0 0 24px rgba(255,216,138,.14), 0 10px 24px rgba(0,0,0,.32); font-size:28px}
+  .brand h1{margin:0; font-size:28px; letter-spacing:.3px; line-height:1.05; font-weight:900;}
+  .brand small{display:block; margin-top:4px; color:#e7d3ff; font-size:14px; letter-spacing:.2px}
+  .status{display:flex; gap:12px; align-items:center}
+  .pill{height:46px; display:flex; align-items:center; gap:8px; padding:0 14px; border-radius:99px; background:rgba(255,248,234,.1); border:1px solid rgba(255,216,138,.22); box-shadow: inset 0 0 18px rgba(255,255,255,.04); font-weight:800; color:#fff4d5}
+  .avatar-mini{width:36px;height:36px;border-radius:50%;background:linear-gradient(150deg,#ffcc8e,#b477ff); display:grid; place-items:center; border:2px solid rgba(255,255,255,.65);}
+  .content{display:grid; grid-template-columns: 255px 1fr 330px; gap:18px; min-height:0;}
+  .sidebar,.rightbar,.main{border-radius:28px; background:linear-gradient(180deg, rgba(18,17,50,.9), rgba(21,16,46,.72)); border:1px solid rgba(255,216,138,.22); box-shadow:var(--shadow); overflow:hidden; position:relative;}
+  .sidebar{padding:18px 14px; display:flex; flex-direction:column;}
+  .nav-title{font-size:14px; color:#e7d3ff; margin:4px 8px 12px; letter-spacing:.5px;}
+  .nav{display:flex; flex-direction:column; gap:10px;}
+  .nav button{appearance:none; border:1px solid rgba(255,216,138,.18); background:rgba(255,255,255,.06); color:#fdf2dd; border-radius:18px; min-height:58px; padding:10px 12px; display:flex; align-items:center; gap:11px; cursor:pointer; font-weight:800; text-align:left; transition:.2s transform,.2s background,.2s border-color; font-size:15px}
+  .nav button:hover{transform:translateY(-1px); border-color:rgba(255,216,138,.45); background:rgba(255,255,255,.11)}
+  .nav button.active{background:linear-gradient(135deg, rgba(109,71,184,.78), rgba(82,55,147,.58)); border-color:rgba(255,216,138,.64); box-shadow:0 10px 24px rgba(0,0,0,.22), inset 0 0 20px rgba(255,216,138,.1)}
+  .nav .icon{width:34px; height:34px; border-radius:12px; background:rgba(255,216,138,.16); display:grid; place-items:center; font-size:20px; flex:0 0 auto}
+  .pipo-card{margin-top:auto; border-radius:24px; padding:14px; background:linear-gradient(180deg, rgba(255,241,213,.12), rgba(93,54,158,.22)); border:1px solid rgba(255,216,138,.22); position:relative; min-height:238px; overflow:hidden;}
+  .pipo-row{display:flex; gap:12px; align-items:center;}
+  .pipo{width:92px; height:92px; position:relative; flex:0 0 auto; animation:bob 3.2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .pipo .body{position:absolute; inset:12px 10px 7px; border-radius:50%; background:radial-gradient(circle at 34% 24%, #b8e6ff 0 12%, #5e83f7 33%, #4b3ac8 72%, #2d1d83 100%); border:2px solid rgba(255,255,255,.64); box-shadow:inset 0 -10px 24px rgba(31,22,107,.55), 0 10px 22px rgba(0,0,0,.32)}
+  .pipo .ring{position:absolute; left:2px; right:2px; top:42px; height:24px; border-radius:50%; border:4px solid rgba(255,216,100,.95); transform:rotate(-13deg); box-shadow:0 0 10px rgba(255,214,122,.5)}
+  .pipo .eye{position:absolute; top:39px; width:8px; height:12px; background:#081137; border-radius:99px; z-index:3}
+  .pipo .eye.l{left:35px}.pipo .eye.r{right:35px}
+  .pipo .mouth{position:absolute; left:42px; top:54px; width:15px; height:10px; border-bottom:4px solid #081137; border-radius:0 0 99px 99px; z-index:3}
+  .pipo .star{position:absolute; top:0; left:44px; font-size:22px; color:var(--gold); text-shadow:0 0 8px #ffdf8e; z-index:4}
+  .pipo .wand{position:absolute; right:2px; top:20px; width:6px; height:52px; border-radius:5px; background:linear-gradient(#ffe6a6,#9b672d); transform:rotate(-24deg); z-index:5}
+  .pipo .wand:after{content:"✨"; position:absolute; top:-18px; left:-8px; font-size:16px}
+  .pipo-card h3{margin:0 0 4px; color:#ffdc87; font-size:17px}.pipo-card p{margin:0; color:#eadcff; line-height:1.45; font-size:13px}.levelbar{margin-top:12px; height:10px; background:rgba(255,255,255,.12); border-radius:99px; overflow:hidden}.levelbar span{display:block; height:100%; width:68%; background:linear-gradient(90deg,#6ee7ff,#ffe07a)}
+  .main{padding:18px; overflow:hidden;}
+  .page{display:none; height:100%; min-height:0;}
+  .page.active{display:block;}
+  .scroll{height:100%; overflow:hidden;}
+  .page-title{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; gap:12px}.page-title h2{margin:0; color:#fff3cf; font-size:27px; line-height:1.15}.page-title p{margin:6px 0 0; color:#d9c6ff; font-size:14px}.tag{display:inline-flex; align-items:center; gap:6px; color:#3b2565; background:#ffde8b; border:1px solid rgba(255,255,255,.7); border-radius:99px; padding:9px 12px; font-weight:900; white-space:nowrap}
+  .card{background:linear-gradient(180deg, rgba(255,248,234,.98), rgba(255,238,203,.95)); color:var(--ink); border-radius:24px; box-shadow:var(--cardShadow); border:1px solid rgba(255,255,255,.78)}
+  .parchment{background:linear-gradient(180deg,#fff8ea,#f6e1ba); color:var(--ink); border:1px solid rgba(91,55,30,.18); box-shadow:var(--cardShadow);}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px}.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}.btn{border:0; border-radius:16px; min-height:48px; padding:0 18px; font-weight:900; cursor:pointer; color:white; background:linear-gradient(135deg,#7d52d3,#4b2b82); box-shadow:0 8px 16px rgba(33,17,78,.28); transition:.2s transform,.2s filter}.btn:hover{transform:translateY(-2px); filter:brightness(1.07)}.btn.gold{color:#42254a;background:linear-gradient(135deg,#ffe19a,#f0b94e)}.btn.green{background:linear-gradient(135deg,#42d88c,#1b9c58)}.btn.ghost{background:rgba(255,255,255,.1); color:#fff4d2; border:1px solid rgba(255,216,138,.35); box-shadow:none}.btn.danger{background:linear-gradient(135deg,#ff7a9a,#cf5070)}
+  .home-layout{display:grid; grid-template-columns:1.1fr .9fr; gap:16px; height:calc(100% - 78px)}
+  .hero{position:relative; padding:22px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; background:linear-gradient(180deg,rgba(255,248,234,.96),rgba(248,224,186,.96));}
+  .hero:after{content:""; position:absolute; inset:auto -50px -110px auto; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,#ffdb77,transparent 65%); opacity:.35}.hero h3{margin:0; font-size:25px; color:#241a39}.hero p{font-size:15px; line-height:1.55; color:#493b61; max-width:470px}.hero .bubble{background:#fff; border-radius:20px; padding:14px 16px; margin:12px 0; color:#2b2041; border:1px solid #eed9ac; box-shadow:0 8px 20px rgba(60,37,88,.12)}
+  .path-card{padding:18px; height:100%; overflow:hidden}.path-step{display:grid; grid-template-columns:46px 1fr auto; align-items:center; gap:12px; padding:12px; border-radius:18px; background:#fff7e8; border:1px solid #ecd9b6; margin-bottom:12px; cursor:pointer; transition:.2s transform,.2s box-shadow}.path-step:hover{transform:translateY(-1px); box-shadow:0 10px 20px rgba(61,37,90,.13)}.step-no{width:38px; height:38px; border-radius:14px; display:grid; place-items:center; color:white; font-weight:900; background:linear-gradient(135deg,#6d47b8,#3b2a8f)}.path-step.done .step-no{background:linear-gradient(135deg,#47d08d,#159a59)}.step-t h4{margin:0 0 3px; font-size:16px}.step-t small{color:#7d6e8c}.star-btn{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#ffdc85;color:#4a2c57;font-weight:900}.rightbar{padding:16px; overflow:hidden;}
+  .right-title{font-weight:900; color:#ffdc87; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between}.right-list{display:flex; flex-direction:column; gap:12px}.mini-card{padding:13px; border-radius:18px; background:rgba(255,248,234,.1); border:1px solid rgba(255,216,138,.2)}.mini-card strong{color:#fff0c0}.mini-card p{margin:6px 0 0; color:#d5c4f3; font-size:13px; line-height:1.4}.badge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.badge{height:72px;border-radius:18px;background:rgba(255,248,234,.1);border:1px solid rgba(255,216,138,.22);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:#ffdf8f;font-weight:900;font-size:13px}.badge span{font-size:24px}
+  .math-layout{display:grid; grid-template-columns:1.05fr .95fr; gap:16px; height:calc(100% - 78px)}
+  .question{padding:18px}.q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.q-head h3{margin:0;font-size:22px}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.choice{height:190px;border-radius:22px;background:#fff; border:4px solid #e5d0aa; cursor:pointer; display:grid; place-items:center; transition:.18s transform,.18s border-color,.18s box-shadow; position:relative}.choice:hover{transform:translateY(-2px); border-color:#f3c76a; box-shadow:0 12px 22px rgba(71,43,110,.12)}.choice.selected{border-color:#44c981; box-shadow:0 0 0 5px rgba(68,201,129,.18)}.shape-circle{width:120px;height:120px;border-radius:50%;border:4px solid #2a2540; background:linear-gradient(90deg,#ffdc75 0 50%,#fff 50% 100%)}.shape-slant{width:120px;height:120px;border:4px solid #2a2540;background:linear-gradient(135deg,#ffdc75 0 50%,#fff 50% 100%)}.check{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#39c878;color:white;font-weight:900;opacity:0;transform:scale(.8);transition:.2s}.choice.selected .check{opacity:1;transform:scale(1)}
+  .notebook{padding:18px; height:100%; display:flex; flex-direction:column}.notebook h3{margin:0 0 12px; font-size:20px}.note-lines{background:repeating-linear-gradient(#fff8ea 0 31px, #e8d4b0 32px); border-radius:18px; padding:18px; flex:1; font-size:19px; line-height:1.65; box-shadow: inset 0 0 0 1px rgba(123,82,40,.12)}.note-lines .frac{font-size:44px; text-align:center; color:#2d2050; margin:12px 0}.pipo-hint{margin-top:14px; border-radius:18px; padding:14px; background:#f0e5ff; color:#31204e; display:flex; gap:10px; align-items:flex-start}.pipo-hint .mini-pipo{font-size:28px}.hint-level{font-size:13px;color:#81629c;margin-bottom:4px}.controls{display:flex; gap:12px; margin-top:14px; align-items:center}.controls .btn{flex:1}.progress-mini{height:14px;border-radius:99px;background:#2b2048;overflow:hidden;flex:0 0 120px}.progress-mini span{display:block;height:100%;width:40%;background:linear-gradient(90deg,#ffdf8e,#6ee7ff)}
+  .lab-layout{display:grid; grid-template-columns:220px 1fr; gap:16px; height:calc(100% - 78px)}.timeline{padding:16px}.timeline h3{margin:0 0 14px}.tl-step{display:grid; grid-template-columns:36px 1fr; gap:10px; align-items:center; margin:13px 0}.tl-step .num{width:32px;height:32px;border-radius:12px;display:grid;place-items:center;background:#d8c3ff;color:#351f64;font-weight:900}.tl-step.active .num{background:#ffdc85}.lab-main{padding:18px; display:grid; grid-template-rows:auto 1fr auto; gap:14px}.lab-scene{border-radius:24px; background:linear-gradient(180deg,#1b2e38,#0f1d2e); border:1px solid rgba(255,216,138,.22); position:relative; overflow:hidden; min-height:270px}.window{position:absolute;left:30px;top:24px;width:170px;height:140px;border-radius:80px 80px 8px 8px;background:linear-gradient(180deg,#5cb5ff,#f6d28c);box-shadow:0 0 50px rgba(255,211,130,.35);border:5px solid rgba(255,240,190,.85)}.plant{position:absolute;bottom:36px;width:90px;height:145px}.plant.one{left:78px}.plant.two{right:120px;filter:saturate(.55) brightness(.8)}.pot{position:absolute;bottom:0;left:20px;width:52px;height:46px;border-radius:8px 8px 18px 18px;background:#b76c3c}.stem{position:absolute;bottom:42px;left:44px;width:6px;height:84px;background:#4bc86c}.leaf{position:absolute;width:50px;height:28px;border-radius:50%;background:#50d47d;transform:rotate(-20deg);left:8px;top:36px}.leaf.r{left:39px;transform:rotate(20deg);top:50px}.box{position:absolute;right:88px;bottom:34px;width:118px;height:154px;border-radius:14px;background:#61422d;border:4px solid #936b45;opacity:.88}.lab-bubble{position:absolute;left:245px;top:30px;width:300px;background:#fff8ea;color:#2d2142;border-radius:22px;padding:15px 16px;box-shadow:0 12px 24px rgba(0,0,0,.25)}.vars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.var{height:76px;border-radius:18px;background:#fff8ea;color:#2d2142;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:900;cursor:pointer}.var.selected{border-color:#f3c76a; background:#fff0bf}.var span{font-size:24px}.lab-result{display:none;margin-top:12px;padding:14px;border-radius:18px;background:#eaffef;color:#1c5130;border:1px solid #a8e5bd}.lab-result.show{display:block}
+  .word-layout{display:grid; grid-template-columns:1fr 300px; gap:16px; height:calc(100% - 78px)}.spellbook{padding:18px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.word-card{min-height:168px;padding:18px;border-radius:22px;background:linear-gradient(180deg,#fffdf3,#f2dfbc);border:1px solid #e3c995;color:#2b2041;position:relative;overflow:hidden}.word-card:after{content:"✦";position:absolute;right:16px;top:10px;color:#d2a234;font-size:24px}.word-card h3{font-size:28px;margin:0 0 6px;color:#36225e}.word-card .phonetic{color:#7a6890;font-weight:800;margin-bottom:12px}.word-card p{margin:0 0 12px;line-height:1.45}.side-note{padding:18px}.big-book{height:245px;border-radius:24px;background:linear-gradient(135deg,#4b2b82,#17123f);border:1px solid rgba(255,216,138,.35);box-shadow:var(--shadow);display:grid;place-items:center;font-size:86px;position:relative}.big-book:after{content:"Word Spellbook";position:absolute;bottom:22px;font-size:18px;color:#ffdf8e;font-weight:900}.readout{margin-top:16px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,216,138,.22);padding:14px;color:#f5e7ff;line-height:1.55}
+  .parent-layout{display:grid; grid-template-columns:235px 1fr; gap:16px; height:calc(100% - 78px)}.parent-menu{padding:16px;background:linear-gradient(180deg,#151338,#0e1029);color:white}.parent-main{padding:18px;overflow:hidden}.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{padding:15px;border-radius:20px;background:#fff8ea;color:#2d2142;border:1px solid #e9d4ad}.metric small{color:#7e6e86;font-weight:800}.metric strong{display:block;font-size:28px;margin-top:8px;color:#3c285e}.bars{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.bar-card{padding:15px;border-radius:22px;background:#fff8ea;color:#2d2142}.bar{height:14px;background:#efe1c3;border-radius:99px;overflow:hidden;margin:8px 0 12px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#48c57d,#7c52d3)}.insight{padding:16px;border-radius:22px;background:#f1e8ff;color:#2b2041}.setting-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.setting{padding:13px;border-radius:18px;background:#fff8ea;color:#2b2041;border:1px solid #ead6b0}.toggle{float:right;width:46px;height:25px;border-radius:99px;background:#38c477;position:relative}.toggle:after{content:"";position:absolute;right:3px;top:3px;width:19px;height:19px;border-radius:50%;background:white}.modal{position:absolute;inset:0;display:none;place-items:center;background:rgba(3,5,16,.55);z-index:20;backdrop-filter:blur(6px)}.modal.show{display:grid}.dialog{width:620px;border-radius:28px;background:linear-gradient(180deg,#fff8ea,#f0d9ad);color:#251a39;border:1px solid rgba(255,255,255,.85);box-shadow:0 26px 80px rgba(0,0,0,.45);padding:24px}.dialog h3{margin:0 0 10px;font-size:25px}.dialog p{line-height:1.55;color:#473b58}.dialog-actions{display:flex;gap:12px;margin-top:18px}.dialog-actions .btn{flex:1}.toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#fff8ea;color:#2b2041;border:1px solid #efcf83;border-radius:99px;padding:13px 20px;box-shadow:0 14px 30px rgba(0,0,0,.25);font-weight:900;opacity:0;transition:.25s;z-index:30}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.spark{position:absolute;width:12px;height:12px;border-radius:50%;background:#ffdf8e;box-shadow:0 0 18px #ffdf8e;animation:spark 1.5s linear forwards}.ai-dock{position:absolute;right:26px;bottom:26px;width:92px;height:92px;z-index:12;cursor:pointer}.ai-dock .pipo{width:92px;height:92px}.ai-dock:hover{filter:brightness(1.1)}
+  @keyframes spark{0%{transform:translate(0,0) scale(.2);opacity:1}100%{transform:translate(var(--x), var(--y)) scale(1.1);opacity:0}}
+  .screen-note{position:absolute;right:18px;bottom:12px;color:rgba(255,255,255,.55);font-size:12px}.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:12px;color:#fff4d2}.linkish{text-decoration:underline;cursor:pointer;color:#ffde8b}.hidden{display:none!important}
+</style>
 </head>
 <body>
-  <header>
-    <h1>网页导航</h1>
-    <p>学习资源与网站信息</p>
-  </header>
-  <main>
-    <section aria-labelledby="learning">
-      <h2 id="learning">学习与工具</h2>
-      <div class="grid">
-        <a class="card" href="LifeScene_Ontario_SBI4U.html"><strong>LifeScene</strong><span>安大略省 12 年级生物学习资源</span></a>
-        <a class="card" href="Mindscene_AP_Psychology.html"><strong>Mindscene</strong><span>AP 心理学学习资源</span></a>
-        <a class="card" href="WonderGrove_Ontario_Science_Grades_1-6.html"><strong>WonderGrove</strong><span>安大略省 1–6 年级科学与技术学习资源</span></a>
-        <a class="card" href="BetweenLines_Ontario_English_ENG4U.html"><strong>Between Lines</strong><span>安大略省 12 年级英语 ENG4U 学习资源</span></a>
-        <a class="card" href="MotionLab_Ontario_Kinesiology_PSK4U.html"><strong>Motion Lab</strong><span>安大略省 12 年级运动学 PSK4U 学习资源</span></a>
-      </div>
-    </section>
-    <section aria-labelledby="information">
-      <h2 id="information">网站信息</h2>
-      <div class="grid">
-        <a class="card" href="PrivacyPolicy.html"><strong>隐私政策</strong><span>Privacy Policy</span></a>
-        <a class="card" href="UserAgreement.html"><strong>用户协议</strong><span>User Agreement</span></a>
-      </div>
-    </section>
-  </main>
-  <footer>选择上方卡片打开网页</footer>
+<div class="app" id="app">
+  <div class="stage">
+    <header class="topbar">
+      <div class="brand"><div class="crest">🪄</div><div><h1>LearnPlanet / 小探星</h1><small>iPad 家庭自学版 · AI 陪伴学习伙伴 · 可点击原型 V4</small></div></div>
+      <div class="status"><div class="pill"><span class="avatar-mini">👧</span> 艾米 Amy</div><div class="pill">🔥 <span id="streak">7</span> 天</div><div class="pill">⭐ <span id="stars">128</span></div><div class="pill">🔋 <span id="energy">5</span>/5</div></div>
+    </header>
+    <div class="content">
+      <aside class="sidebar">
+        <div class="nav-title">魔法学院地图 / Academy Map</div>
+        <nav class="nav">
+          <button data-page="home" class="active"><span class="icon">🧭</span><span>今日路径<br><small>My Magical Path</small></span></button>
+          <button data-page="math"><span class="icon">➗</span><span>数学 AI 导师<br><small>Math Tutor</small></span></button>
+          <button data-page="lab"><span class="icon">🧪</span><span>科学实验室<br><small>Science Lab</small></span></button>
+          <button data-page="word"><span class="icon">📖</span><span>双语词书<br><small>Word Spellbook</small></span></button>
+          <button data-page="parent"><span class="icon">🛡️</span><span>家长中心<br><small>Parent Center</small></span></button>
+        </nav>
+        <section class="pipo-card" id="pipoOpen">
+          <div class="pipo-row"><div class="pipo"><div class="star">★</div><div class="ring"></div><div class="body"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div><div class="wand"></div></div><div><h3>Pipo L3 探险家</h3><p id="pipoStatus">我会画图提示、错因分析，还会把自然实验变成双语结论。</p></div></div>
+          <div class="levelbar"><span id="levelbar"></span></div>
+          <p style="margin-top:10px">成长能量 68% · 来自学会、订正、观察和表达。</p>
+        </section>
+      </aside>
+      <main class="main">
+        <section class="page active" id="page-home">
+          <div class="page-title"><div><h2>今日路径 / My Magical Path</h2><p>每天 2-3 个短任务，像走魔法学院路线一样学习。</p></div><span class="tag">🕯️ iPad 横屏优先</span></div>
+          <div class="home-layout">
+            <div class="hero card">
+              <div><h3>早上好，艾米！Pipo 已经点亮今天的星图。</h3><p>今天只需要完成三个小任务：分数魔法、植物观察、双语词卡。每个任务 5-8 分钟，完成后 Pipo 会获得成长能量。</p><div class="bubble"><strong>Pipo：</strong>今天的第一颗星藏在“1/2”的披萨里。我有点饿，但我会先讲题。</div></div>
+              <div style="display:flex;gap:12px"><button class="btn gold" onclick="go('math')">开始今天学习 ✨</button><button class="btn" onclick="go('lab')">先去实验室</button></div>
+            </div>
+            <div class="path-card parchment">
+              <div class="path-step done" onclick="toast('热身复习已完成：+2 星光')"><div class="step-no">✓</div><div class="step-t"><h4>热身复习 · 加减小咒语</h4><small>Warm-up · Addition & Subtraction</small></div><div class="star-btn">⭐</div></div>
+              <div class="path-step" onclick="go('math')"><div class="step-no">1</div><div class="step-t"><h4>数学 · 分数初体验</h4><small>Math · Fractions Intro</small></div><div class="star-btn">→</div></div>
+              <div class="path-step" onclick="go('lab')"><div class="step-no">2</div><div class="step-t"><h4>科学 · 阳光与植物</h4><small>Science · Sunlight & Plants</small></div><div class="star-btn">→</div></div>
+              <div class="path-step" onclick="go('word')"><div class="step-no">3</div><div class="step-t"><h4>双语词书 · equal parts</h4><small>Word Spellbook · Bilingual Cards</small></div><div class="star-btn">→</div></div>
+              <div class="path-step" onclick="toast('完成前 3 个任务后开启宝箱')"><div class="step-no">🎁</div><div class="step-t"><h4>星光宝箱 · 今日总结</h4><small>Treasure · Daily Reflection</small></div><div class="star-btn">🔒</div></div>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="page-math">
+          <div class="page-title"><div><h2>数学 AI 导师 / Math AI Tutor</h2><p>Pipo 先提示、再追问、最后讲解，避免直接报答案。</p></div><span class="tag">🖊️ 支持 Apple Pencil 手写</span></div>
+          <div class="math-layout">
+            <div class="question parchment">
+              <div class="q-head"><h3>哪个图表示 1/2？</h3><span>Which picture shows 1/2?</span></div>
+              <p style="color:#665575;margin:0">先观察：是不是分成两份？两份是否一样大？</p>
+              <div class="choice-grid">
+                <div class="choice" onclick="chooseMath(true,this)"><div class="shape-circle"></div><div class="check">✓</div></div>
+                <div class="choice" onclick="chooseMath(false,this)"><div class="shape-slant"></div><div class="check">?</div></div>
+              </div>
+              <div class="pipo-hint"><div class="mini-pipo">🪐</div><div><div class="hint-level" id="hintLevel">Pipo 小提示 · Hint 1/3</div><div id="hintText">先看黄色部分是否正好占整个图形的一半。Looks at the colored part: is it exactly half of the whole?</div></div></div>
+              <div class="controls"><button class="btn" onclick="nextHint()">换一个提示</button><button class="btn gold" onclick="completeMath()">我懂了，收集词卡</button><div class="progress-mini"><span id="mathProgress"></span></div></div>
+            </div>
+            <div class="notebook parchment">
+              <h3>AI 讲解板 / Explain My Answer</h3>
+              <div class="note-lines" id="mathExplain">1/2 表示把一个整体<br>平均分成 2 份，取其中 1 份。<br><br><strong>1/2 means:</strong><br>2 equal parts, take 1 part.<div class="frac">◐ = 1/2</div></div>
+              <div class="controls"><button class="btn ghost" onclick="simulateWrong()">模拟答错</button><button class="btn green" onclick="completeMath()">完成本课</button></div>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="page-lab">
+          <div class="page-title"><div><h2>科学实验室 / Science Lab</h2><p>Pipo 作为实验导演，引导孩子预测、观察、记录、总结。</p></div><span class="tag">🧪 课程沙盒内 AI 对话</span></div>
+          <div class="lab-layout">
+            <div class="timeline parchment"><h3>阳光与植物</h3><div class="tl-step active"><div class="num">1</div><div><strong>角色扮演</strong><br><small>Roleplay</small></div></div><div class="tl-step"><div class="num">2</div><div><strong>实验观察</strong><br><small>Observation</small></div></div><div class="tl-step"><div class="num">3</div><div><strong>记录发现</strong><br><small>Record</small></div></div><div class="tl-step"><div class="num">4</div><div><strong>双语结论</strong><br><small>Reflection</small></div></div></div>
+            <div class="lab-main parchment">
+              <div><h3 style="margin:0">问题：植物需要光吗？ / Do plants need light?</h3><p style="margin:6px 0 0;color:#665575">先选择你要观察的变量，再开始实验。</p></div>
+              <div class="lab-scene"><div class="window"></div><div class="plant one"><div class="stem"></div><div class="leaf"></div><div class="leaf r"></div><div class="pot"></div></div><div class="plant two"><div class="stem"></div><div class="leaf"></div><div class="leaf r"></div><div class="pot"></div></div><div class="box"></div><div class="lab-bubble"><strong>Pipo：</strong>我是实验小导演！你来预测：有阳光的幼苗和没有阳光的幼苗，哪一盆会更绿？</div></div>
+              <div><div class="vars"><div class="var selected" onclick="selVar(this)"><span>☀️</span>阳光</div><div class="var" onclick="selVar(this)"><span>💧</span>水量</div><div class="var" onclick="selVar(this)"><span>🌱</span>土壤</div><div class="var" onclick="selVar(this)"><span>⏱️</span>时间</div><div class="var" onclick="selVar(this)"><span>🌡️</span>温度</div></div><div class="lab-result" id="labResult"><strong>观察结论：</strong>阳光下的植物更绿、更挺拔。Plants need sunlight to grow.</div><div class="controls"><button class="btn green" onclick="startLab()">开始实验 / Start Experiment</button><button class="btn gold" onclick="go('word')">收集 sunlight 词卡</button></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="page-word">
+          <div class="page-title"><div><h2>双语词书 / Word Spellbook</h2><p>不是背单词，而是在数学和自然场景里收集学科表达。</p></div><span class="tag">📖 中英对照 + 跟读</span></div>
+          <div class="word-layout">
+            <div class="spellbook parchment"><div class="cards"><div class="word-card"><h3>equal parts</h3><div class="phonetic">/ˈiːkwəl pɑːrts/ · 平均分</div><p>Two equal parts are the same size.<br>两个平均部分大小一样。</p><button class="btn gold" onclick="speakCard('equal parts')">跟读</button></div><div class="word-card"><h3>whole</h3><div class="phonetic">/hoʊl/ · 整体</div><p>A whole means one complete thing.<br>整体表示一个完整的东西。</p><button class="btn" onclick="speakCard('whole')">跟读</button></div><div class="word-card"><h3>sunlight</h3><div class="phonetic">/ˈsʌnlaɪt/ · 阳光</div><p>Plants need sunlight to grow.<br>植物需要阳光来生长。</p><button class="btn" onclick="speakCard('sunlight')">跟读</button></div><div class="word-card"><h3>observe</h3><div class="phonetic">/əbˈzɜːrv/ · 观察</div><p>Scientists observe carefully.<br>科学家会仔细观察。</p><button class="btn" onclick="speakCard('observe')">跟读</button></div></div></div>
+            <div class="side-note"><div class="big-book">📘</div><div class="readout" id="readout"><strong>Pipo：</strong>你已经收集了 4 张词卡。今天的魔法句是：<br><br><em>One half means two equal parts.</em></div><div class="controls"><button class="btn gold" onclick="go('parent')">查看家长周报</button></div></div>
+          </div>
+        </section>
+        <section class="page" id="page-parent">
+          <div class="page-title"><div><h2>家长中心 / Parent Center</h2><p>把孩子的学习表现翻译成家长能理解的建议。</p></div><span class="tag">🛡️ 安全与隐私可控</span></div>
+          <div class="parent-layout">
+            <div class="parent-menu"><h3>艾米妈妈</h3><p style="color:#d8c7ff">Pipo 本周观察报告</p><button class="btn gold" style="width:100%;margin:8px 0" onclick="showReport()">查看 AI 建议</button><button class="btn ghost" style="width:100%;margin:8px 0" onclick="toast('已进入时长设置')">学习时长</button><button class="btn ghost" style="width:100%;margin:8px 0" onclick="toast('已进入隐私设置')">隐私保护</button></div>
+            <div class="parent-main parchment"><div class="metric-row"><div class="metric"><small>学习时长</small><strong>4h 32m</strong><small>↑ 12%</small></div><div class="metric"><small>完成课程</small><strong>23</strong><small>↑ 8%</small></div><div class="metric"><small>正确率</small><strong>86%</strong><small>↑ 6%</small></div><div class="metric"><small>星光</small><strong>42⭐</strong><small>↑ 15%</small></div></div><div class="bars"><div class="bar-card"><h3 style="margin:0 0 10px">学科表现</h3><span>数学 Math 85%</span><div class="bar"><span style="width:85%"></span></div><span>自然 Science 90%</span><div class="bar"><span style="width:90%;background:linear-gradient(90deg,#45cc82,#ffd666)"></span></div><span>双语 Bilingual 78%</span><div class="bar"><span style="width:78%;background:linear-gradient(90deg,#61b7ff,#7c52d3)"></span></div></div><div class="insight"><h3 style="margin-top:0">Pipo 评语</h3><p>艾米能识别“分成两份”，但对“平均分 equal parts”判断还不稳定。建议本周用水果或饼干做一次平均分亲子练习。</p><p><strong>安全提醒：</strong>孩子今日所有 AI 对话均在课程沙盒内完成，没有触发隐私或不适内容。</p></div></div><div class="setting-row"><div class="setting"><strong>内容分级</strong><span class="toggle"></span><br><small>Age-appropriate Filter</small></div><div class="setting"><strong>每日 60 分钟</strong><span class="toggle"></span><br><small>Screen Time Limit</small></div><div class="setting"><strong>不存储语音</strong><span class="toggle"></span><br><small>Privacy Protected</small></div></div></div>
+          </div>
+        </section>
+      </main>
+      <aside class="rightbar">
+        <div class="right-title"><span>设计原则 / Key Principles</span><span>✦</span></div>
+        <div class="right-list"><div class="mini-card"><strong>iPad First</strong><p>横屏三栏、信息分区清晰、支持触控与 Pencil。</p></div><div class="mini-card"><strong>短课路径</strong><p>5-8 分钟小任务，降低家庭自学启动成本。</p></div><div class="mini-card"><strong>AI 持续陪伴</strong><p>Pipo 会记住偏好、识别错因、主动提示。</p></div><div class="mini-card"><strong>原创魔法学院感</strong><p>使用星图、羊皮纸、烛光金，不使用现成 IP 元素。</p></div></div>
+        <div class="badge-grid"><div class="badge"><span>🧠</span>会思考</div><div class="badge"><span>💬</span>会鼓励</div><div class="badge"><span>📊</span>会记录</div><div class="badge"><span>🛡️</span>会守护</div></div>
+      </aside>
+    </div>
+  </div>
+  <div class="ai-dock" onclick="openPipo()"><div class="pipo"><div class="star">★</div><div class="ring"></div><div class="body"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div><div class="wand"></div></div></div>
+  <div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">Pipo 成长面板</h3><p id="modalText">我现在是 L3 探险家。你掌握知识点、主动订正、完成观察和说出双语句子，我都会获得成长能量。今天最建议继续练习：equal parts。</p><div class="dialog-actions"><button class="btn gold" onclick="closeModal()">知道了</button><button class="btn" onclick="go('math');closeModal()">去练习分数</button></div></div></div>
+  <div class="toast" id="toast">提示</div>
+  <div class="screen-note">Prototype V1 · use: <span class="kbd">1</span>-<span class="kbd">5</span> 切换页面</div>
+</div>
+<script>
+const pages=['home','math','lab','word','parent'];
+let hint=0; let stars=128; let energy=5;
+const hints=[
+  ['Pipo 小提示 · Hint 1/3','先看黄色部分是否正好占整个图形的一半。Looks at the colored part: is it exactly half of the whole?'],
+  ['Pipo 画图提示 · Hint 2/3','1/2 的秘密不是“大概像一半”，而是 two equal parts：两份一样大。'],
+  ['Pipo 分步提示 · Hint 3/3','第一步：分成 2 份。第二步：两份一样大。第三步：取其中 1 份。']
+];
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  location.hash=page;
+  if(page==='parent') toast('家长周报已更新：分数课完成度 +1');
+}
+function nextHint(){hint=(hint+1)%hints.length;document.getElementById('hintLevel').textContent=hints[hint][0];document.getElementById('hintText').textContent=hints[hint][1];toast('Pipo 换了一个更小的提示');}
+function chooseMath(ok,el){document.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));el.classList.add('selected'); if(ok){document.getElementById('mathExplain').innerHTML='答对啦！黄色部分正好占整个圆的一半。<br><br><strong>One half means:</strong><br>one equal part out of two parts.<div class="frac">◐ = 1/2</div>'; stars+=2; document.getElementById('stars').textContent=stars; document.getElementById('mathProgress').style.width='80%'; toast('答对了！Pipo 获得 +2 成长星光'); sparkle();} else {simulateWrong();}}
+function simulateWrong(){document.getElementById('mathExplain').innerHTML='这个图被分成了两份，但两份大小不一样。<br><br><strong>卡点：</strong>不是“分成两份”就一定是 1/2，还需要 equal parts。<div class="frac">△ ≠ 1/2</div>'; hint=1; document.getElementById('hintLevel').textContent=hints[1][0]; document.getElementById('hintText').textContent=hints[1][1]; toast('Pipo 发现卡点：平均分概念');}
+function completeMath(){stars+=5; document.getElementById('stars').textContent=stars; document.getElementById('mathProgress').style.width='100%'; toast('数学星完成！已解锁 equal parts 词卡'); sparkle(); setTimeout(()=>go('word'),900);}
+function selVar(el){document.querySelectorAll('.var').forEach(v=>v.classList.remove('selected'));el.classList.add('selected');toast('已选择观察变量：'+el.textContent.trim());}
+function startLab(){document.getElementById('labResult').classList.add('show'); stars+=3; document.getElementById('stars').textContent=stars; toast('实验完成：Pipo 生成双语结论'); sparkle();}
+function speakCard(word){document.getElementById('readout').innerHTML='<strong>Pipo 跟读：</strong> '+word+'<br><br>先听我读，再跟我读。读得不完美也没关系，魔法句会慢慢变亮。'; toast('模拟语音跟读：'+word);}
+function showReport(){document.getElementById('modalTitle').textContent='本周 AI 学习建议';document.getElementById('modalText').textContent='Pipo 观察到：艾米在“分成几份”上表现稳定，但“平均分 equal parts”仍需巩固。建议本周做一次分饼干练习，并用一句英文表达：One half means two equal parts.';document.getElementById('modal').classList.add('show');}
+function openPipo(){document.getElementById('modalTitle').textContent='Pipo 成长面板';document.getElementById('modalText').textContent='我现在是 L3 探险家。成长能量来自：掌握知识点 40%、主动订正 25%、自然观察 20%、双语表达 15%。今天还差一颗自然观察星就能升级星环。';document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+function toast(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),1800);}
+function sparkle(){const app=document.getElementById('app'); for(let i=0;i<16;i++){const s=document.createElement('div');s.className='spark';s.style.left=(650+Math.random()*180)+'px';s.style.top=(320+Math.random()*180)+'px';s.style.setProperty('--x',(Math.random()*260-130)+'px');s.style.setProperty('--y',(Math.random()*220-110)+'px');app.appendChild(s);setTimeout(()=>s.remove(),1600);}}
+window.addEventListener('keydown',e=>{const n=parseInt(e.key,10); if(n>=1&&n<=5) go(pages[n-1]);});
+window.addEventListener('hashchange',()=>{const p=location.hash.replace('#',''); if(pages.includes(p)) go(p);});
+(function init(){const p=location.hash.replace('#',''); if(pages.includes(p)) go(p);})();
+</script>
 </body>
 </html>
