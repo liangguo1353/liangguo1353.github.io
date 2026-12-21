@@ -1,4 +1,3 @@
-
 'use strict'
 const $=s=>document.querySelector(s),view=$('#view')
 const STORE='maple.senior.1'
@@ -14,7 +13,7 @@ const unitCode=l=>l.unit==='Methods'?L('研究方法','Methods'):l.s==='p'?'Unit
 const tag=s=>s==='p'&&data.en?'College Board':subjects[s].tag
 const pic=(s,u,more='')=>`<div aria-hidden="true" class="unitPic ${more}" style="--poster:url(art/${s}.webp);--col:${u%2};--row:${Math.floor(u/2)}"></div>`
 const count=l=>l.quiz.filter((_,i)=>data.stars.includes(l.id+'-'+i)).length
-const done=l=>count(l)===l.quiz.length
+const done=l=>tierCount(l,0)===3
 const total=s=>courses(s).filter(done).length
 const progress=(n,of)=>`<span class="bar"><i style="width:${100*n/of}%"></i></span>`
 const next=l=>byId[l.s+(l.n+1)]
@@ -43,8 +42,8 @@ function audio(ok=false){
  }catch{}
 }
 function header(page){
- const active=['lesson','quiz','write'].includes(page)?'course':page
- const tabs=[['map','map',L('学科地图','Map')],['course','book',L('课程目录','Courses')],['cards','cards',L('记忆卡','Flashcards')],['review','review',L('复习本','Review')]]
+ const active=page==='story'?'stories':['lesson','quiz','write'].includes(page)?'course':page
+ const tabs=[['map','map',L('学科地图','Map')],['course','book',L('课程目录','Courses')],['stories','stories',L('故事集','Stories')],['cards','cards',L('记忆卡','Flashcards')],['review','review',L('复习本','Review')]]
  $('#header').innerHTML=`<div class="navBar">
  ${navTo('map',logo+`<b>${L('枫叶研习岛','Maple Academy')}</b><em>${L('12 年级','Grade 12')}</em>`,'brand',`aria-label="${L('返回学科地图','Go to map')}"`)}
  <nav>${tabs.map(([key,i,copy])=>navTo(key+(key==='course'?'/'+data.recent:''),icon(i)+`<span>${copy}</span>`,'',active===key?'aria-current="page"':'')).join('')}</nav>
@@ -78,7 +77,7 @@ function course(s,query=''){
  const rec=recommended(s)
  return `<div class="wrap">${tabs(s,'course')}<div class="heading">${intro(label(s),`${tag(s)} · ${L('6 个单元 · 18 节课','6 units · 18 lessons')} · ${L('已完成','Completed')} ${total(s)}/18`)}
  <div class="actions">${navTo('write/'+s,icon('pencil',18)+(s==='p'?'AAQ / EBQ':L('材料题','Written response')),'outline')}${act('mix:'+s,icon('cup',19)+L('综合挑战','Challenge'),'outline')}${goLesson(rec,data.history.some(x=>x.startsWith(s))?L('继续学习','Continue'):L('开始学习','Start'))}</div></div>
- <div class="units">${units(s).map((u,i)=>{
+ ${paperLinks(s)}<div class="units">${units(s).map((u,i)=>{
  const list=courses(s).filter(l=>l.unit===u)
  return `<article class="unitTile"><div class="poster">${pic(s,i)}<span>${unitCode(list[0])}</span></div>
  <h2>${T(subjects[s].units[u])}</h2><div>${list.map(l=>lessonRow(l)).join('')}</div></article>`
@@ -101,7 +100,7 @@ function study(l){
  data.last=id;data.recent=s;omit(data.history,id);data.history.unshift(id);save()
  return `<div class="wrap lesson">
  ${bread(s,unitName(l),neighbours(l))}
- <article class="lessonSheet">
+ ${resumeLink(l)}<article class="lessonSheet">
  <div class="lessonLead"><div><small class="over">${unitCode(l)} &nbsp; / &nbsp; ${L('第 '+l.n+' 课','Lesson '+l.n)}</small>
  <h1>${T(l.title)} ${data.en?'':`<small>${esc(l.title[1])}</small>`}</h1>
  <p>${T(l.hook)}</p></div>${act('mark:'+id,icon(fav?'saved':'bookmark',20)+`<span>${fav?L('已收藏','Saved'):L('收藏','Save')}</span>`,'soft bookMark',`aria-pressed="${fav}"`)}</div>
@@ -114,28 +113,44 @@ function study(l){
  <div class="actions">
  ${i>0?act('step:'+id+':'+(i-1),icon('left',16)+L('上一步','Back'),'soft'):''}
  ${i!==2?act('step:'+id+':'+(i+1),L('下一步','Next step')+icon('next',18),'primary'):act('practice:'+id,L('随堂练习','Practise')+icon('next',18),'primary')}</div></div></div></article>
- <div class="studyTools">${navTo('cards/'+id,icon('cards')+L('本课记忆卡','Lesson flashcards')+' · 3','outline')}${act('practice:'+id,icon('pencil')+L('练一练','Practice')+` · ${count(l)}/3 ${star}`,'outline')}
+ ${storyPrompt(l)}${practiceLinks(l)}
+ <div class="studyTools">${navTo('cards/'+id,icon('cards')+L('本课记忆卡','Lesson flashcards')+' · 3','outline')}
  ${next(l)?navTo('lesson/'+next(l).id,`<span>${L('下一课','Next')} · ${T(next(l).title)}</span>`+icon('right',17),'nextLesson'):navTo('write/'+s,L('材料分析','Written response')+icon('right',17),'nextLesson')}</div></div>`
 }
 
 
 const unpack=key=>{const [id,num]=key.split('-');return [byId[id],+num]}
 const bank=s=>courses(s).flatMap(l=>l.quiz.map((_,i)=>`${l.id}-${i}`))
+function pickQuestions(runId){
+ if(runId==='errors')return shuffle(data.wrong)
+ const group=groupOf(runId),j=levelOf(runId)
+ if(byId[group])return [0,1,2].map(n=>group+'-'+(n+3*j))
+ // Use different lessons within a paper. Prioritize unseen items, then missed items.
+ const levels=j?Array(10).fill(j):shuffle([0,1,2,0,1,2,0,1,2,1])
+ const used=new Set(),pool=shuffle(bank(group))
+ const rank=k=>data.wrong.includes(k)?1:data.stars.includes(k)?2:0
+ return levels.map(tier=>{
+  const item=pool.filter(k=>!used.has(unpack(k)[0].id)&&Math.floor(unpack(k)[1]/3)===tier).sort((a,b)=>rank(a)-rank(b))[0]
+  used.add(unpack(item)[0].id)
+  return item
+ })
+}
 function begin(runId){
- const questions=byId[runId]?bank(byId[runId].s).filter(k=>k.startsWith(runId+'-')):runId==='errors'?shuffle(data.wrong):shuffle(bank(runId)).slice(0,10)
+ const questions=pickQuestions(runId)
  if(!questions.length)return
  data.runs[runId]={keys:questions,order:questions.map(()=>shuffle([0,1,2,3])),i:0,missed:[],picked:[],solved:false}
  save();go('quiz/'+runId)
 }
 function runTitle(id){
- if(byId[id])return T(byId[id].title)
- return id==='errors'?L('错题重练','Retry mistakes'):L('综合挑战','Mixed challenge')
+ const l=byId[groupOf(id)],kind=practiceKinds()[levelOf(id)]
+ if(l)return kind+' · '+T(l.title)
+ return id==='errors'?L('错题重练','Retry mistakes'):levelOf(id)?kind+' · 10':L('综合挑战','Mixed challenge')
 }
 function quiz(id){
  const run=data.runs[id]
- if(!run)return `<div class="wrap">${intro(L('准备好了吗？','Ready to practise?'),runTitle(id))}${act((byId[id]?'practice:':'mix:')+id,L('开始练习','Start practice'),'primary')}</div>`
+ if(!run)return `<div class="wrap">${intro(L('准备好了吗？','Ready to practise?'),runTitle(id))}${act((byId[groupOf(id)]?'practice:':'mix:')+id,L('开始练习','Start practice'),'primary')}</div>`
  const {keys,i,solved,picked,order,missed}=run
- const size=keys.length,base=byId[id],correct=size-missed.length
+ const size=keys.length,base=byId[groupOf(id)],correct=size-missed.length
  const [l,q]=unpack(keys[Math.min(i,size-1)])
  const here=id==='errors'?`<div class="bread">${navTo('review',icon('left',19)+runTitle(id),'return')}</div>`:bread(l.s,runTitle(id),navTo('lesson/'+l.id,icon('book',18)+L('看图解','Open lesson'),'soft'))
  if(i>=size){
@@ -147,19 +162,22 @@ function quiz(id){
  <div class="resultsStats">${star}<b>${correct} / ${size}</b>${L('首次答对','correct on first try')}</div>
  <p>${missed.length?L('以下知识点值得回看。下次一遍答对，题目就会移出错题本。','Revisit these ideas. Get a question right on the first try next time to clear it from Review.'):L('全部一次答对！试着用自己的话解释其中一个概念。','All correct on the first try! Explain a concept in your own words.')}</p>
  ${list.map(x=>lessonRow(x)).join('')}
+ ${base?practiceLinks(base):''}
+ ${base&&levelOf(id)!==2?navTo(studyRef(base),icon('stories',20)+L('故事研读','Story study'),'return'):''}
  <div class="actions">${id==='errors'?navTo('review',L('返回复习本','Back to review'),'outline'):act('restart:'+id,icon('repeat',17)+L('再来一轮','Try again'),'outline')}
  ${advance?goLesson(advance,L('下一课','Next lesson')):navTo('course/'+l.s,L('课程目录','Courses')+icon('next',17),'primary')}</div></section></div>`
  }
  const [prompt,options,hint,why]=l.quiz[q],start=!!picked.length
  return `<div class="wrap compact">${here}<section class="sheet quiz">
  <div class="qHead"><b>${L('第','Q ')} ${i+1} / ${size} ${L('题','')}</b>${progress(i+Number(solved),size)}<span>${star}${i+Number(solved)}</span></div>
- <p class="over">${unitCode(l)} · ${T(l.title)}</p><h1>${T(prompt)}</h1>
+ ${isStory(q)?l.refs.map(ref=>quoteCard(ref,true)).join(''):''}
+ <p class="over">${practiceKinds()[Math.floor(q/3)]} · ${unitCode(l)} · ${T(l.title)}</p><h1>${T(prompt)}</h1>
  <div class="options">${order[i].map((choice,j)=>{
   const selected=picked.includes(choice)
   return act('choose:'+id+':'+choice,`<small>${'ABCD'[j]}</small><span>${T(options[choice])}</span>${selected?icon(choice===0?'check':'close',20):''}`,selected?(choice===0?'correct':'miss'):'',selected||solved?'disabled':'')
  }).join('')}</div>
  ${solved||start||run.help?`<div class="key ${solved?'success':''}" role="status"><b>${icon(solved?'check':'bulb',19)}${solved?L('答对了','Correct'):start?L('换个角度再试','Try another angle'):L('提示','Hint')}</b><p>${T(solved?why:hint)}</p></div>`:''}
- <div class="actions">${solved?act('advance:'+id,(i+1===size?L('查看小结','See results'):L('下一题','Next question'))+icon('next',19),'primary'):
+ <div class="actions">${isStory(q)?navTo(studyRef(l),icon('stories',18)+L('研读故事','Story study'),'return toStory'):''}${solved?act('advance:'+id,(i+1===size?L('查看小结','See results'):L('下一题','Next question'))+icon('next',19),'primary'):
  !start&&!run.help?act('help:'+id,icon('bulb',19)+L('看提示','Show hint'),'soft'):navTo('lesson/'+l.id,icon('book',19)+L('回看知识点','Review lesson'),'soft')}</div></section></div>`
 }
 function choose(id,answer){
@@ -172,7 +190,7 @@ function choose(id,answer){
   more(data.stars,key)
   if(!r.missed.includes(key))omit(data.wrong,key)
   const [l]=unpack(key)
-  if(byId[id])data.last=l.id
+  if(byId[groupOf(id)])data.last=l.id
   audio(true)
  }else{more(r.missed,key);more(data.wrong,key)}
  save();render(false)
@@ -209,8 +227,8 @@ function review(part){
  return `<div class="wrap compact"><div class="heading">${intro(L('复习本','Review'),L('记录保存在当前浏览器，重练不会扣星。','Saved in this browser. Retries never cost stars.'))}</div>
  <div class="tabs">${[['wrong',L('错题','Mistakes')+' '+wrong.length],['saved',L('收藏','Saved')+' '+data.saved.length],['progress',L('学习进度','Progress')]].map(([key,t])=>navTo('review/'+key,t,key===part?'selected':'')).join('')}</div>
  ${part==='wrong'?wrong.length?`<div class="heading"><p>${L('下次首次答对后自动移出。','A first-try correct answer clears the question.')}</p>${act('retry',L('重练错题','Practise mistakes')+icon('next',18),'primary')}</div>
- ${wrong.map(ref=>{const [l,i]=unpack(ref);return `<article class="mistake sheet" data-sub="${l.s}"><small class="over">${label(l.s)} · ${T(l.title)}</small><h3>${T(l.quiz[i][0])}</h3><div class="actions">${goLesson(l,L('回看图解','See diagram'),'soft')}${act('single:'+ref,L('重做此题','Retry')+icon('right',16),'outline')}</div></article>`}).join('')}`:empty(L('还没有待复习的错题','No mistakes to revisit'),L('答错的题会收在这里，下次可直接重练。','Questions you miss will appear here so you can retry them.')):
- `${part==='progress'?`<div class="stats">${ids.map(s=>navTo('course/'+s,`<b>${icon(s,21)} ${label(s)}</b><strong>${total(s)} / 18</strong>${progress(total(s),18)}<small>${star} ${data.stars.filter(x=>x.startsWith(s)).length} / 54</small>`,'sheet',`data-sub="${s}"`)).join('')}</div><h2>${L('最近学习','Recently studied')}</h2>`:''}
+ ${wrong.map(ref=>{const [l,i]=unpack(ref);return `<article class="mistake sheet" data-sub="${l.s}"><small class="over">${label(l.s)} · ${T(l.title)} · ${practiceKinds()[Math.floor(i/3)]}</small><h3>${T(l.quiz[i][0])}</h3><div class="actions">${goLesson(l,L('回看图解','See diagram'),'soft')}${isStory(i)?navTo(studyRef(l),icon('stories',18)+titleOf(l.refs[0].book),'soft'):''}${act('single:'+ref,L('重做此题','Retry')+icon('right',16),'outline')}</div></article>`}).join('')}`:empty(L('还没有待复习的错题','No mistakes to revisit'),L('答错的题会收在这里，下次可直接重练。','Questions you miss will appear here so you can retry them.')):
+ `${part==='progress'?`<div class="stats">${ids.map(s=>navTo('course/'+s,`<b>${icon(s,21)} ${label(s)}</b><strong>${total(s)} / 18</strong>${progress(total(s),18)}<small>${star} ${data.stars.filter(x=>x.startsWith(s)).length} / ${bank(s).length}</small>`,'sheet',`data-sub="${s}"`)).join('')}</div><h2>${L('最近学习','Recently studied')}</h2>`:''}
  ${list.length?`<div class="sheet history">${list.map(id=>lessonRow(byId[id],label(byId[id].s))).join('')}</div>`:empty(part==='saved'?L('收藏喜欢的课','Save a lesson'):L('还没开始学习','Your first lesson awaits'),L('点课程右上角的书签，就能快速回到那节课。','Use the bookmark in a lesson to find it here.') )}`}
  ${sources()}</div>`
 }
@@ -221,8 +239,9 @@ function empty(t,d){
 
 function writePage(s,n=0){
  const cases=writing[s],w=cases[n]
- return `<div class="wrap compact">${bread(s,L('材料分析','Written practice'))}${cases.length>1?`<div class="tabs">${cases.map((v,i)=>navTo('write/'+s+'/'+i,T(v.title),n===i?'selected':'')).join('')}</div>`:''}
+ return `<div class="wrap compact">${bread(s,L('材料分析','Written practice'))}${cases.length>1?`<div class="tabs paperTabs">${cases.map((v,i)=>navTo('write/'+s+'/'+i,T(v.title),n===i?'selected':'')).join('')}</div>`:''}
  <article class="sheet reading"><div class="over">${L('原创练习 · 模拟资料','Original practice · Simulated data')}</div><h1>${T(w.title)}</h1><p>${T(w.intro)}</p>
+ <div class="writingRefs">${(w.refs||[]).map(([key,index])=>quoteCard({book:anthology[key],index},true)).join('')}</div>
  ${w.materials.map((m,i)=>`<section><b>${L('材料','Source')} ${i+1}</b><p>${T(m)}</p></section>`).join('')}</article>
  <p class="tip">${L('可以直接用英文作答。草稿自动保存，展开参考答案自行核对。','Draft your answer here. Your work is saved automatically. Open the model response to check it.')}</p>
  ${w.parts.map(([q,a],i)=>{const k=`${s}-${n}-${i}`;return `<article class="sheet writing"><label for="resp${i}">${String.fromCharCode(65+i)}. ${T(q)}</label>
@@ -232,32 +251,38 @@ function writePage(s,n=0){
 function about(){
  return `<div class="wrap compact"><div class="bread">${navTo('map',icon('left',18)+L('学科地图','Map'),'return')}</div>
  <section class="reading sheet">${intro(L('课程依据与使用说明','Sources and study guide'),L('这套双语复习课按三个课程框架选取重点，用于理解概念和练习应用。请结合学校课堂、教材与作业使用。','This bilingual review covers selected concepts from three course frameworks. Use it alongside your lessons, textbook and assignments.'))}
+ <section><b>${L('故事集与原声','Stories and narration')}</b><p>${L('插图、节选与录音来自以下三套双语故事。每课的研读、假设情境和试题为延伸练习。点“读原作”可回到相应篇目。','Art, excerpts and narration come from these bilingual collections. The analyses and hypothetical questions extend the originals. Choose Original story to visit the source.')}</p>${ids.map(s=>'<a href="'+booksRoot+editions[s]+'" target="_blank" rel="noopener noreferrer">'+imprint[s]+' ↗</a>').join('')}</section>
  <section><b>${L('课程框架','Course frameworks')}</b>
  ${[['AP Psychology · College Board','https://apcentral.collegeboard.org/courses/ap-psychology'],['AP Psychology · AAQ & EBQ','https://apcentral.collegeboard.org/courses/ap-psychology/exam'],['SBI4U · Ontario Science, Grades 11–12','https://www.edu.gov.on.ca/eng/curriculum/secondary/2009science11_12.pdf#page=75'],['PSK4U · Ontario Health and Physical Education','https://www.edu.gov.on.ca/eng/curriculum/secondary/health9to12.pdf#page=179']].map(([n,h])=>`<a href="${h}" target="_blank" rel="noopener noreferrer">${esc(n)} ↗</a>`).join('')}</section>
  <p>${L('独立制作，与 College Board 无隶属关系。题目为原创，模拟数据只用于推理练习。插图和示意图用于辅助理解，未必按实物比例。心理和健康内容仅用于课堂学习。','Independent study resource, unaffiliated with College Board. Exercises are original. Simulated data are for practice. Illustrations and diagrams are schematic. Health topics are for classroom study only.')}</p>
- <p>${L('每道不同的选择题答对一次可得一星。每课三题全部答对就算完成。错题下次一次答对后从复习本移出。星星、草稿与进度只保存在本机当前浏览器。','Earn one star per distinct question answered correctly. Solve all three to complete a lesson. A first-try correct answer on a later attempt clears a mistake. Stars, drafts and progress stay in this browser.')}</p>
+ <p>${L('每道不同的选择题答对一次可得一星。每课完成三道基础题就记为已完成。故事题和进阶题另计星星。错题下次一次答对后从复习本移出。星星、草稿与进度只保存在本机当前浏览器。','Earn one star per distinct question answered correctly. Solve all three core questions to complete a lesson. Story and reasoning sets earn extra stars. A first-try correct answer on a later attempt clears a mistake. Stars, drafts and progress stay in this browser.')}</p>
  </section></div>`
 }
 function render(top=true){
+ stopReading()
  let [page,id,n]=location.hash.slice(1).split('/')
- if(!['course','lesson','cards','review','quiz','write','about'].includes(page))page='map'
- if(page==='lesson'&&!byId[id])page='map'
- if(page==='quiz'&&!byId[id]&&!ids.includes(id)&&!(id==='errors'&&data.runs.errors))page='map'
- if(page==='cards'&&!byId[id]&&!ids.includes(id))id='all'
+ if(!['course','lesson','cards','review','quiz','write','about','stories','story'].includes(page))page='map'
+ if((page==='lesson'||page==='story')&&!byId[id])page='map'
+ if(page==='quiz'&&!(id==='errors'&&data.runs.errors)&&(!/^(?:(?:story|deep)-)?[pbk](?:[1-9]|1[0-8])?$/.test(id)))page='map'
+ if((page==='cards'&&!byId[id]||page==='stories')&&!ids.includes(id))id='all'
  if(page==='review'&&!['saved','progress'].includes(id))id='wrong'
- let s=byId[id]?.s||(ids.includes(id)?id:data.recent)
+ const group=page==='quiz'?groupOf(id):id
+ let s=byId[group]?.s||(ids.includes(group)?group:data.recent)
  if(page==='course'||page==='lesson'||page==='write'){data.recent=s;save()}
  if(page==='quiz'&&id==='errors'&&data.runs.errors.keys.length){const run=data.runs.errors;s=run.keys[Math.min(run.i,run.keys.length-1)][0]}
  document.documentElement.lang=data.en?'en-CA':'zh-Hans'
- document.title=L('枫叶研习岛','Maple Academy')+' · '+(page==='lesson'?T(byId[id].title):page==='course'?label(s):'Grade 12')
+ document.title=L('枫叶研习岛','Maple Academy')+' · '+(page==='stories'?L('故事集','Stories'):page==='story'||page==='lesson'?T(byId[id].title):page==='course'?label(s):'Grade 12')
  header(page)
  view.dataset.sub=['map','review','about'].includes(page)||id==='all'?'all':s
  view.className=page==='map'?'homePage':'inside'
- view.innerHTML=page==='map'?home():page==='course'?course(s):page==='lesson'?study(byId[id]):page==='quiz'?quiz(id):page==='review'?review(id):page==='cards'?deck(id):page==='write'?writePage(s,s==='p'&&n==='1'?1:0):about()
+ view.innerHTML=page==='map'?home():page==='stories'?shelf(id):page==='story'?storyStudy(byId[id],n):page==='course'?course(s):page==='lesson'?study(byId[id]):page==='quiz'?quiz(id):page==='review'?review(id):page==='cards'?deck(id):page==='write'?writePage(s,Number.isInteger(+n)&&writing[s][+n]?+n:0):about()
  if(top){window.scrollTo(0,0);view.focus({preventScroll:true})}
 }
 function go(h){
- if(location.hash!=='#'+h)history.pushState({},'',location.pathname+location.search+'#'+h)
+ const [from,key]=location.hash.slice(1).split('/')
+ const fromQuiz=from==='quiz'?key:history.state?.fromQuiz
+ const state=fromQuiz&&/^(lesson|story)\//.test(h)?{fromQuiz}:{}
+ if(location.hash!=='#'+h)history.pushState(state,'',location.pathname+location.search+'#'+h)
  render()
 }
 window.addEventListener('popstate',()=>{if(modal.open)modal.close();render()})
@@ -268,8 +293,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]')
  if(!b||b.disabled)return
  const [op,id,v]=b.dataset.act.split(':'),r=data.runs[id],deckState=data.cards[id]
- if(!['choose','sound'].includes(op))audio()
+ if(!['choose','sound','read','listen','line','close'].includes(op))audio()
  switch(op){
+ case 'listen':playRecording(anthology[id],+v,b);return
+ case 'read':reader(anthology[id],+v);return
+ case 'line':playRecording(anthology[id],+v);return
  case 'sound':data.sound=!data.sound;audio();save();header(location.hash.split('/')[0].slice(1)||'map');return
  case 'lang':data.en=!data.en;break
  case 'mark':if(data.saved.includes(id))omit(data.saved,id);else more(data.saved,id);break
@@ -315,5 +343,7 @@ document.addEventListener('click',e=>{
  save();render(false)
  if(op==='step'&&matchMedia('(max-width: 780px)').matches)$('.diagram').scrollIntoView({block:'start'})
 })
+modal.addEventListener('close',()=>{stopReading();modal.classList.remove('reader');delete modal.dataset.sub;modal.replaceChildren()})
+window.addEventListener('pagehide',stopReading)
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
 render()

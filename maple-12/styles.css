@@ -345,3 +345,176 @@ body:has(dialog[open]){overflow:hidden}
  .bread .return{font-size:13px}
  .bread{gap:5px}.jump button,.jump .soft{font-size:13px;padding:7px;gap:2px}
 }
+
+/* Illustrated story collection */
+.sceneArt{display:block;width:100%;aspect-ratio:560/288;background-repeat:no-repeat;background-color:var(--wash)}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.bookTile.sheet{padding:0;margin:0;transition:box-shadow .2s}
+.bookTile:hover{box-shadow:0 6px 18px #15395a1a}
+.bookCover{display:block;position:relative}
+.bookCover:focus-visible{outline-offset:-4px}
+.bookCover h2{margin:16px 18px 14px;font-size:clamp(19px,1.5vw,24px)}
+.imprint,.imprint span,.connections a,.storyPrompt small,.storyPrompt strong,.practiceLinks span,.practiceLinks small,.paperLinks,.paperLinks>b,.cueActions,.audioRow,.reasoning h2{display:flex;align-items:center;gap:7px}
+.imprint{justify-content:space-between;margin:15px 18px -9px;color:var(--accent);font-size:14px;font-weight:800}
+.imprint span{color:var(--muted);font-weight:650}
+.connections{padding:0 11px 10px}
+.connections a{color:var(--accent);border-top:1px solid #edf2f5;font-size:15px;min-height:46px;padding:9px;text-align:left}
+.connections a:hover{background:var(--wash);border-radius:10px}
+.connections a span{flex:1}
+.lookup{display:flex;align-items:center;gap:10px;background:white;border:1px solid #d5e5ea;border-radius:15px;min-height:48px;padding:0 14px;width:min(355px,100%);color:var(--accent)}
+.lookup:focus-within{outline:2px solid var(--accent)}
+.lookup input{border:0;outline:0;background:none;font:inherit;color:var(--ink);width:100%;min-width:0}
+.lookup input::-webkit-search-decoration{appearance:none}
+.paperLinks{margin:0 0 20px;padding:10px 16px;justify-content:space-between;flex-wrap:wrap;background:white;border:1px solid #dce8ee;border-radius:18px;font-size:16px}
+.paperLinks .soft{min-height:40px;font-size:15px;padding:8px 15px}
+.paperLinks>b{margin:6px 0}
+.storyPrompt,.practiceLinks button{background:white;border:1px solid #dce8ee;display:flex;justify-content:flex-start;text-align:left;gap:14px;border-radius:18px;padding:14px 18px}
+.storyPrompt{margin-top:17px;padding:0 20px 0 0;overflow:hidden}
+.storyPrompt .sceneArt{width:158px;flex-shrink:0;align-self:stretch}
+.storyPrompt b{display:block;font-size:19px;line-height:1.45}
+.storyPrompt small,.storyPrompt strong{color:var(--accent);font-size:15px;margin:4px 0;line-height:1.4}
+.storyPrompt strong{margin-left:auto;flex-shrink:0}
+.practiceLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;width:100%;text-align:left}
+.practiceLinks button{padding:13px 16px;min-height:56px;gap:10px}
+.practiceLinks span,.practiceLinks>button>svg{color:var(--accent)}
+.practiceLinks small{margin-left:auto;font-size:14px;white-space:nowrap;gap:4px}
+.practiceLinks small svg{width:20px}
+.practiceLinks button.earned{background:color-mix(in srgb,var(--wash),white 45%)}
+.storyPrompt:hover,.practiceLinks button:hover{border-color:var(--accent);box-shadow:0 3px 15px #10416b0a}
+.storySpread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.26fr);gap:23px;align-items:start}
+.sources{display:grid;gap:15px}
+.quoteCard{display:block;overflow:hidden;border-radius:24px;background:white;border:1px solid var(--line);box-shadow:0 6px 20px #15395a0a}
+.quoteBody{padding:clamp(19px,2vw,28px)}
+.quoteBody small{font-weight:750;color:var(--accent);font-size:14px}
+.quoteBody h2{font-weight:850;margin:6px 0 15px;font-size:clamp(21px,1.8vw,30px)}
+blockquote{margin:0;line-height:1.75;font-size:18px;padding-left:16px;border-left:4px solid var(--accent)}
+.cueActions{margin-top:16px;gap:7px 12px;flex-wrap:wrap}
+.cueActions button,.sourceLink{font-size:15px;gap:6px;color:var(--accent);min-height:39px}
+.cueActions .listenCue{color:var(--accent);border-radius:30px;background:var(--wash);padding:8px 15px}
+.cueActions .listenCue[aria-pressed=true]{color:white;background:var(--accent)}
+.sourceLink{margin-left:auto}
+.sourceLink:hover,.readCue:hover{text-decoration:underline}
+.reasoning h1{margin:2px 0 22px;font-size:clamp(26px,2vw,32px)}
+.reasoning h2{font-size:18px;gap:9px;color:var(--accent);margin:18px 0 6px}
+.reasoning h2 span{display:grid;place-items:center;background:var(--wash);font-size:15px;border-radius:10px;height:29px;width:29px}
+.reasoning p{font-size:clamp(17px,1.2vw,20px);line-height:1.7}
+.reasoning .actions{margin-top:20px;padding-bottom:4px}
+.reasoning.sheet{margin:0}
+.quoteCard.mini{display:flex;align-items:flex-start;padding:12px;background:color-mix(in srgb,var(--wash) 55%,white);border:0;box-shadow:none;gap:14px;border-radius:16px}
+.mini .sceneArt{width:24%;max-width:180px;flex-shrink:0;border-radius:11px}
+.mini .quoteBody{padding:0}
+.mini h2{font-size:17px;margin:0 0 5px;display:inline;vertical-align:baseline}
+.mini .quoteBody small{font-size:13px;margin-right:7px;display:inline-block}
+.mini blockquote{border:none;padding:0;font-size:16px;line-height:1.5;margin-top:4px}
+.mini .cueActions{margin:4px 0 -3px}
+.mini .cueActions button{font-size:14px;min-height:36px}
+.mini .listenCue{padding:6px 10px;background:white}
+.quiz .quoteCard+.over{margin-top:0}
+.quiz .toStory{margin-right:auto}
+.writingRefs{display:grid;gap:10px}
+.writingRefs:not(:empty){margin-top:18px}
+.reader{max-width:820px;padding:0;overscroll-behavior:contain}
+.readerHead{padding:18px 24px 12px;background:white}
+.readerHead p{font-size:14px;color:var(--muted);margin-top:8px}
+.readerHead strong{font-size:21px}
+.audioRow{margin-top:9px;gap:14px}
+.audioRow audio{width:100%;height:44px;min-width:0}
+.audioRow a{flex-shrink:0}
+.transcript{padding:0 15px 18px;overflow-y:auto;max-height:calc(92dvh - 222px);scroll-padding-block:14px}
+.transcript button{display:flex;width:100%;align-items:flex-start;justify-content:flex-start;gap:14px;text-align:left;font-size:17px;font-weight:550;line-height:1.55;border-radius:12px;padding:12px;border:2px solid transparent}
+.transcript button small{font-size:14px;padding-top:3px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.transcript button span span{display:block;color:var(--muted);font-size:16px;margin-top:5px}
+.transcript button.cited,.transcript button:hover{background:var(--wash)}
+.transcript button[aria-current]{border-color:var(--accent)}
+@media(max-width:1190px){
+ .navBar nav{gap:10px}.navBar .brand em{display:none}
+}
+@media(max-width:1030px){
+ nav a{font-size:14px;gap:4px}
+ .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .storySpread{gap:16px}
+ .practiceLinks button{gap:4px;padding:10px}
+ .practiceLinks button>svg{display:none}
+ .practiceLinks span{font-size:15px}
+ .storyPrompt strong{font-size:14px}
+ .brand b{font-size:17px}
+}
+@media(max-width:860px){
+ .navBar nav{gap:5px}
+ .navBar nav a{font-size:13px}
+ .storySpread{grid-template-columns:minmax(0,1fr)}
+ .storyStudy .wrap{max-width:700px}
+ .sources .quoteCard{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);align-items:center}
+ .sources .sceneArt{margin:14px 0 14px 14px;width:calc(100% - 14px);border-radius:12px}
+ .practiceLinks span svg{display:none}
+ .paperLinks{font-size:15px;padding:8px 12px}
+ .paperLinks .soft{font-size:14px;padding:7px 11px}
+ .reading .paperTabs a{white-space:normal}
+}
+@media(min-width:731px) and (max-width:800px){
+ .navBar .logo{width:30px}
+ .navBar .utils>*{padding-inline:7px}
+ .navBar nav a{font-size:12px;padding-inline:2px}
+}
+@media(max-width:730px){
+ .navBar .brand em{display:none}
+ .practiceLinks button{display:grid;justify-content:center;justify-items:center;gap:2px;text-align:center;min-height:63px}
+ .practiceLinks small{margin:0;font-size:13px}
+ .practiceLinks span{font-size:14px}
+ .storyPrompt strong{font-size:0;gap:0}
+ .storyPrompt .sceneArt{width:23%}
+ .storyPrompt{padding-right:10px;gap:10px}
+ .storyPrompt b{font-size:17px}
+ .storyPrompt small{font-size:13px}
+ .storyPrompt>span:nth-child(2){padding:8px 0 10px}
+ .paperLinks .actions{flex:1 1 100%;gap:6px}
+ .paperLinks .actions .soft{flex:1;padding:7px 5px;min-height:43px;font-size:13px;gap:3px}
+ .lookup{width:100%}
+ .paperTabs.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .paperTabs.tabs a{white-space:normal;text-align:center}
+ .readerHead{padding:14px}
+ .transcript{padding:0 6px 12px;max-height:calc(92dvh - 226px)}
+ .transcript button{font-size:16px;padding:9px 7px;gap:8px}
+ .transcript button span span{font-size:15px}
+}
+@media(max-width:620px){
+ .navBar nav a svg{display:none}
+ .navBar nav a{font-size:13px}
+ .shelf{grid-template-columns:minmax(0,1fr)}
+ .sources .quoteCard{display:block}
+ .sources .sceneArt{margin:0;width:100%;border-radius:0}
+ .mini .sceneArt{display:none}
+ .mini blockquote{font-size:15px}
+ .mini .quoteBody h2{display:block;margin:3px 0}
+ .storyPrompt .sceneArt{width:95px;align-self:center;border-radius:10px;margin-left:10px}
+ .storyPrompt b{font-size:16px}
+ .storyPrompt small{font-size:12px}
+ .practiceLinks{gap:6px}
+ .practiceLinks button{padding:8px 3px;border-radius:14px}
+ .practiceLinks span{font-size:14px}
+ blockquote,.reasoning p{font-size:16px}
+ .cueActions button,.sourceLink{font-size:14px;min-height:39px}
+ .reasoning h1{font-size:23px}
+ .readerHead strong{font-size:17px}
+}
+@media(max-width:395px){
+ .navBar nav a{font-size:12px}
+ .practiceLinks span{font-size:13px}
+ .storyPrompt .sceneArt{width:70px}
+ .storyPrompt{gap:7px}
+ .paperLinks .actions .soft{font-size:12px}
+ .paperLinks .actions .soft svg{display:none}
+ .paperLinks .actions .soft:last-child{flex:.65}
+ .cueActions{gap:6px}
+ .cueActions button,.sourceLink{font-size:13px}
+ .storyStudy .actions button,.storyStudy .actions a{font-size:14px}
+}
+@media(max-height:455px){.readerHead p{display:none}.transcript{max-height:calc(95dvh - 146px)}}
+
+
+.leadIn{margin:0 0 11px;color:#38566d;font-size:16px;line-height:1.65}
+.resumeQuestion{display:flex;width:fit-content;min-height:44px;margin:0 0 13px;background:var(--accent);color:white;padding:10px 16px;border-radius:14px}
+.storyPrompt .sceneArt{align-self:center}
+.storyPrompt small{padding-top:2px}
+@media(max-width:620px){.leadIn{font-size:15px}}
+@media(max-width:360px){.reading .quoteBody small{display:block}.logo{width:24px}}
