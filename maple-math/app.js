@@ -1,53 +1,86 @@
 'use strict';
 const $=s=>document.querySelector(s), main=$('#app'), panel=$('#panel')
-const STORE='maple.math.on6.v2'
+const PREFS='maple.math.preferences'
+const storageKey=g=>`maple.math.on${g}.v2`
 const defaults=()=>({seen:false,step:0,a:6,b:10,h:4,fold:0,experimented:false,quiz:null,stars:0,completed:false,review:[],lab:0,params:{},visited:[]})
-const book={last:'1',en:false,audio:true,records:{}}
+const books=new Map()
 let saved=true
-try{
- const raw=localStorage.getItem(STORE)
- if(raw)Object.assign(book,JSON.parse(raw))
- else{
-  const old=JSON.parse(localStorage.getItem('maple.math.on6.v1')||'{}')
-  book.audio=old.audio!==false;book.en=!!old.en
-  if(old.seen){book.records.t={...defaults(),...old};book.last=old.completed?'21':'t'}
+function readSaved(k){
+ try{return JSON.parse(localStorage.getItem(k)||'null')}
+ catch{saved=false;return null}
+}
+function loadGrade(g){
+ if(books.has(g))return books.get(g)
+ const data={last:'1',en:false,audio:true,records:{}}
+ const raw=readSaved(storageKey(g))
+ if(raw?.records)Object.assign(data,raw)
+ else if(g===6){
+  const old=readSaved('maple.math.on6.v1')||{}
+  data.audio=old.audio!==false;data.en=!!old.en
+  if(old.seen){data.records.t={...defaults(),...old};data.last=old.completed?'21':'t'}
  }
-}catch{saved=false}
+ books.set(g,data)
+ return data
+}
+const prefs=readSaved(PREFS)||{}
+function routeGrade(){
+ const match=/^#grade-([678])(?:\/|$)/.exec(location.hash)
+ if(match)return +match[1]
+ // Original, unprefixed lesson links always address the Grade 6 course.
+ return location.hash?6:[6,7,8].includes(prefs.grade)?prefs.grade:6
+}
+let grade=routeGrade(),book=loadGrade(grade)
+book.audio=prefs.audio??book.audio;book.en=prefs.en??book.en
 const L=(zh,en)=>state.en?en:zh
 const label=pair=>Array.isArray(pair)?L(...pair):pair??''
+const gradeName=g=>L('六七八'[g-6]+'年级',`Grade ${g}`)
 const levelName=i=>L(`第 ${i} 关`,`Level ${i}`)
 const islands=[['数之岛','Number'],['代数岛','Algebra'],['数据岛','Data'],['空间岛','Spatial Sense'],['理财岛','Financial Literacy']]
 const steps=[['小故事','Story'],['动手探索','Explore'],['规律与例题','Discover'],['练一练','Practice']]
-const groups=islands.map((isle,i)=>levels.map((l,n)=>l.island===i?n+1:0).filter(Boolean))
-const key=n=>Number(n)===20?'t':String(n)
+function selectCurriculum(g){
+ levels=curricula[g].levels
+ course=curricula[g].course
+ return islands.map((isle,i)=>levels.map((l,n)=>l.island===i?n+1:0).filter(Boolean))
+}
+let groups=selectCurriculum(grade)
+const key=n=>grade===6&&Number(n)===20?'t':String(n)
 const challenge=id=>id.startsWith('c')
 const levelOf=id=>id==='t'?20:challenge(id)?groups[+id[1]].at(-1):+id
 const islandOf=id=>levels[levelOf(id)-1].island
 const viewTitle=id=>challenge(id)?label(islands[islandOf(id)])+L('综合挑战',' challenge'):id==='t'?label(levels[19].topics[0]):label(levels[+id-1].title)
-const validId=id=>typeof id==='string'&&/^(?:[1-9]|1\d|2[012]|t|c[0-4])$/.test(id)
+const validId=id=>typeof id==='string'&&(grade===6&&id==='t'||/^(?:[1-9]|1\d|2[012]|c[0-4])$/.test(id))
 function fromHash(){
- const h=location.hash
- if(h==='#trapezoid')return 't'
- if(h==='#level-20-area')return '20'
+ const h=location.hash.replace(/^#grade-[678]\//,'#')
+ if(grade===6&&h==='#trapezoid')return 't'
+ if(grade===6&&h==='#level-20-area')return '20'
  const n=/^#level-(\d{1,2})$/.exec(h)?.[1]
  if(+n>=1&&+n<=22)return key(+n)
  const c=/^#challenge-([1-5])$/.exec(h)?.[1]
  return c?'c'+(+c-1):null
 }
-const hashFor=id=>challenge(id)?`#challenge-${+id[1]+1}`:id==='20'?'#level-20-area':`#level-${levelOf(id)}`
+const gradeMap=()=>`#grade-${grade}`
+function hashFor(id){
+ const slug=challenge(id)?`challenge-${+id[1]+1}`:grade===6&&id==='20'?'level-20-area':`level-${levelOf(id)}`
+ return grade===6?'#'+slug:gradeMap()+'/'+slug
+}
 const pickState=id=>Object.assign(book.records[id]??=defaults(),{en:book.en,audio:book.audio})
 let current=fromHash()||(validId(book.last)?book.last:'1'),state=pickState(current)
 let mode=fromHash()?'lesson':'map',modalKind='',activeIsland=islandOf(current),opened=-1,ac
 const points=id=>book.records[id]?.stars||0
 const starTotal=()=>Object.values(book.records).reduce((acc,x)=>acc+(x.stars||0),0)
-const finished=n=>Boolean(book.records[key(n)]?.completed&&(n!==20||book.records['20']?.completed))
+const finished=n=>Boolean(book.records[key(n)]?.completed&&(grade!==6||n!==20||book.records['20']?.completed))
 const numFinished=()=>levels.filter((_,i)=>finished(i+1)).length
 const courseTitle=n=>label(levels[n-1].title)
 const goBtn=(id,text,cls='')=>`<button class="${cls}" data-go="${id}">${text}</button>`
+function savePreferences(){
+ Object.assign(prefs,{grade,en:book.en,audio:book.audio})
+ try{localStorage.setItem(PREFS,JSON.stringify(prefs))}catch{saved=false}
+}
 function save(){
  book.en=state.en;book.audio=state.audio
  if(mode==='lesson')book.last=current
- try{localStorage.setItem(STORE,JSON.stringify(book));saved=true}catch{saved=false}
+ try{localStorage.setItem(storageKey(grade),JSON.stringify(book));saved=true}catch{saved=false}
+ if(prefs.grade!==grade||prefs.en!==book.en||prefs.audio!==book.audio)savePreferences()
 }
 const mapCoords=[[19.2,39.6],[50,36.5],[80.6,39.6],[33.4,74.6],[66,74.6]]
 const mobileCoords=[[26,28],[74,24],[74,50],[26,57],[66,79]]
@@ -58,7 +91,7 @@ function follow(id){
  if(n<22)return key(n+1)
  if(!challenge(id))return 'c4'
  const first=levels.findIndex((a,i)=>!finished(i+1))+1
- return first===20&&book.records.t?.completed?'20':key(first||1)
+ return grade===6&&first===20&&book.records.t?.completed?'20':key(first||1)
 }
 function recommendation(){
  if(state.step===4&&state.completed)return follow(current)
@@ -107,20 +140,46 @@ function go(id,push=true,destination=null){
    state.lab=destination;state.step=1
   }
  }else mode='map'
- let url=id?hashFor(id):''
+ let url=id?hashFor(id):gradeMap()
+ if(push&&!location.hash)history.replaceState({},'',location.pathname+location.search+gradeMap())
  if(push&&url!==location.hash)history.pushState({},'',location.pathname+location.search+url)
  activeIsland=islandOf(current)
  render();toTop()
 }
-window.addEventListener('popstate',()=>go(fromHash(),false))
+function switchGrade(g,push=true){
+ if(![6,7,8].includes(g)||g===grade)return
+ const modal=push?modalKind:'',section=activeIsland
+ if(panel.open)closePanel()
+ save()
+ if(push&&!location.hash)history.replaceState({},'',location.pathname+location.search+gradeMap())
+ grade=g;groups=selectCurriculum(g)
+ book=loadGrade(g)
+ book.en=state.en;book.audio=state.audio
+ current=validId(book.last)?book.last:'1'
+ state=pickState(current);opened=-1
+ savePreferences()
+ if(!push)return
+ go(null)
+ if(modal){
+  activeIsland=section
+  showPanel(modal)
+ }
+ $('#live').textContent=gradeName(g)+' · '+L('已切换年级','Grade selected')
+}
+window.addEventListener('popstate',()=>{
+ switchGrade(routeGrade(),false);go(fromHash(),false)
+})
+document.addEventListener('change',e=>{
+ if(e.target.matches('.gradeChoice select'))switchGrade(Number(e.target.value))
+})
 function closePanel(){panel.close();modalKind='';nav()}
 function showPanel(kind,focus=null){
  modalKind=kind
  panel.className=kind
  const title=kind==='catalog'?L('关卡目录','All levels'):L('我的进度','My progress')
  panel.innerHTML=`<div class="panel-top"><div><h2 id="panel-title">${title}</h2>
- <p>${L('安省六年级数学 · 22 关，自由选学','Ontario Grade 6 · Choose any of 22 levels')}</p></div>
- <div class="tools"><button data-action="lang" class="lang" aria-label="${L('Switch to English','切换为中文')}">${icon('globe',19)} ${L('English','中文')}</button>
+ <p>${L('安省数学 · 22 关，自由选学','Ontario Math · Choose any of 22 levels')}</p></div>
+ <div class="tools">${gradeSelect()}<button data-action="lang" class="lang" aria-label="${L('Switch to English','切换为中文')}">${icon('globe',19)} ${L('English','中文')}</button>
  <button class="circle" data-action="close" aria-label="${L('关闭','Close')}">${icon('close')}</button></div></div>
  ${kind==='catalog'?catalog():progress()}`
  if(!panel.open)panel.showModal()
@@ -141,7 +200,7 @@ function catalog(){
 function rows(){
  return groups[activeIsland].map(n=>{
   const {title,code,topics}=levels[n-1]
-  const id=n===20&&book.records.t?.completed?'20':key(n)
+  const id=grade===6&&n===20&&book.records.t?.completed?'20':key(n)
   const isOpen=n===opened,done=finished(n)
   const active=levelOf(current)===n&&!challenge(current)
   const info=course[n]
@@ -155,7 +214,7 @@ function rows(){
    <button class="moreTopics" data-details="${n}" aria-label="${L('知识点','Topics')} · ${n}" aria-expanded="${isOpen}">${icon(isOpen?'minus':'plus',18)}</button>
   </div>
   ${isOpen?`<div class="topics">
-    ${n===20?goBtn('t',`${icon('scissors',17)} ${label(topics[0])} · E2.4`,'launch'):''}
+    ${grade===6&&n===20?goBtn('t',`${icon('scissors',17)} ${label(topics[0])} · E2.4`,'launch'):''}
     ${info.labs.map((l,j)=>`<button class="launch" data-go="${n}" data-dest="${j}">${icon('play',15)} <span>${label(l.title)}</span><small>${l.code}</small></button>`).join('')}
    </div>`:''}
   </div>`
@@ -183,6 +242,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b||b.disabled)return
  const {action:a,island,tab,details,go:id,dest}=b.dataset
+ if(b.dataset.grade){sound();switchGrade(+b.dataset.grade);return}
  if(id!=null){sound();go(id,true,dest==null?null:+dest);return}
  if(island!=null||tab!=null||a==='catalog'){
   activeIsland=+(island??tab??islandOf(mode==='lesson'?current:recommendation()));opened=-1
@@ -204,4 +264,5 @@ document.addEventListener('click',e=>{
   default:if(mode==='lesson')current==='t'?lessonClick(b):courseClick(b)
  }
 })
+savePreferences()
 render()

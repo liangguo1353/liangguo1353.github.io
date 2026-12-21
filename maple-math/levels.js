@@ -1,4 +1,4 @@
-const levels = [
+let levels = [
   {
     island: 0, code: 'B1.1–B1.3', title: ['整数与数轴', 'Integers and number lines'],
     topics: [

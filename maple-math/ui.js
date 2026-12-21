@@ -20,13 +20,19 @@ function celebrate(){
   $('#particles').append(p);setTimeout(()=>p.remove(),1900)
  }
 }
+function gradeSelect(){
+ return `<label class="gradeChoice"><select aria-label="${L('切换年级','Switch grade')}">${[6,7,8].map(g=>`<option value="${g}" ${grade===g?'selected':''}>${gradeName(g)}</option>`).join('')}</select></label>`
+}
 function nav(){
  document.documentElement.lang=L('zh-Hans','en-CA')
- document.title=`${mode==='lesson'?viewTitle(current):L('数学探险岛','Math Islands')} · Maple Math`
+ document.documentElement.dataset.grade=grade
+ document.title=`${mode==='lesson'?viewTitle(current):L('数学探险岛','Math Islands')} · ${gradeName(grade)} · Maple Math`
  let audioLabel=state.audio?L('关闭音效','Mute sounds'):L('开启音效','Enable sounds')
  let navs=[['map','map',L('探险地图','Map')],['catalog','book',L('关卡目录','Levels')],['progress','cup',L('我的进度','Progress')]]
  $('#header').innerHTML=`<div class="nav-inner">
-  <button class="brand" data-action="map">${logo}<strong>${L('数学探险岛','Maple Math')}</strong><small>${L('六年级','Grade 6')}</small></button>
+  <div class="identity"><button class="brand" data-action="map" aria-label="${L('数学探险岛 · 回到地图','Maple Math · Back to map')}">${logo}<strong>${L('数学探险岛','Maple Math')}</strong></button>
+  <div class="gradeSwitch" role="group" aria-label="${L('切换年级','Switch grade')}">${[6,7,8].map(g=>`<button data-grade="${g}" aria-pressed="${g===grade}">${gradeName(g)}</button>`).join('')}</div>
+  ${gradeSelect()}</div>
   <nav>${navs.map(([id,i,name])=>`<button data-action="${id}" class="${(modalKind||mode)===id?'active':''}">${icon(i,23)}<span>${name}</span></button>`).join('')}</nav>
   <div class="tools">
    <button class="starCount" data-action="progress" aria-label="${L('我的星星','Stars earned')} ${starTotal()}">${star}<b>${starTotal()}</b></button>

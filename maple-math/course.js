@@ -1,6 +1,17 @@
 'use strict';
-const course=Object.create(null)
+let course=Object.create(null)
+const curricula={
+ 6:{levels,course},
+ 7:{levels:[],course:Object.create(null)},
+ 8:{levels:[],course:Object.create(null)}
+}
 function register(n,data){course[n]=data}
+function registerGrade(g,n,island,code,title,data){
+ const target=curricula[g]
+ if(target.course[n])throw new Error(`Duplicate grade ${g} lesson ${n}`)
+ target.levels[n-1]={island,code,title,topics:data.labs.map(l=>l.title)}
+ target.course[n]=data
+}
 function journey(){
  const n=levelOf(current),i=islandOf(current),c=challenge(current),last=n===22
  const prior=c?n:n-1
@@ -18,7 +29,7 @@ function nextActions(){
  return `<div class="nextActions">${extra}${challengeBtn}${next}</div>`
 }
 function parts(){
- if(levelOf(current)!==20||challenge(current))return ''
+ if(grade!==6||levelOf(current)!==20||challenge(current))return ''
  return `<div class="parts">${goBtn('t',L('梯形剪拼','Trapezoid'),'t'===current?'selected':'')}${goBtn('20',L('其他面积与展开图','Other areas and nets'),'20'===current?'selected':'')}</div>`
 }
 function startRound(){
@@ -186,7 +197,8 @@ function gradeRound(choice){
   $('#validation').textContent=L('请填数字，小数用点隔开。','Enter a number using a decimal point.')
   $('#answer').focus();return
  }
- if(Math.abs(value-p.answer)>1e-9||!Number.isFinite(value)){
+ const tolerance=Math.min(1e-9,Math.abs(p.answer)*1e-10)
+ if(!Number.isFinite(value)||!Number.isFinite(p.answer)||Math.abs(value-p.answer)>tolerance){
   q.mistakes++;q.draft='';giveHint(true);return
  }
  q.solved=true;state.stars=Math.max(state.stars,q.i+1)
@@ -208,7 +220,7 @@ function reviewTopics(){
   })
  }
  add(current)
- if(challenge(current))for(const n of groups[islandOf(current)]){add(String(n));if(n===20)add('t')}
+ if(challenge(current))for(const n of groups[islandOf(current)]){add(String(n));if(grade===6&&n===20)add('t')}
  return rows.length?`<div class="review"><b>${L('可以再练的知识点','What to revisit')}</b><div class="reviewLinks">${rows.map(r=>`<button data-go="${r.origin}" data-dest="${r.lab}">${icon('book',16)}${r.name}</button>`).join('')}</div></div>`:''
 }
 function summary(){
