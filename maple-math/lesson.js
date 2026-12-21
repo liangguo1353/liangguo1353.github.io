@@ -1,26 +1,6 @@
 'use strict';
 const stepBtn=(n,txt,css='primary',i='')=>`<button class="${css}" data-step="${n}">${i?icon(i,20):''}${txt}</button>`
 const buddy=(msg)=>`<div class="buddy"><img src="art/maple.webp" alt="${L('小枫','Maple')}"><div>${msg}</div></div>`
-function lesson(){
- $('#live').textContent='' 
- cancelAnimationFrame(animation)
- const k=state.step
- state.seen=true
- if(k===3&&!state.quiz)state.quiz=newQuiz()
- save()
- main.className='lesson-page'
- main.innerHTML=`<div class="classroom">
- <div class="lesson-top">
-  <div><button data-island="3" class="crumb">${badge(3)} ${label(islands[3])} <i>·</i> ${levelName(20)} <span>E2.4</span></button>
-  <h1>${label(lessonTitle)}${L('<small>Area of a trapezoid</small>','')}</h1></div>
-  <div class="steps">${steps.map((step,i)=>`<button data-step="${i}" class="${k===i?'now':i<k?'past':''}" ${k===i?'aria-current="step"':''}><span>${i<k?icon('check',18):i+1}</span>${label(step)}</button>`).join('')}</div>
- </div>
- <section class="card ${['story','experiment','example','practice','results'][k]}">
- ${[story,lab,example,practice,finishLesson][k]()}</section>
- </div>`
- if(k===1)updateDiagram()
- if(k===3)bindQuiz()
-}
 function story(){
  return `<div class="illustration"><img src="art/festival.webp" alt="${L('小枫在安省枫糖节的摊位上举起一块梯形布。','Maple holds a trapezoid banner at an Ontario maple syrup festival.')}"></div>
  <div class="storyText">
@@ -92,16 +72,12 @@ function example(){
  <li>${L('底乘高就是面积（area）','Multiply base by height')}<b>16 × 2 = 32 cm²</b></li></ol>
  <div class="actions">${stepBtn(1,L('再试一试','Explore again'),'soft')}${stepBtn(3,L('练一练','Practise'),'primary','pencil')}</div></div>`
 }
-function changeStep(k){
- if(k===3&&state.quiz?.i===4&&state.quiz.solved&&state.completed&&state.step!==3){state.quiz=newQuiz();state.review=[]}
- state.step=k;lesson();toTop()
-}
 document.addEventListener('input',e=>{
  const key=e.target.dataset.dim
  if(key&&Object.hasOwn(measures,key)){
   cancelAnimationFrame(animation);state[key]=e.target.valueAsNumber;save();updateDiagram()
  }
- if(e.target.id==='answer'&&state.quiz&&!state.quiz.solved){
+ if(current==='t'&&e.target.id==='answer'&&state.quiz&&!state.quiz.solved){
   state.quiz.draft=e.target.value.replace(/[^0-9.,，。０-９ ．]/g,'').slice(0,14)
   if($('#validation'))$('#validation').textContent=''
   save()

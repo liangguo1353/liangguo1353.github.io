@@ -114,7 +114,7 @@ function giveHint(wrong=false){
  save();lesson();sound('hint')
  if(wrong){
   $('#validation').textContent=q.mistakes>2?L('别急，每次只算一步。','Take your time. Work on one step at a time.'):L('很好的尝试！看看提示再来。','Good try! Use the hint and try again.')
-  if(matchMedia('(pointer: fine)').matches)$('#answer').focus({preventScroll:true})
+  if(matchMedia('(pointer: fine)').matches)$('#answer')?.focus({preventScroll:true})
  }
 }
 function nextQuestion(){
@@ -132,6 +132,6 @@ function finishLesson(){
  <h2>${L('梯形面积，学会啦！','Trapezoid lesson complete!')}</h2>
  <p>${L('5 道题都答对了。你能给小枫讲讲，为什么只要除一次 2 吗？','All 5 correct! Can you tell Maple why you only divide by 2 once?')}</p>
  ${state.review.length?reviewList():`<div class="review">${L('这一轮都独立做对了！下次试着画个不同的梯形，再把它剪拼成平行四边形。','You got every question on your own! Try drawing a different trapezoid and rearranging it into a parallelogram.')}</div>`}
- <div class="actions"><button data-action="map" class="soft">${icon('map',20)}${L('回到地图','Map')}</button><button class="primary" data-action="new">${icon('repeat',20)}${L('再练 5 题','5 new questions')}</button></div>
+ ${nextActions()}<div class="actions"><button data-action="map" class="soft">${icon('map',20)}${L('回到地图','Map')}</button><button class="primary" data-action="new">${icon('repeat',20)}${L('再练 5 题','5 new questions')}</button></div>
  </div></div>`
 }

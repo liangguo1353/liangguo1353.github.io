@@ -11,7 +11,6 @@ const paths={
  play:'<path d="M6 4v16l14-8z" fill="currentColor"/>',
  flag:'<path d="M5 21V4c4-4 10 4 15 0v10c-5 4-11-4-15 0"/>',
  repeat:'<path d="M4 5v6h6M4.5 10A8 8 0 1 1 6 18"/>',
- lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/>',
  scissors:'<circle cx="6" cy="6" r="3.5"/><circle cx="6" cy="18" r="3.5"/><path d="M8.4 8.4 21 21M8.4 15.6 21 3"/>',
  bulb:'<path d="M9 21h6m-6-4c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9z"/>',
  plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
