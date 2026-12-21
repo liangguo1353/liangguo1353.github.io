@@ -11,12 +11,12 @@ function readSaved(k){
 }
 function loadGrade(g){
  if(books.has(g))return books.get(g)
- const data={last:'1',en:false,audio:true,records:{}}
+ const data={last:'1',en:true,audio:true,records:{}}
  const raw=readSaved(storageKey(g))
  if(raw?.records)Object.assign(data,raw)
  else if(g===6){
   const old=readSaved('maple.math.on6.v1')||{}
-  data.audio=old.audio!==false;data.en=!!old.en
+  data.audio=old.audio!==false
   if(old.seen){data.records.t={...defaults(),...old};data.last=old.completed?'21':'t'}
  }
  books.set(g,data)
@@ -30,7 +30,9 @@ function routeGrade(){
  return location.hash?6:[6,7,8].includes(prefs.grade)?prefs.grade:6
 }
 let grade=routeGrade(),book=loadGrade(grade)
-book.audio=prefs.audio??book.audio;book.en=prefs.en??book.en
+book.audio=prefs.audio??book.audio
+// The old app wrote its Chinese default to every grade, even without a language selection.
+book.en=!(prefs.languageChosen&&prefs.en===false)
 const L=(zh,en)=>state.en?en:zh
 const label=pair=>Array.isArray(pair)?L(...pair):pair??''
 const gradeName=g=>L('六七八'[g-6]+'年级',`Grade ${g}`)
@@ -257,7 +259,7 @@ document.addEventListener('click',e=>{
  if(['lang','map','progress','close'].includes(a))sound()
  switch(a){
   case 'sound':state.audio=!state.audio;save();nav();sound();break
-  case 'lang':state.en=!state.en;save();render();if(modalKind)showPanel(modalKind,opened);break
+  case 'lang':state.en=!state.en;prefs.languageChosen=true;save();render();if(modalKind)showPanel(modalKind,opened);break
   case 'map':go(null);break
   case 'progress':showPanel('progress');break
   case 'close':closePanel();break

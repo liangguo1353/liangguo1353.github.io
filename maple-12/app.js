@@ -1,9 +1,11 @@
 'use strict'
 const $=s=>document.querySelector(s),view=$('#view')
 const STORE='maple.senior.1'
-const data={en:false,sound:true,last:'p1',recent:'p',step:{},stars:[],saved:[],wrong:[],mastered:[],runs:{},notes:{},cards:{},record:{},history:[]}
+const data={en:true,languageChosen:false,sound:true,last:'p1',recent:'p',step:{},stars:[],saved:[],wrong:[],mastered:[],runs:{},notes:{},cards:{},record:{},history:[]}
 let persist=true,ac,timer,modal=$('#zoom')
 try{Object.assign(data,JSON.parse(localStorage.getItem(STORE)))}catch{persist=false}
+// Older saves included the Chinese default even if the student never chose a language.
+if(!data.languageChosen)data.en=true
 const L=(a,b)=>data.en?b:a,T=pair=>esc(pair[data.en?1:0]),number=x=>String(x).padStart(2,'0')
 const label=s=>T(subjects[s].name)
 const courses=s=>Object.values(byId).filter(v=>!s||v.s===s).sort((a,b)=>a.n-b.n)
@@ -299,7 +301,7 @@ document.addEventListener('click',e=>{
  case 'read':reader(anthology[id],+v);return
  case 'line':playRecording(anthology[id],+v);return
  case 'sound':data.sound=!data.sound;audio();save();header(location.hash.split('/')[0].slice(1)||'map');return
- case 'lang':data.en=!data.en;break
+ case 'lang':data.en=!data.en;data.languageChosen=true;break
  case 'mark':if(data.saved.includes(id))omit(data.saved,id);else more(data.saved,id);break
  case 'step':data.step[id]=+v;break
  case 'zoom':{
