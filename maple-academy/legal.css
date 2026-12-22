@@ -1,0 +1,50 @@
+:root {
+  --ink: #123554;
+  --muted: #48657b;
+  --teal: #006e69;
+  --mint: #e5f7f3;
+  --line: #d5e4e7;
+  --violet: #6a47a3;
+  color: var(--ink);
+  background: #edf9fb;
+  font: 17px/1.65 "Avenir Next", Nunito, system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 10% 45%, #d9f6fa, transparent 53%),
+    linear-gradient(#f7fbf9, #edf8fb 55%, #eef6fd);
+}
+article { width: min(100% - 2rem, 47rem); margin: auto; padding: 1.25rem 0 3rem; overflow-wrap: anywhere }
+#zh { display: none; line-height: 1.85 }
+#zh:target { display: block }
+#zh:target ~ #en { display: none }
+a { color: var(--teal); text-underline-offset: .18em; font-weight: 700 }
+a:hover { color: var(--violet) }
+a:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; border-radius: .4rem }
+nav, footer, .brand { display: flex; align-items: center; gap: .75rem }
+nav, footer { justify-content: space-between; flex-wrap: wrap }
+nav a, footer a { display: inline-flex; min-height: 44px; align-items: center }
+.brand { font-weight: 850; text-decoration: none; color: var(--ink); font-size: clamp(1rem,4.5vw,1.25rem); gap: .45rem }
+.brand img { width: 2.75rem; height: 2.75rem; object-fit: contain }
+.switch { border: 1px solid var(--line); border-radius: 1.5rem; padding: 0 .95rem; background: white; text-decoration: none }
+.paper { margin: 1rem auto; padding: clamp(1rem,5vw,2.6rem); background: white; border: 1px solid var(--line); border-radius: 1.45rem; box-shadow: 0 10px 30px #12355409 }
+h1, h2 { line-height: 1.25; margin: 0 }
+h1 { font-size: clamp(1.75rem,6vw,2.4rem); letter-spacing: -.025em }
+h2 { font-size: 1.22rem; margin: 1.7rem 0 .55rem }
+p { margin: .6rem 0 0 }
+.date { margin: .35rem 0 1.25rem; color: var(--muted); font-size: .9rem }
+.lead { padding: 1rem 1.2rem; border-radius: .9rem; background: var(--mint); color: #095b57; font-weight: 600 }
+footer { padding-inline: .45rem }
+@media (max-width: 400px) {
+  article { width: calc(100% - 1.2rem); padding-top: .65rem }
+  .brand img { width: 2.1rem; height: 2.1rem }
+  .switch { padding-inline: .75rem }
+}
+@media print {
+  body { background: white }
+  nav, footer { display: none }
+  .paper { border: none; padding: 0; box-shadow: none }
+  h2 { break-after: avoid }
+}

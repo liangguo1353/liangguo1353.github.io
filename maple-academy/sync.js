@@ -1,4 +1,4 @@
-import {validateBucket} from './legacy.js'
+import {validateBucket} from './legacy.js?v=g1'
 
 export const courseKeys = Object.freeze({
   'maple.math.on6.v2': 'math6', 'maple.math.on7.v2': 'math7',

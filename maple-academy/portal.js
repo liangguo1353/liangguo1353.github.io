@@ -1,7 +1,8 @@
-import {config} from './config.js'
-
-import {Replica,courseKeys} from './sync.js'
-import {readLegacy,parseLegacy,encodeLegacy} from './legacy.js'
+import {googleLogin} from './google.js?v=g1'
+import {config} from './config.js?v=g1'
+import {supabaseAuth} from './backend.js?v=g1'
+import {Replica,courseKeys} from './sync.js?v=g1'
+import {readLegacy,parseLegacy,encodeLegacy} from './legacy.js?v=g1'
 
 const $=sel=>document.querySelector(sel)
 const sheet=$('#sheet'), home=$('#home'), topbar=$('#top'), room=$('#classroom')
@@ -20,6 +21,7 @@ const paths={
 const icon=name=>`<svg class="icon ${name}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
 const button=(act,text,cls='',symbol='')=>`<button type="button" class="${cls}" data-act="${act}">${symbol?icon(symbol):''}${text}</button>`
 const sub=text=>`<p class="sub">${text}</p>`
+let google=null
 let en=true, api=null, profiles=[], profile=null, replica, auth, guest, transfer=null
 let queued, popTimer, busy=false, invalid=false, waitingEmail=''
 const lang=(english,chinese)=>en?english:chinese
@@ -83,7 +85,7 @@ function render(){
   const data=replica.data, math=[6,7,8].reduce((s,n)=>s+stars(data['math'+n]),0), senior=stars(data.senior)
   const started=[6,7,8].some(n=>Object.values(data['math'+n]?.records||{}).some(r=>r.seen))
   const resume12=!!data.senior?.history.length
-  topbar.innerHTML=`<div class="bar"><div class="hbox"><div class="brand"><img src="maple-math/art/maple.webp" alt="">Maple Academy</div></div><div class="hbox">${button('lang',lang('中文','English'),'','globe')}${button('transfer',lang('My saves','我的存档'),'soft','file')}</div></div>`
+  topbar.innerHTML=`<div class="bar"><div class="hbox"><div class="brand"><img src="maple-math/art/maple.webp" alt="">Maple Academy</div></div><div class="hbox">${button('lang',lang('中文','English'),'','globe')}${api?button('profiles',lang('Profiles','档案'),'soft','user')+button('logout',lang('Sign out','退出')):guestOnly?button('transfer',lang('My saves','我的存档'),'soft','file'):button('login',config.login==='google'?lang('Sign in / Sign up','登录 / 注册'):lang('Sign in','登录'),'solid','user')}</div></div>`
   const course=(type,art,level,title,desc,tags,count,start)=>`
     <article class="card ${type}">
       <div class="art"><img src="${art}" alt=""><span>${level}</span></div>
@@ -101,7 +103,8 @@ function render(){
     ${course('senior','maple-12/art/islands.webp',gradeName(12),lang('Science & Mind','科学与心理'),lang('Study AP Psychology, Biology and Kinesiology with illustrated stories and quizzes.','通过图解、故事和练习，学习 AP 心理学、生物和运动机能学。'),[['p',lang('AP Psych','AP 心理学')],['b',lang('Biology','生物')],['k',lang('Kinesiology','运动机能学')]],senior,resume12)}</section>
     <section class="mast"><div class="hbox">${icon(api?'cloud':'file')}<div><strong class="wrap">${esc(who())}</strong><p data-status aria-live="polite"></p></div></div>
     <div class="actions">${api?button('sync',lang('Sync now','立即同步'),'outline','sync'):''}${button('transfer',lang('Import or export','导入或导出'),'outline','file')}</div></section>
-    <p class="fine">${guestOnly?lang('This browser stores one guest profile. Export a copy before clearing your browser or moving to another device.','此浏览器共用一个访客档案。清除浏览数据或更换设备前，请先导出副本。'):lang('For families · Use a nickname for each learner.','家庭学习 · 请使用昵称建立档案。')}</p>`
+    <p class="fine">${guestOnly?lang('This browser stores one guest profile. Export a copy before clearing your browser or moving to another device.','此浏览器共用一个访客档案。清除浏览数据或更换设备前，请先导出副本。'):lang('For families · Use a nickname for each learner.','家庭学习 · 请使用昵称建立档案。')}</p>
+    <footer class="legal-links">${policies()}</footer>`
   notify(replica)
 }
 function mathRoute(data) {
@@ -194,12 +197,46 @@ function conflictPanel(){
     <b>${lang('Synced version','已同步版本')} · v${remote.revision}</b>${sub(details(key,remote.payload))}</div>
     ${exportOptions()}<div class="stack">${button('copyLocal',lang('Export a local copy','导出本机副本'),'outline')}${button('remote',lang('Use synced version','采用已同步版本'),'soft')}${button('device',lang('Keep this device’s version','保留本机版本'),'solid')}${button('leaveConflict',lang('Sign out without choosing','暂不选择，退出登录'))}</div>`)
 }
+function policies(){
+  const suffix=en?'':'#zh'
+  return `<a href="privacy/${suffix}" target="_blank" rel="noopener noreferrer">${lang('Privacy & deletion','隐私与删除')}</a><span aria-hidden="true"> · </span><a href="terms/${suffix}" target="_blank" rel="noopener noreferrer">${lang('Terms of use','使用条款')}</a>`
+}
+async function googlePanel(){
+  const title=lang('Your family account','家庭账号')
+  if(api||candidate)return
+  if(!google?.supported)return modal(title,sub(lang('Open the official Maple Academy page in your browser to continue.','请在浏览器中打开枫叶学院正式首页。'))+button('close',lang('Continue as guest','继续访客学习'),'soft'))
+  modal(title,sub(lang('Checking sign-in availability…','正在检查登录服务…')))
+  const state=await auth.googleStatus().catch(()=>null)
+  if(!sheet.open)return
+  if(!state?.enabled||!state.signup){
+    modal(title,sub(!state?lang('We could not reach the sign-in service. Check your connection and try again.','暂时无法连接登录服务，请检查网络后重试。'):lang('Google registration is not available yet. You can study now and save on this device. Later, import your guest work into your family account.','Google 注册尚未开放。现在可以先学习并保存在本机。之后可将访客记录导入家庭账号。'))+
+      `<div class="stack">${button('close',lang('Continue as guest','继续访客学习'),'solid')}${button('login',lang('Check again','重新检查'),'outline')}</div><p class="legal-links">${policies()}</p>`)
+    return
+  }
+  modal(title,
+    sub(lang('New here? Your first Google sign-in creates a family account. Returning families can use the same Google account on any device.','第一次用 Google 登录将创建家庭账号。已有账号的家庭，请在其他设备使用同一个 Google 账号。'))+
+    `<form id="google"><p class="account-note">${lang('Use nicknames for learners. Everyone sharing the account can see all profiles, progress and written answers. Guest work stays separate until you import it.','学生请用昵称。同一家庭账号可访问全部档案、进度和作答。访客记录仅在你手动导入后复制。')}</p>
+    <label class="confirm-account"><input type="checkbox" name="adult" required autocomplete="off"><span>${lang('I am a parent, guardian or adult learner. I agree to the terms and understand how Maple Academy stores learning data.','我是家长、监护人或成年学习者。我同意使用条款，并了解枫叶学院如何保存学习数据。')}</span></label>
+    <p class="legal-links">${policies()}</p>
+    <button type="submit" class="google-button"><img src="g-logo.png" alt="" width="20" height="20">${lang('Continue with Google','使用 Google 继续')}</button>
+    ${button('close',lang('Continue as guest','继续访客学习'),'guest-action')}</form>`)
+}
+function signIn(){return googlePanel()}
 let candidate=null
 async function chooseFamily(next){
   candidate=next
-  profiles=await next.list()
-  if(profiles.length===1)return switchTo(profiles[0])
-  chooseProfile()
+  try{
+    profiles=await next.list()
+    if(profiles.length===1)return await switchTo(profiles[0])
+    chooseProfile()
+  }catch(e){
+    if(candidate===next){
+      candidate=null
+      profiles=[]
+      await next.logout().catch(()=>{})
+    }
+    throw e
+  }
 }
 function chooseProfile(){
   modal(lang('Who is learning?','谁在学习？'),sub(lang('Profiles in this family share one sign-in. Use nicknames only.','同一家庭共享登录账号。请仅使用昵称。'))+
@@ -308,6 +345,20 @@ async function act(action){
       render()
       return
     case 'open':return start(arg)
+    case 'login':return signIn()
+    case 'profiles':
+      if(!await readyToLeave())return
+      profiles=await api.list()
+      return chooseProfile()
+    case 'profile':return switchTo(profiles[Number(arg)])
+    case 'logout':if(await readyToLeave())return logout();return
+    case 'leaveConflict':
+      modal(lang('Sign out and discard local changes?', '退出并放弃未同步的改动？'),
+        sub(lang('The synced copy will be kept. Export a local copy first if you need it.','已同步的版本会保留。若需要本机改动，请先导出副本。'))+
+        exportOptions()+button('copyLocal',lang('Export first','先导出'),'outline')+
+        button('discard',lang('Discard and sign out','放弃并退出'),'solid'))
+      return
+    case 'discard':return logout()
     case 'back':return back()
     case 'retry':sheet.close();return refresh()
     case 'sync':
@@ -331,6 +382,21 @@ async function act(action){
 async function submit(form){
   const vals=new FormData(form)
   switch(form.id){
+    case 'google':
+      if(!google||api||candidate||!sheet.open||sheet.querySelector('#google')!==form||!vals.has('adult'))
+        return report(lang('Please read and confirm the family account details.','请阅读并确认家庭账号说明。'))
+      if(replica.unstored.size||replica.staleGuest.size||invalid)
+        return report(lang('Export your unsaved guest work before leaving this page.','请先导出未保存的访客记录，再离开本页。'))
+      return google.begin(true)
+    case 'create':{
+      const name=vals.get('nickname').trim()
+      if(!name || profiles.some(p=>p.nickname===name))
+        return report(lang('Choose a different nickname.','请换一个昵称。'))
+      const p=await (candidate||api).create(name)
+      profiles.push(p)
+      chooseProfile()
+      return switchTo(p)
+    }
     case 'import':{
       const target=transfer
       if(!sheet.open||!target||target.form!==form||target.replica!==replica||replica.closed||
@@ -361,12 +427,15 @@ async function run(fn){
   catch(e){
     if(e instanceof SyntaxError || e.message==='Invalid or unsupported Maple progress')
       report(lang('This save is empty, damaged or unsupported. Check the original file.','存档为空、损坏或格式不兼容，请检查原文件。'))
+    else if(e.code==='GOOGLE_WAIT')report(lang('Google sign-in is currently unavailable. Please try later.','Google 登录暂不可用，请稍后再试。'))
+    else if(e.code==='PT422')report(lang('This family has reached its learner limit. Choose an existing learner.','该家庭的学生档案数量已达上限，请选择已有档案。'))
+    else if(e.code==='23514')report(lang('This change exceeds the storage or profile limits. Export a copy and check your entry.','保存内容超过容量或档案限制，请先导出副本并核对。'))
     else if(e.code==='23505')report(lang('This family already has that nickname. Choose another.','这个家庭已有同名学生，请换一个昵称。'))
     else if(e.code==='IMPORT_STOPPED')report(lang('Import stopped. Check browser space and refresh the profile. No sections were added.','导入已停止，未新增分区。检查浏览器存储空间后刷新档案。'))
     else if(e.code==='IMPORT_PARTIAL')report(lang('Storage failed during import. Some sections may remain in this tab. Keep the original file and check before retrying.','导入时存储异常，部分分区可能残留在此标签页。保留原文件，核对后再试。'))
     else if(e.status===429)report(lang('Too many requests. Please wait before trying again.','请求过于频繁，请稍后再试。'))
     else if(e.status===401||e.status===403||$('#code')&&sheet.open)
-      report(lang('Sign-in failed or expired. Check your code or sign in again.','登录失败或已过期，请核对验证码或重新登录。'))
+      report(lang('Sign-in failed or expired. Please sign in again.','登录失败或已过期，请重新登录。'))
     else report(lang('Could not finish. Check the connection or browser storage, then retry.','未能完成，请检查网络或浏览器存储后重试。'))
   }finally{
     busy=false
@@ -410,10 +479,35 @@ addEventListener('beforeunload',event=>{
   if(replica?.pending||replica?.unstored.size||invalid){event.preventDefault();event.returnValue=''}
 })
 try{
-
+  auth=supabaseAuth(config)
+  // Start Google integration
+  if(auth&&config.login==='google'){
+    google=googleLogin(auth,config)
+    addEventListener('pageshow',e=>{
+      if(e.persisted&&google){
+        google.returned()
+        if(sheet.open&&!api&&!candidate)sheet.close()
+      }
+    })
+  }
+  // End Google integration
   en=localStorage.getItem('maple.academy.lang')!=='zh'
   replica=guest=new Replica({storage:localStorage,notify})
   render()
+  // Start Google result
+  if(google?.callback){
+    modal(lang('Opening your family account','正在打开家庭账号'),sub(lang('Checking your sign-in…','正在核对登录信息…')))
+    run(async()=>{
+      try{await chooseFamily(await google.finish())}
+      catch(e){
+        const message=e.code==='GOOGLE_CANCELLED'
+          ?lang('Sign-in was cancelled or access was not granted. Your guest work is still here.','已取消登录或未获授权。访客进度仍保存在此浏览器。')
+          :lang('We could not open your account. Please try again in this tab. Your guest work is safe.','暂时无法打开账号，请在当前标签页重试。访客记录已保留。')
+        modal(lang('Family sign-in','家庭登录'),sub(message)+button('login',lang('Try again','重试'),'solid')+button('close',lang('Continue as guest','继续访客学习')))
+      }
+    })
+  }
+  // End Google result
 }catch{
   home.innerHTML='<h1>Maple Academy</h1>'+sub(lang('Could not open this workspace. Check site configuration and browser storage. Existing saves have not been cleared.','无法打开，请核对站点配置和浏览器存储。原存档未清除。'))
 }
