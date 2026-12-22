@@ -295,11 +295,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]')
  if(!b||b.disabled)return
  const [op,id,v]=b.dataset.act.split(':'),r=data.runs[id],deckState=data.cards[id]
- if(!['choose','sound','read','listen','line','close'].includes(op))audio()
+ if(!['choose','sound','read','listen','prevLine','nextLine','resetLine','line','close'].includes(op))audio()
  switch(op){
- case 'listen':playRecording(anthology[id],+v,b);return
- case 'read':reader(anthology[id],+v);return
- case 'line':playRecording(anthology[id],+v);return
+ case 'listen':case 'prevLine':case 'nextLine':case 'resetLine':listenAction(b,op);return
+ case 'read':reader(anthology[id],+v,+b.closest('.cueActions').dataset.pos);return
+ case 'line':spoken?.jump(+v);return
  case 'sound':data.sound=!data.sound;audio();save();header(location.hash.split('/')[0].slice(1)||'map');return
  case 'lang':data.en=!data.en;data.languageChosen=true;break
  case 'mark':if(data.saved.includes(id))omit(data.saved,id);else more(data.saved,id);break

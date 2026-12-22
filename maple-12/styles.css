@@ -390,7 +390,22 @@ body:has(dialog[open]){overflow:hidden}
 blockquote{margin:0;line-height:1.75;font-size:18px;padding-left:16px;border-left:4px solid var(--accent)}
 .cueActions{margin-top:16px;gap:7px 12px;flex-wrap:wrap}
 .cueActions button,.sourceLink{font-size:15px;gap:6px;color:var(--accent);min-height:39px}
-.cueActions .listenCue{color:var(--accent);border-radius:30px;background:var(--wash);padding:8px 15px}
+.listenGroup{display:inline-flex;align-items:center;gap:1px;border-radius:24px;background:var(--wash);color:var(--accent);padding:2px}
+.cueActions .listenCue{color:var(--accent);border-radius:20px;padding:7px 10px;min-width:89px}
+.listenGroup button:is(.prevLine,.nextLine){min-width:39px;min-height:40px;border-radius:50%}
+.listenGroup button:disabled{opacity:.32}
+.listenGroup button:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.clipTools:not([hidden]){flex:1 0 100%;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;max-width:100%;min-width:0}
+.clipTools [hidden],.leadIn[hidden]{display:none}
+.linePicker{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:38px;border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--accent);font-size:14px;font-weight:700}
+.linePicker:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.linePicker:focus-within{outline:3px solid #1968c1;outline-offset:2px}
+.lineSelect{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.cueActions .resetLine{font-size:14px}
+.audioStatus{font-size:14px;line-height:1.5;font-weight:700;color:var(--accent)}
+.audioStatus:empty{display:none}
+.readerHint{display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap;justify-content:space-between;margin-top:7px}
+.reader .readerHint p{margin:0}
 .cueActions .listenCue[aria-pressed=true]{color:white;background:var(--accent)}
 .sourceLink{margin-left:auto}
 .sourceLink:hover,.readCue:hover{text-decoration:underline}
@@ -408,7 +423,9 @@ blockquote{margin:0;line-height:1.75;font-size:18px;padding-left:16px;border-lef
 .mini blockquote{border:none;padding:0;font-size:16px;line-height:1.5;margin-top:4px}
 .mini .cueActions{margin:4px 0 -3px}
 .mini .cueActions button{font-size:14px;min-height:36px}
-.mini .listenCue{padding:6px 10px;background:white}
+.mini .listenGroup{background:white}
+.mini .quoteBody{min-width:0}
+.quoteTag{display:inline-flex;vertical-align:middle;font-size:12px;line-height:1.6;font-style:normal;color:var(--accent);background:var(--wash);border-radius:7px;padding:1px 6px;margin-left:6px;white-space:nowrap}
 .quiz .quoteCard+.over{margin-top:0}
 .quiz .toStory{margin-right:auto}
 .writingRefs{display:grid;gap:10px}
@@ -424,8 +441,12 @@ blockquote{margin:0;line-height:1.75;font-size:18px;padding-left:16px;border-lef
 .transcript button{display:flex;width:100%;align-items:flex-start;justify-content:flex-start;gap:14px;text-align:left;font-size:17px;font-weight:550;line-height:1.55;border-radius:12px;padding:12px;border:2px solid transparent}
 .transcript button small{font-size:14px;padding-top:3px;font-variant-numeric:tabular-nums;color:var(--accent)}
 .transcript button span span{display:block;color:var(--muted);font-size:16px;margin-top:5px}
-.transcript button.cited,.transcript button:hover{background:var(--wash)}
-.transcript button[aria-current]{border-color:var(--accent)}
+.transcript button:hover{background:#f1f6fa}
+.transcript button small{display:inline-flex;align-items:center;gap:5px}
+.transcript button[aria-current]{border-color:var(--accent);background:var(--wash)}
+.transcript button[aria-current] small{background:var(--accent);color:white;border-radius:8px;padding:3px 5px}
+.transcript button[aria-current] .quoteTag{background:white}
+.transcript button[aria-current] span{color:var(--ink)}
 @media(max-width:1190px){
  .navBar nav{gap:10px}.navBar .brand em{display:none}
 }
@@ -518,3 +539,21 @@ blockquote{margin:0;line-height:1.75;font-size:18px;padding-left:16px;border-lef
 .storyPrompt small{padding-top:2px}
 @media(max-width:620px){.leadIn{font-size:15px}}
 @media(max-width:360px){.reading .quoteBody small{display:block}.logo{width:24px}}
+
+@media(max-width:540px){
+ .cueActions{gap:6px 9px}
+ .listenGroup button:is(.prevLine,.nextLine){min-width:35px}
+ .cueActions .listenCue{min-width:76px;padding-inline:6px}
+ .reader .readerHint p,.reader .audioStatus{font-size:13px}
+ .reader .transcript{max-height:calc(93dvh - 245px)}
+ .reader .transcript button{gap:7px}
+ .transcript button small{flex-direction:column;gap:2px}
+ .transcript button[aria-current] small{padding-inline:3px}
+}
+@media(max-width:365px){
+ .mini .cueActions{gap:5px}
+ .mini .cueActions button{font-size:13px}
+ .mini .readCue{gap:4px}
+ .mini .listenCue{min-width:70px}
+}
+@media(max-height:455px){.reader .transcript{max-height:calc(94dvh - 170px)}}

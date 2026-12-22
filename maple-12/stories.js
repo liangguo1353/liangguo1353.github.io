@@ -3,7 +3,7 @@ Object.assign(paths,{
  stories:'<path d="M3 4h4v16H3zm5 0h4v16H8zm6 2 4-1 4 14-4 1zM3 8h4m1 8h4m4-5 3-1"/>',
  listen:'<path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2zm18 0h-4v8h2a2 2 0 0 0 2-2z"/>',
  external:'<path d="M14 3h7v7m0-7L11 13m0-9H4v16h16v-7"/>',
- pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>'
+ stopClip:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>'
 })
 const booksRoot='https://liangguo1353.github.io/'
 const imprint={p:'Mindscene',b:'LifeScene',k:'Motion Lab'}
@@ -75,13 +75,24 @@ document.addEventListener('input',e=>{
  }
  $('#noBooks').hidden=hits>0
 })
+const lineLabel=(b,i)=>i?L(`第 ${i} 句 / ${b.cues.length-1}`,`Line ${i} / ${b.cues.length-1}`):L('标题','Title')
 function cueActions(b,i,short=false){
- return `<div class="cueActions">${act(`listen:${b.id}:${i}`,icon('play',14)+L('听原句','Listen'),'listenCue',`aria-pressed="false"`)}
- ${act(`read:${b.id}:${i}`,icon('listen',16)+L('逐句听读','Read along'),'readCue')}${short?'':sourceLink(b)}</div>`
+ const prev=L('听上一句','Previous line'),next=L('听下一句','Next line')
+ return `<div class="cueActions" data-audio-book="${b.id}" data-quote="${i}" data-pos="${i}">
+ <span class="listenGroup">
+ ${act('prevLine',icon('left',17),'prevLine',`title="${prev}" aria-label="${prev}" ${i===0?'disabled':''}`)}
+ ${act(`listen:${b.id}:${i}`,icon('play',14)+L('听原句','Listen'),'listenCue',`aria-pressed="false"`)}
+ ${act('nextLine',icon('right',17),'nextLine',`title="${next}" aria-label="${next}" ${i===b.cues.length-1?'disabled':''}`)}
+ </span>
+ ${act(`read:${b.id}:${i}`,icon('listen',16)+L('逐句听读','Read along'),'readCue','aria-haspopup="dialog"')}${short?'':sourceLink(b)}
+ <div class="clipTools" hidden>
+ <label class="linePicker"><span></span><select class="lineSelect" aria-label="${L('选择一句播放','Choose a line to play')}"></select></label>
+ ${act('resetLine',icon('repeat',15)+L('回到引文','Back to quote'),'resetLine','hidden')}
+ <span class="audioStatus" role="status"></span></div></div>`
 }
 function quoteCard({book:b,index:i},short=false){
  return `<figure class="quoteCard ${short?'mini':''}" data-sub="${b.s}">
- ${cover(b)}<div class="quoteBody"><small>${imprint[b.s]} &nbsp;·&nbsp; ${timeAt(b.cues[i][0])}</small>
+ ${cover(b)}<div class="quoteBody"><small>${imprint[b.s]} &nbsp;·&nbsp; <span class="quoteTime">${timeAt(b.cues[i][0])}</span></small>
  <h2>${titleOf(b)}</h2>${i>1&&!short?`<p class="leadIn">${cueText(b,1)}${i>2?' …':''}</p>`:''}<blockquote cite="${storyUrl(b)}">${cueText(b,i)}</blockquote>
  ${cueActions(b,i,short)}</div></figure>`
 }
@@ -105,61 +116,155 @@ function storyStudy(l,focus){
  ${practiceLinks(l)}
  <div class="studyTools">${navTo('course/'+s,icon('list',17)+label(s),'outline')}${next(l)?goLesson(next(l),L('下一课','Next lesson')+' · '+T(next(l).title),'nextLesson'):navTo('write/'+s,L('材料分析','Written response')+icon('right',17),'nextLesson')}</div></div>`
 }
-// A short excerpt uses the same time boundaries as the full, user-initiated narration.
+function clipLine(bar,index){
+ const b=anthology[bar.dataset.audioBook],i=Number(index),original=+bar.dataset.quote
+ if(!b?.cues[i])return
+ const card=bar.closest('.quoteCard'),select=bar.querySelector('.lineSelect')
+ if(!select.options.length){
+  select.innerHTML=b.cues.map((cue,j)=>`<option value="${j}">${timeAt(cue[0])} · ${esc(cue[data.en?2:3].slice(0,68))}</option>`).join('')
+ }
+ bar.dataset.pos=i
+ select.value=String(i)
+ card.querySelector('blockquote').textContent=b.cues[i][data.en?2:3]
+ card.querySelector('.quoteTime').textContent=timeAt(b.cues[i][0])
+ const lead=card.querySelector('.leadIn')
+ if(lead)lead.hidden=i!==original
+ bar.querySelector('.clipTools').hidden=false
+ bar.querySelector('.linePicker span').textContent=lineLabel(b,i)
+ bar.querySelector('.resetLine').hidden=i===original
+ bar.querySelector('.prevLine').disabled=i===0
+ bar.querySelector('.nextLine').disabled=i===b.cues.length-1
+ const button=bar.querySelector('.listenCue')
+ if(spoken?.button!==button)preparePlayer(b,button)
+ spoken.jump(i)
+}
+document.addEventListener('change',e=>{
+ if(e.target.matches('.lineSelect'))clipLine(e.target.closest('.cueActions'),e.target.value)
+})
+function listenAction(button,op){
+ const bar=button.closest('.cueActions'),i=+bar.dataset.pos
+ if(op==='listen'&&spoken?.button===button&&button.getAttribute('aria-pressed')==='true'){
+  spoken.stopClip()
+  return
+ }
+ clipLine(bar,op==='prevLine'?i-1:op==='nextLine'?i+1:op==='resetLine'?+bar.dataset.quote:i)
+}
+// One player per active story. Keep the latest requested line through metadata loading.
 let spoken=null
 function stopReading(){
- if(!spoken)return
- const {audio,button,tick}=spoken
+ const old=spoken
  spoken=null
- cancelAnimationFrame(tick)
- audio.pause()
- if(button){button.setAttribute('aria-pressed','false');button.innerHTML=icon('play',14)+L('听原句','Listen')}
+ old?.dispose()
 }
-function playRecording(b,i,button=null){
- const same=button&&spoken?.button===button
+function preparePlayer(b,button=null){
  stopReading()
- if(same)return
- const a=button?new Audio():$('#recording')
- const state=spoken={audio:a,button,tick:0}
- const stop=()=>{if(spoken===state)stopReading()}
- const fail=()=>{if(spoken!==state)return;stop();note(L('录音暂时无法播放，可先读文字或打开原作。','Audio unavailable. Read the text or open the original story.'))}
- if(button){
-  button.setAttribute('aria-pressed','true')
-  button.innerHTML=icon('pause',14)+L('暂停','Pause')
-  const tick=()=>{
-   if(spoken!==state)return
-   if(a.currentTime>=b.cues[i][1])stop()
-   else state.tick=requestAnimationFrame(tick)
-  }
-  a.onplaying=tick
-  a.onended=stop
-  a.ontimeupdate=()=>{if(a.currentTime>=b.cues[i][1])stop()}
-  a.onerror=fail
-  a.src=booksRoot+b.src
- }else{
-  a.onerror=fail
-  a.ontimeupdate=()=>{
-   if(spoken!==state)return
-   const line=b.cues.findIndex(([start,end])=>start<=a.currentTime&&a.currentTime<end)
-   const el=modal.querySelector(`[data-line="${line}"]`)
-   if(!el||el.hasAttribute('aria-current'))return
-   modal.querySelector('[aria-current]')?.removeAttribute('aria-current')
-   el.setAttribute('aria-current','true')
-   if(!a.paused)el.scrollIntoView({block:'nearest'})
-  }
+ const audio=button?new Audio():$('#recording')
+ const status=button?button.closest('.cueActions').querySelector('.audioStatus'):modal.querySelector('.audioStatus')
+ const session=spoken={button,audio,jump,stopClip,dispose}
+ let pending=null,limit=null,request=0,tick=0,attempts=0
+ const live=()=>spoken===session
+ function textStatus(message){if(status&&status.textContent!==message)status.textContent=message}
+ function setButton(running){
+  if(!button)return
+  button.setAttribute('aria-pressed',String(running))
+  button.innerHTML=running?icon('stopClip',14)+L('停止','Stop'):icon('repeat',14)+L('重听','Replay')
  }
- if(i!=null)a.currentTime=b.cues[i][0]
- if(button||i!=null)a.play().catch(fail)
+ function stopClip(){
+  ++request
+  pending=null
+  limit=null
+  cancelAnimationFrame(tick)
+  audio.pause()
+  setButton(false)
+  textStatus('')
+ }
+ function dispose(){
+  audio.onplaying=audio.onpause=audio.onended=audio.onwaiting=audio.onerror=null
+  audio.onloadedmetadata=audio.oncanplay=audio.ontimeupdate=audio.onseeked=null
+  stopClip()
+ }
+ function fail(){
+  if(!live())return
+  stopClip()
+  textStatus(L('播放失败，请重试或打开原作。','Audio unavailable. Try again or open the original.'))
+ }
+ function mark(i,follow){
+  if(button||i<0)return
+  const line=modal.querySelector(`[data-line="${i}"]`)
+  if(!line||line.hasAttribute('aria-current'))return
+  modal.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  line.setAttribute('aria-current','true')
+  if(follow)line.scrollIntoView({block:'nearest'})
+ }
+ function applySeek(){
+  if(!live()||pending===null||audio.readyState<1)return
+  const target=b.cues[pending][0]
+  try{
+   audio.currentTime=target
+   attempts++
+   if(Math.abs(audio.currentTime-target)<.12)pending=null
+  }catch{attempts++}
+  if(pending!==null&&attempts>=4)fail()
+ }
+ function update(){
+  if(!live()||pending!==null||audio.seeking)return
+  if(button){
+   if(limit!==null&&audio.currentTime>=limit)stopClip()
+   return
+  }
+  const t=audio.currentTime
+  const i=b.cues.findIndex(([start,end])=>t>=start&&t<end)
+  if(i<0)return
+  mark(i,!audio.paused)
+  textStatus((audio.paused?L('暂停','Paused'):L('播放中','Playing'))+' · '+lineLabel(b,i))
+ }
+ function watch(){
+  if(!live()||limit===null)return
+  update()
+  if(limit!==null)tick=requestAnimationFrame(watch)
+ }
+ function jump(i){
+  if(!live()||!b.cues[i])return
+  const token=++request
+  cancelAnimationFrame(tick)
+  limit=button?b.cues[i][1]:null
+  pending=i
+  attempts=0
+  setButton(true)
+  mark(i,false)
+  textStatus(L('加载中…','Loading…'))
+  if(audio.error)audio.load()
+  applySeek()
+  // Call play during the tap so tablet browsers keep the user gesture.
+  try{audio.play()?.catch(err=>{if(token===request&&err.name!=='AbortError')fail()})}catch{fail()}
+  if(button&&limit!==null)tick=requestAnimationFrame(watch)
+ }
+ audio.onloadedmetadata=applySeek
+ audio.oncanplay=applySeek
+ audio.onplaying=()=>{
+  applySeek()
+  if(button&&pending===null)textStatus('')
+  update()
+ }
+ audio.ontimeupdate=audio.onseeked=update
+ audio.onwaiting=()=>{if(!audio.paused)textStatus(L('加载中…','Loading…'))}
+ audio.onpause=()=>{if(!button&&!audio.ended)update()}
+ audio.onended=()=>{
+  if(button)stopClip()
+  else textStatus(L('播放完毕','Finished'))
+ }
+ audio.onerror=fail
+ if(button)audio.src=booksRoot+b.src
 }
-function reader(b,i){
+function reader(b,i,focus=i){
  stopReading()
  modal.classList.add('reader')
  modal.dataset.sub=b.s
  modal.innerHTML=`<div class="readerHead"><div class="zoomTitle"><strong>${titleOf(b)}</strong>${circle('close','close',L('关闭','Close'))}</div>
  <div class="audioRow"><audio id="recording" controls preload="metadata" src="${booksRoot+b.src}"></audio>${sourceLink(b)}</div>
- <p>${L('点任意一句从这里开始播放。高亮处是本课引用。','Tap a line to play from there. The tinted passage is cited in this lesson.')}</p></div>
- <div class="transcript">${b.cues.map((cue,j)=>act(`line:${b.id}:${j}`,`<small>${timeAt(cue[0])}</small><span lang="en">${esc(cue[2])}${data.en?'':`<span lang="zh-Hans">${esc(cue[3])}</span>`}</span>`,i===j?'cited':'',`data-line="${j}"`)).join('')}</div>`
+ <div class="readerHint"><p>${L('点任意一句，从这里连续播放。','Tap any line to play from there to the end.')}</p><span class="audioStatus" role="status"></span></div></div>
+ <div class="transcript">${b.cues.map((cue,j)=>act(`line:${b.id}:${j}`,`<small>${icon('play',12)}${timeAt(cue[0])}</small><span lang="en">${esc(cue[2])}${data.en?'':`<span lang="zh-Hans">${esc(cue[3])}</span>`}${i===j?`<em class="quoteTag">${L('本课引文','Lesson quote')}</em>`:''}</span>`,i===j?'cited':'',`data-line="${j}"`)).join('')}</div>`
  modal.showModal()
- playRecording(b,null)
- modal.querySelector('.cited')?.scrollIntoView({block:'nearest'})
+ preparePlayer(b)
+ modal.querySelector(`[data-line="${focus}"]`)?.scrollIntoView({block:'nearest'})
 }
