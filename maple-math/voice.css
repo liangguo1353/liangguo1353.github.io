@@ -1,0 +1,53 @@
+/* English audio for the story, diagram and example currently on screen. */
+.mapleVoice{
+ --mv-green:#006d64;--mv-pale:#e1f7f2;
+ margin:0 0 12px;padding:6px 9px 6px 7px;
+ border:1px solid #c6e5e9;border-radius:20px;background:#ffffffed;
+ color:#23455e;box-shadow:0 3px 9px #1c425408;
+}
+.mvTools{display:flex;align-items:center;gap:9px}
+.mvTools button,.mvTools select{
+ font:inherit;font-size:15px;font-weight:750;
+ min-height:44px;min-width:44px;border-radius:14px;
+ color:var(--mv-green);background:#eef8f9;cursor:pointer
+}
+.mvTools select{border:none;padding:0 5px 0 10px;font-variant-numeric:tabular-nums}
+.mvTools select:focus-visible{outline:3px solid #155aab;outline-offset:3px}
+.mvTools button:hover,.mvTools select:hover{background:#d9f2ed}
+.mvTools button[aria-pressed=true]{background:var(--mv-pale);box-shadow:inset 0 0 0 1.5px #72c2b8}
+.mvTools b{font-size:12px;letter-spacing:.04em;line-height:1.35;border:2px solid;border-radius:6px;padding:0 3px}
+.mvTools .mvPlay{
+ min-width:174px;padding:5px 14px;background:var(--mv-green);color:white;
+ font-weight:800;font-size:16px;white-space:nowrap
+}
+.mvTools .mvPlay:hover{background:#005e56}
+.mvTrack{height:7px;flex:1;min-width:0;border-radius:8px;background:#dfedef;overflow:hidden;margin:0 5px}
+.mvTrack i{display:block;height:100%;background:#08a793;transform-origin:left}
+.mvTime{font-size:14px;color:#476782;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mvStatus:not(.sr-only){padding:9px 12px 3px;color:#8b461a;font-weight:650}
+#mvCaption{
+ font-size:clamp(16px,1.22vw,19px);line-height:1.55;font-weight:550;
+ color:#1d4259;background:#edf9f6;border-radius:13px;
+ margin:7px 0 2px;padding:10px 15px;overflow-wrap:anywhere
+}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+ .mapleVoice{max-width:740px;margin-inline:auto}
+ .mvTools{gap:6px}
+ .mvTools .mvPlay{min-width:154px;padding-inline:10px;font-size:15px}
+}
+@media(max-width:510px){
+ .mapleVoice{padding:5px 6px;margin-bottom:9px;border-radius:17px}
+ .mvTools{gap:5px;position:relative;justify-content:space-between}
+ .mvTime{display:none}
+ .mvTools .mvPlay{min-width:0;flex:1;padding:5px;gap:5px}
+ .mvTools select{font-size:14px;padding:0 1px 0 4px}
+ .mvTrack{position:absolute;bottom:-5px;left:8px;right:8px;margin:0;height:3px;background:transparent}
+ #mvCaption{margin-top:8px;padding:9px 10px;font-size:15px}
+}
+@media(max-width:350px){
+ .mvTools{gap:3px}
+ .mvTools .mvPlay{font-size:14px}
+ .mvTools button:not(.mvPlay){min-width:41px}
+ .mvTools select{font-size:13px}
+}
+@media(max-width:325px){.mvTools .mvPlay svg{display:none}}

@@ -90,6 +90,7 @@ function lesson(){
  if(t&&k===1)updateDiagram()
  if(k===3)t?bindQuiz():bindRound()
  if(!t&&k===1)refreshLab()
+ mountVoice()
  save()
 }
 function changeStep(k){

@@ -100,6 +100,7 @@ function recommendation(){
  return current
 }
 function map(){
+ stopVoice()
  main.className='map-page'
  const focus=recommendation(),which=islandOf(focus),n=levelOf(focus)
  const followUp=n<22?key(n+1):challenge(focus)?'1':'c4'
@@ -176,6 +177,7 @@ document.addEventListener('change',e=>{
 })
 function closePanel(){panel.close();modalKind='';nav()}
 function showPanel(kind,focus=null){
+ stopVoice()
  modalKind=kind
  panel.className=kind
  const title=kind==='catalog'?L('关卡目录','All levels'):L('我的进度','My progress')
