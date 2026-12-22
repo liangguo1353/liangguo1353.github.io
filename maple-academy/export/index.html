@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-dzjfNYkumu9ZQKmfvcOnofY12Bb+0bOsM9yeCficaFM=' 'sha256-3JmLVDxJwh2VI0RKYU8LhGKdd8mczktW29TEjcZE6sQ='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Maple Academy · Export progress</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6faf7;color:#183649;margin:0;font:17px/1.55 system-ui,sans-serif}
+main{max-width:650px;margin:auto;padding:4vh 22px}
+header{display:flex;align-items:center;justify-content:space-between;color:#126a58}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:34px 0 16px;letter-spacing:-.03em}
+section{padding:24px;background:white;border:1px solid #ccded7;border-radius:20px;margin:24px 0}
+section>p:first-child{margin-top:0}
+button{font:inherit;font-weight:650;border:1px solid #126a58;color:white;background:#126a58;min-height:48px;border-radius:12px;padding:8px 17px;cursor:pointer}
+button:hover{background:#075446}
+button:focus-visible{outline:3px solid #e5a432;outline-offset:3px}
+button:disabled{background:#eff4f1;color:#60716f;cursor:default;border-color:#d8e6e1}
+#lang{background:white;color:#126a58}
+#list{display:grid;gap:6px}
+label{display:flex;gap:10px;align-items:center;border-radius:10px;padding:10px;background:#eff7f4}
+input{accent-color:#126a58;width:21px;height:21px;flex-shrink:0}
+[hidden]{display:none!important}
+#notes-line{margin-top:14px;background:#fff4dd}
+footer{color:#485f66;font-size:.95rem}
+</style>
+<main>
+<header><b>Maple Academy</b><button id="lang" type="button">中文</button></header>
+<h1 id="title">Export your progress</h1>
+<p id="intro"></p>
+<section>
+<p id="privacy"></p>
+<button id="scan" type="button" disabled>Find progress</button>
+<p id="result" role="status"></p>
+<div id="list"></div>
+<label id="notes-line" hidden><input id="notes" type="checkbox" autocomplete="off"><span id="notes-copy"></span></label>
+<p id="next"></p>
+<button id="download" type="button" disabled>Save a private copy</button>
+</section>
+<footer id="details"></footer>
+</main>
+<!-- Standalone copy of public/legacy.mjs. tests/legacy.test.mjs verifies exact parity. -->
+<script>
+// Transfer progress only. The file is anonymous and cannot prove who earned it.
+// Free-form student text may be sensitive. Offer a copy without written responses.
+// Keep this module browser-native. legacy-export/index.html embeds the same validator.
+const FORMAT = 'maple-academy-progress'
+const KEYS = Object.freeze({
+  math6: 'maple.math.on6.v2', math7: 'maple.math.on7.v2', math8: 'maple.math.on8.v2',
+  preferences: 'maple.math.preferences', senior: 'maple.senior.1'
+})
+const MAX_BUCKET = 4 * 1024 * 1024
+const MAX_FILE = 5 * MAX_BUCKET + 1024
+
+function check(ok) {
+  if (!ok) throw new TypeError('Invalid or unsupported Maple progress')
+}
+function object(x) {
+  check(x && typeof x === 'object' && !Array.isArray(x) && Object.getPrototypeOf(x) === Object.prototype)
+  return x
+}
+function inspect(x, depth = 0) {
+  check(depth <= 20)
+  if (typeof x === 'string') {
+    // PostgreSQL jsonb cannot store a zero byte or an unpaired surrogate.
+    check(!/[\u0000\uD800-\uDFFF]/u.test(x))
+  } else if (x !== null && typeof x === 'object') {
+    if (Array.isArray(x)) check(Object.getPrototypeOf(x) === Array.prototype && x.length <= 10000)
+    else object(x)
+    for (const key of Object.getOwnPropertyNames(x)) {
+      check(!['__proto__', 'prototype', 'constructor', 'toJSON'].includes(key))
+      const prop = Object.getOwnPropertyDescriptor(x, key)
+      check('value' in prop)
+      inspect(prop.value, depth + 1)
+    }
+  } else check(x === null || typeof x === 'boolean' || Number.isFinite(x))
+}
+function bounded(text, max) {
+  check(typeof text === 'string' && text.length <= max && new TextEncoder().encode(text).length <= max)
+  return text
+}
+function flag(x, fallback = false) {
+  if (x === undefined) return fallback
+  check(typeof x === 'boolean')
+  return x
+}
+function integer(x, min, max) {
+  check(Number.isInteger(x) && x >= min && x <= max)
+  return x
+}
+function identifier(x, pattern) {
+  check(typeof x === 'string' && pattern.test(x))
+  return x
+}
+function unique(values, max, validate) {
+  check(Array.isArray(values) && values.length <= max)
+  return [...new Set(Array.from(values, validate))]
+}
+function dictionary(x, validateKey, transform) {
+  return Object.fromEntries(Object.entries(object(x)).map(([k, v]) => [validateKey(k), transform(v, k)]))
+}
+function mathId(id, bucket) {
+  if (id === 't' && bucket === 'math6') return id
+  return identifier(id, /^(?:[1-9]|1\d|2[012]|c[0-4])$/)
+}
+function reviewTopic(p) {
+  object(p)
+  const origin = integer(p.origin, 1, 22)
+  const lab = integer(p.lab ?? 0, 0, 9)
+  // course.js puts this single label into a button. Never pass markup through.
+  const skill = Array.isArray(p.skill) && p.skill.length === 2 &&
+    p.skill.every(s => typeof s === 'string' && s.length > 0 && s.length <= 180 && !/[<>&"\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(s))
+    ? [...p.skill] : ['第 ' + origin + ' 关', 'Level ' + origin]
+  return { origin, lab, skill }
+}
+function trapezoid(q) {
+  // This quiz uses only dimensions, unlike the other randomized exercises.
+  // Invalid or older exercise shapes restart without affecting the stars.
+  if (!q || !Array.isArray(q.problems) || q.problems.length !== 5) return null
+  try {
+    const problems = q.problems.map((p, i) => {
+      const a = integer(p.a, 3, 8), b = integer(p.b, 7, 15), h = integer(p.h, 3, 10)
+      check(a < b && p.u === (i < 3 ? 'cm' : 'm'))
+      return {a, b, h, u: p.u}
+    })
+    return {
+      problems, i: integer(q.i, 0, 4), solved: flag(q.solved), hints: integer(q.hints ?? 0, 0, 2),
+      mistakes: integer(q.mistakes ?? 0, 0, Number.MAX_SAFE_INTEGER),
+      draft: identifier(q.draft ?? '', /^[0-9.,，。０-９ ．]{0,14}$/)
+    }
+  } catch { return null }
+}
+function mathRecord(raw, id) {
+  object(raw)
+  const steps = values => unique(values ?? [], 5, n => integer(n, 0, 4))
+  const r = {
+    seen: flag(raw.seen), step: integer(raw.step ?? 0, 0, 4),
+    a: integer(raw.a ?? 6, 3, 8), b: integer(raw.b ?? 10, 9, 14), h: integer(raw.h ?? 4, 3, 8),
+    fold: integer(raw.fold ?? 0, 0, 2), experimented: flag(raw.experimented),
+    stars: integer(raw.stars ?? 0, 0, 5), completed: flag(raw.completed),
+    lab: integer(raw.lab ?? 0, 0, 9), visited: steps(raw.visited), review: steps(raw.review),
+    params: {}, quiz: id === 't' ? trapezoid(raw.quiz) : null
+  }
+  // Generic lab controls have different valid ranges in every lesson. Reset
+  // them, and regenerate practice from the installed curriculum at next use.
+  if (id !== 't' && r.review.length) {
+    if (raw.quiz != null) {
+      check(Array.isArray(raw.quiz.problems) && raw.quiz.problems.length <= 5)
+      r.importedReview = r.review.map(i => raw.quiz.problems[i]).filter(p => p?.origin != null).map(reviewTopic)
+    } else {
+      const topics = raw.importedReview ?? []
+      check(Array.isArray(topics) && topics.length <= 5)
+      r.importedReview = topics.map(reviewTopic)
+    }
+  }
+  return r
+}
+const lessonId = x => identifier(x, /^[pbk](?:[1-9]|1[0-8])$/)
+const quizId = x => identifier(x, /^[pbk](?:[1-9]|1[0-8])-[0-8]$/)
+const cardId = x => identifier(x, /^[pbk](?:[1-9]|1[0-8])-[0-2]$/)
+const runId = x => identifier(x, /^(?:errors|(?:story-|deep-)?[pbk](?:[1-9]|1[0-8])?)$/)
+const deckId = x => identifier(x, /^(?:all|[pbk](?:[1-9]|1[0-8])?)$/)
+const choice = n => integer(n, 0, 3)
+// Only accept references that the course can actually resume in this activity.
+function maxQuestions(id) {
+  if (id === 'errors') return 486
+  return id.replace(/^(?:story|deep)-/,'').length === 1 ? 10 : 3
+}
+function practiceRun(r, id) {
+  object(r)
+  const keys = unique(r.keys, maxQuestions(id), quizId)
+  const group = id.replace(/^(?:story|deep)-/,'')
+  const tier = id.startsWith('story-') ? 1 : id.startsWith('deep-') ? 2 : 0
+  for (const key of keys) {
+    if (id === 'errors') continue
+    const [lesson, q] = key.split('-')
+    check(group.length === 1 ? lesson[0] === group : lesson === group)
+    // Original subject challenges picked core questions. Expanded ones mix tiers.
+    if (group.length > 1 || tier) check(Math.floor(Number(q)/3) === tier)
+  }
+  check(keys.length > 0 && keys.length === r.keys.length && Array.isArray(r.order) && r.order.length === keys.length)
+  const order = r.order.map(row => {
+    const out = unique(row, 4, choice)
+    check(out.length === 4)
+    return out
+  })
+  const missed = unique(r.missed ?? [], keys.length, quizId)
+  check(missed.every(k => keys.includes(k)))
+  const i = integer(r.i, 0, keys.length)
+  const picked = unique(r.picked ?? [], 4, choice), solved = flag(r.solved)
+  check(solved === picked.includes(0) && (i < keys.length || picked.length === 0))
+  return {keys, order, i, missed, picked, solved, help: flag(r.help)}
+}
+function flashcards(pack, group) {
+  object(pack)
+  const all = unique(pack.all, 162, cardId)
+  check(all.length === pack.all.length)
+  if (group !== 'all') check(all.every(key =>
+    group.length === 1 ? key[0] === group : key.split('-')[0] === group))
+  return {all, i: integer(pack.i, 0, all.length - 1), side: flag(pack.side), pending: flag(pack.pending)}
+}
+function senior(d) {
+  check(['last','recent','step','stars','saved','wrong','mastered','runs','notes','cards','record','history','en','sound','languageChosen']
+    .some(k => Object.hasOwn(d, k)))
+  return {
+    en: flag(d.en, true), languageChosen: flag(d.languageChosen), sound: flag(d.sound, true),
+    last: lessonId(d.last ?? 'p1'), recent: identifier(d.recent ?? 'p', /^[pbk]$/),
+    step: dictionary(d.step ?? {}, lessonId, n => integer(n, 0, 2)),
+    stars: unique(d.stars ?? [], 486, quizId), saved: unique(d.saved ?? [], 54, lessonId),
+    wrong: unique(d.wrong ?? [], 486, quizId), mastered: unique(d.mastered ?? [], 162, cardId),
+    history: unique(d.history ?? [], 54, lessonId),
+    runs: dictionary(d.runs ?? {}, runId, practiceRun), cards: dictionary(d.cards ?? {}, deckId, flashcards),
+    record: dictionary(d.record ?? {}, runId, (n,id) => integer(n, 0, maxQuestions(id))),
+    // Preserve the exact essay text. Consumers MUST use textContent, .value
+    // or the original senior course's esc() when rendering this field.
+    // writing.js and comparisons.js define these 33 answer fields.
+    notes: dictionary(d.notes ?? {}, k => identifier(k, /^(?:p-0-[0-5]|p-[1-3]-[0-2]|[bk]-[0-2]-[0-2])$/), s => {
+      check(typeof s === 'string' && s.length <= 4000)
+      return s
+    })
+  }
+}
+function validateBucket(bucket, data) {
+  check(typeof bucket === 'string' && Object.hasOwn(KEYS, bucket))
+  object(data)
+  inspect(data)
+  bounded(JSON.stringify(data), MAX_BUCKET)
+  if (bucket === 'senior') return senior(data)
+  const prefs = {en: flag(data.en, true), audio: flag(data.audio, true)}
+  if (bucket === 'preferences') {
+    check(['en','audio','grade','languageChosen'].some(k => Object.hasOwn(data,k)))
+    return {...prefs, grade: integer(data.grade ?? 6, 6, 8), languageChosen: flag(data.languageChosen)}
+  }
+  const id = k => mathId(k, bucket)
+  return {...prefs, last: id(data.last ?? '1'), records: dictionary(data.records, id, mathRecord)}
+}
+function readLegacy(storage) {
+  const out = {}
+  for (const [bucket, key] of Object.entries(KEYS)) {
+    const raw = storage.getItem(key)
+    if (raw != null) out[bucket] = validateBucket(bucket, JSON.parse(bounded(raw, MAX_BUCKET)))
+    else if (bucket === 'math6') {
+      const prior = storage.getItem('maple.math.on6.v1')
+      if (prior == null) continue
+      const old = object(JSON.parse(bounded(prior, MAX_BUCKET)))
+      inspect(old)
+      if (flag(old.seen)) out.math6 = validateBucket(bucket, {
+        last: old.completed ? '21' : 't', audio: old.audio !== false, records: {t: old}
+      })
+    }
+  }
+  return out
+}
+function normalize(buckets) {
+  object(buckets)
+  const names = Object.keys(buckets)
+  check(names.length >= 1 && names.length <= 5)
+  return Object.fromEntries(names.map(k => [k, validateBucket(k, buckets[k])]))
+}
+// Native course state and old-site storage can contain extra UI fields. Their
+// validated projection is the only accepted *file* schema. A file cannot bind an
+// account, claim a version, introduce question markup or select a destination.
+function requireFileFields(input, clean) {
+  if (input === null || typeof input !== 'object') return
+  check(clean !== null && typeof clean === 'object' && Array.isArray(input) === Array.isArray(clean))
+  for (const key of Object.keys(input)) {
+    check(Object.hasOwn(clean, key))
+    requireFileFields(input[key], clean[key])
+  }
+}
+function parseLegacy(text) {
+  const bundle = object(JSON.parse(bounded(text, MAX_FILE)))
+  check(Object.keys(bundle).length === 3 && ['format','version','buckets'].every(k => Object.hasOwn(bundle,k)))
+  check(bundle.format === FORMAT && bundle.version === 1)
+  const clean = normalize(bundle.buckets)
+  requireFileFields(bundle.buckets, clean)
+  return clean
+}
+function encodeLegacy(buckets, includeNotes = true) {
+  check(typeof includeNotes === 'boolean')
+  const clean = normalize(buckets)
+  if (!includeNotes && clean.senior) clean.senior.notes = {}
+  return bounded(JSON.stringify({format: FORMAT, version: 1, buckets: clean}), MAX_FILE)
+}
+</script>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+// Opening a downloaded file cannot recover the old site's localStorage.
+// Only the study site or an isolated local test page can run the exporter.
+const source = window.location
+const canRead = window === window.top && (
+  source.origin === 'https://liangguo1353.github.io' ||
+  (source.protocol === 'http:' && ['localhost','127.0.0.1'].includes(source.hostname))
+)
+let zh = false, found = {}, selected = new Set(), status = canRead ? 'idle' : 'blocked'
+function reset(next) {
+  selected.clear()
+  found = {}
+  get('notes').checked = false
+  status = next
+}
+function syncControls() {
+  get('scan').disabled = !canRead
+  get('download').disabled = !canRead || selected.size === 0
+  const hasNotes = selected.has('senior') && Object.keys(found.senior.notes).length > 0
+  get('notes-line').hidden = !hasNotes
+  get('notes').disabled = !hasNotes
+  if (!hasNotes) get('notes').checked = false
+}
+const msg = (en, cn) => zh ? cn : en
+function display() {
+  document.documentElement.lang = zh ? 'zh-CN' : 'en'
+  document.title = get('title').textContent = msg('Export your progress', '导出学习进度')
+  get('lang').textContent = msg('中文', 'English')
+  get('intro').textContent = msg(
+    'Use the same device, browser profile and web address where you studied. Select only your own courses, especially on shared devices.',
+    '请用原来学习时的设备、浏览器个人资料和网站地址。共用设备上只勾选自己的课程。')
+  get('privacy').textContent = msg(
+    'This page leaves the original saves in place and sends nothing. Your copy is a plain-text file. Keep it private. Grade 12 written answers are excluded unless you choose to include them.',
+    '本页不会上传数据或修改原进度。导出文件是明文，请妥善保管。十二年级作答草稿默认不导出，可单独勾选。')
+  get('notes-copy').textContent = msg('Include private Grade 12 written answers', '同时导出十二年级私人作答草稿')
+  get('scan').textContent = msg('Find progress on this device', '查找本机进度')
+  get('download').textContent = msg('Save JSON file', '保存 JSON 文件')
+  syncControls()
+  get('result').textContent = ({
+    idle: '',
+    blocked: msg('Open the export page directly on the original GitHub Pages site. A local file cannot read those saves.', '请在原 GitHub Pages 网站直接打开导出页。下载到本地的网页无法读取原站进度。'),
+    changed: msg('Progress changed since your last scan. Scan again and review the new selection.', '上次查找后进度发生变化。请重新查找并核对选择。'),
+    ready: msg('Check the courses you want to take with you.', '请勾选要带走的课程。'),
+    empty: msg('No supported saves here. Check the original website and browser profile.', '未找到进度，请检查原站网址和浏览器个人资料。'),
+    failed: msg('Storage is unavailable or a save could not be read. No file was created.', '本机存储不可用或存档格式有误，未生成文件。'),
+    saved: msg('Download requested. Check your Downloads folder.', '已请求下载，请检查下载文件夹。')
+  })[status]
+  const list = get('list')
+  list.replaceChildren()
+  for (const [id, data] of Object.entries(found)) {
+    const caption = id === 'preferences' ? msg('Math settings', '数学偏好设置') :
+      id === 'senior' ? msg('Grade 12 · ' + data.stars.length + ' stars · ' + Object.keys(data.notes).length + ' written answers',
+        '十二年级 · ' + data.stars.length + ' 星 · ' + Object.keys(data.notes).length + ' 份作答') :
+        msg('Grade ' + id.at(-1) + ' math · ', id.at(-1) + ' 年级数学 · ') +
+        Object.values(data.records).reduce((sum, r) => sum + r.stars, 0) + msg(' stars', ' 星')
+    const label = document.createElement('label'), box = document.createElement('input')
+    box.type = 'checkbox'
+    box.autocomplete = 'off'
+    box.checked = selected.has(id)
+    box.onchange = () => {
+      if (box.checked) selected.add(id)
+      else selected.delete(id)
+      syncControls()
+    }
+    label.append(box, document.createTextNode(caption))
+    list.append(label)
+  }
+  get('next').textContent = msg('Open Maple Academy, choose the learner, then import this file.', '打开新学习中心，选中学生档案，再导入这个文件。')
+  get('details').textContent = msg(
+    'Math stars and completed levels stay. Random practice restarts with fresh questions and most sliders return to their starting positions. This file cannot verify whose progress it contains. Confirm the learner when importing.',
+    '数学星星和已完成关卡会保留。随机练习会重新出题，大部分滑块回到初始位置。文件不能证明学习记录的归属，请在导入时核对学生档案。')
+}
+get('lang').onclick = () => { zh = !zh; display() }
+get('scan').onclick = () => {
+  if (!canRead) return
+  reset('idle')
+  try {
+    found = readLegacy(window.localStorage)
+    status = Object.keys(found).length ? 'ready' : 'empty'
+  } catch { status = 'failed' }
+  display()
+}
+get('download').onclick = () => {
+  if (!canRead || !selected.size) return
+  try {
+    const current = readLegacy(window.localStorage)
+    if ([...selected].some(id => JSON.stringify(current[id]) !== JSON.stringify(found[id]))) {
+      reset('changed')
+      display()
+      return
+    }
+    const subset = Object.fromEntries([...selected].map(id => [id, found[id]]))
+    const json = encodeLegacy(subset, !get('notes').disabled && get('notes').checked === true)
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(new Blob([json], {type: 'application/json'}))
+    link.download = 'maple-progress.json'
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+    reset('saved')
+  } catch { reset('failed') }
+  display()
+}
+window.addEventListener('storage', event => {
+  if (status !== 'ready') return
+  if (event.key === null || event.key === 'maple.math.on6.v1' || Object.values(KEYS).includes(event.key)) {
+    reset('changed')
+    display()
+  }
+})
+window.addEventListener('pagehide', () => {
+  reset(canRead ? 'idle' : 'blocked')
+  display()
+})
+display()
+</script>
+</html>
